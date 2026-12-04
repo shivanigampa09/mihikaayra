@@ -1,6 +1,6 @@
 import { GalleryItem } from '../types';
 import redChilliPowderImg from '../assets/images/black-pepper.jpeg';
-import mysorePakImg from '../assets/images/mysore_pak.png';
+import mysorePakImg from '../assets/images/mysore_pak.webp';
 import ippaPuvvuImg from '../assets/images/ippa_puvvu_laddu_1786088519413.jpg';
 import aloeveraGelImg from '../assets/images/aloevera_gel.jpeg';
 import bambooImg from '../assets/images/bamboo_products_1785757801080.jpg';

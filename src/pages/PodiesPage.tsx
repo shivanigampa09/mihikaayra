@@ -7,16 +7,16 @@ import clovesImg from '../assets/images/cloves.jpeg';
 import corianderSeedsImg from '../assets/images/coriander-seeds.jpeg';
 import cuminSeedsImg from '../assets/images/cumin-seeds.jpeg';
 import greenCardamomImg from '../assets/images/green-cardamom.jpeg';
-import kuraKaramImg from '../assets/images/kura-karam.png';
-import nallaKaramImg from '../assets/images/nalla-karam.png';
-import rasamPowderImg from '../assets/images/rasam-powder.png';
+import kuraKaramImg from '../assets/images/kura-karam.webp';
+import nallaKaramImg from '../assets/images/nalla-karam.webp';
+import rasamPowderImg from '../assets/images/rasam-powder.webp';
 import redChilliPowderImg from '../assets/images/red-chilli-powder.jpeg';
 import redChillisImg from '../assets/images/red-chillies.jpeg';
-import sambarPowderImg from '../assets/images/sambar-powder.png';
-import teaPowderImg from '../assets/images/tea-powder.png';
-import toorDalImg from '../assets/images/toor-dal-karam.png';
+import sambarPowderImg from '../assets/images/sambar-powder.webp';
+import teaPowderImg from '../assets/images/tea-powder.webp';
+import toorDalImg from '../assets/images/toor-dal-karam.webp';
 import turmericImg from '../assets/images/turmeric.jpeg';
-import turmericPowderImg from '../assets/images/turmeric-powder.png';
+import turmericPowderImg from '../assets/images/turmeric-powder.webp';
 import podiesHeaderImg from '../assets/images/category-spices-powders.jpeg';
 
 interface PodiItem {

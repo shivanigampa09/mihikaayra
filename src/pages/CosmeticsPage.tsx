@@ -1,7 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
-import herbalCosmeticsMainImg from '../assets/images/category-cosmetics.png';
+import herbalCosmeticsMainImg from '../assets/images/category-cosmetics.webp';
 import aloeveraGelImg from '../assets/images/aloevera_gel.jpeg';
 import conditionerImg from '../assets/images/conditioners_1.jpeg';
 import essentialOilsImg from '../assets/images/essential_oils.jpeg';

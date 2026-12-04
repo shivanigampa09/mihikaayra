@@ -2,15 +2,15 @@ import React from 'react';
 import { Leaf } from 'lucide-react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
-import milletProsoImg from '../assets/images/proso_millet.png';
-import milletSorghumImg from '../assets/images/sorghum_millet.png';
-import milletFoxtailImg from '../assets/images/foxtail-millet.png';
-import milletFingerImg from '../assets/images/finger-millet.png';
-import milletPearlImg from '../assets/images/pearl-millet.png';
-import milletKodoImg from '../assets/images/kodo-millet.png';
-import milletLittleImg from '../assets/images/little-millet.png';
-import milletBarnyardImg from '../assets/images/barnyard-millet.png';
-import milletsHeaderImg from '../assets/images/category-millets.png';
+import milletProsoImg from '../assets/images/proso_millet.webp';
+import milletSorghumImg from '../assets/images/sorghum_millet.webp';
+import milletFoxtailImg from '../assets/images/foxtail-millet.webp';
+import milletFingerImg from '../assets/images/finger-millet.webp';
+import milletPearlImg from '../assets/images/pearl-millet.webp';
+import milletKodoImg from '../assets/images/kodo-millet.webp';
+import milletLittleImg from '../assets/images/little-millet.webp';
+import milletBarnyardImg from '../assets/images/barnyard-millet.webp';
+import milletsHeaderImg from '../assets/images/category-millets.webp';
 
 interface MilletItem {
   id: string;

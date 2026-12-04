@@ -5,19 +5,19 @@ import heavyCargoTrucksImg from '../assets/images/heavy_cargo_trucks_17861762192
 import industrialSolarPvImg from '../assets/images/industrial-solar-pv.jpg';
 import medicalSurgicalInstrumentsImg from '../assets/images/medical-surgical-instruments.jpg';
 import engineeringAlloySteelsImg from '../assets/images/engineering-alloy-steels.jpg';
-import categoryGamingImg from '../assets/images/category-gaming.png';
-import categoryInteriorsImg from '../assets/images/category-interiors.png';
-import categoryFabricsImg from '../assets/images/category-fabrics.png';
-import categoryHandcraftsImg from '../assets/images/category-handcrafts.png';
-import categoryCosmeticsImg from '../assets/images/category-cosmetics.png';
-import categoryDryFruitsImg from '../assets/images/category-dry-fruits.png';
+import categoryGamingImg from '../assets/images/category-gaming.webp';
+import categoryInteriorsImg from '../assets/images/category-interiors.webp';
+import categoryFabricsImg from '../assets/images/category-fabrics.webp';
+import categoryHandcraftsImg from '../assets/images/category-handcrafts.webp';
+import categoryCosmeticsImg from '../assets/images/category-cosmetics.webp';
+import categoryDryFruitsImg from '../assets/images/category-dry-fruits.webp';
 import prawnsImg from '../assets/images/prawns.jpeg';
-import honeyJarImg from '../assets/images/honey.png';
-import categoryMilletsImg from '../assets/images/category-millets.png';
-import categorySnacksImg from '../assets/images/category-snacks.png';
+import honeyJarImg from '../assets/images/honey.webp';
+import categoryMilletsImg from '../assets/images/category-millets.webp';
+import categorySnacksImg from '../assets/images/category-snacks.webp';
 import categoryPicklesImg from '../assets/images/category-pickles.jpeg';
 import categorySpicesPowdersImg from '../assets/images/category-spices-powders.jpeg';
-import categoryJuteBagsImg from '../assets/images/category-jute-bags.png';
+import categoryJuteBagsImg from '../assets/images/category-jute-bags.webp';
 
 // Product Items Images - Powders & Spices
 import redChillisImg from '../assets/images/red-chillies.jpeg';
@@ -30,36 +30,36 @@ import cuminSeedsImg from '../assets/images/cumin-seeds.jpeg';
 import corianderSeedsImg from '../assets/images/coriander-seeds.jpeg';
 import redChilliPowderImg from '../assets/images/red-chilli-powder.jpeg';
 import nallaKaramImg from '../assets/images/nalla_karam_powder_1786093143622.jpg';
-import teaPowderImg from '../assets/images/tea-powder.png';
-import turmericPowderImg from '../assets/images/turmeric-powder.png';
-import toorDalImg from '../assets/images/toor-dal-karam.png';
-import sambarPowderImg from '../assets/images/sambar-powder.png';
-import rasamPowderImg from '../assets/images/rasam-powder.png';
-import kuraKaramImg from '../assets/images/kura-karam.png';
+import teaPowderImg from '../assets/images/tea-powder.webp';
+import turmericPowderImg from '../assets/images/turmeric-powder.webp';
+import toorDalImg from '../assets/images/toor-dal-karam.webp';
+import sambarPowderImg from '../assets/images/sambar-powder.webp';
+import rasamPowderImg from '../assets/images/rasam-powder.webp';
+import kuraKaramImg from '../assets/images/kura-karam.webp';
 
 // Product Items Images - Sweets & Snacks
-import mixtureImg from '../assets/images/mixture.png';
-import karamBoondiImg from '../assets/images/karam-boondi.png';
-import murukuluImg from '../assets/images/murukulu.png';
-import ribbonPakodaImg from '../assets/images/ribbon-pakoda.png';
-import mahuaCookiesImg from '../assets/images/mahua-cookies.png';
-import ippaPuvvuImg from '../assets/images/ippa-puvvu-laddu.png';
-import motichoorImg from '../assets/images/motichoor-laddu.png';
-import kajuKatliImg from '../assets/images/kaju-katli.png';
-import badushaImg from '../assets/images/badusha.png';
-import mysorePakImg from '../assets/images/mysore_pak.png';
+import mixtureImg from '../assets/images/mixture.webp';
+import karamBoondiImg from '../assets/images/karam-boondi.webp';
+import murukuluImg from '../assets/images/murukulu.webp';
+import ribbonPakodaImg from '../assets/images/ribbon-pakoda.webp';
+import mahuaCookiesImg from '../assets/images/mahua-cookies.webp';
+import ippaPuvvuImg from '../assets/images/ippa-puvvu-laddu.webp';
+import motichoorImg from '../assets/images/motichoor-laddu.webp';
+import kajuKatliImg from '../assets/images/kaju-katli.webp';
+import badushaImg from '../assets/images/badusha.webp';
+import mysorePakImg from '../assets/images/mysore_pak.webp';
 
 // Product Items Images - Other Sectors
 import mangoPickleImg from '../assets/images/mango_pickle_jar_1785663299589.jpg';
-import juteShoppingBagsImg from '../assets/images/jute-shopping-bags.png';
-import milletFoxtailImg from '../assets/images/foxtail-millet.png';
-import milletFingerImg from '../assets/images/finger-millet.png';
-import milletPearlImg from '../assets/images/pearl-millet.png';
-import milletKodoImg from '../assets/images/kodo-millet.png';
-import milletLittleImg from '../assets/images/little-millet.png';
-import milletBarnyardImg from '../assets/images/barnyard-millet.png';
-import milletProsoImg from '../assets/images/proso_millet.png';
-import milletSorghumImg from '../assets/images/sorghum_millet.png';
+import juteShoppingBagsImg from '../assets/images/jute-shopping-bags.webp';
+import milletFoxtailImg from '../assets/images/foxtail-millet.webp';
+import milletFingerImg from '../assets/images/finger-millet.webp';
+import milletPearlImg from '../assets/images/pearl-millet.webp';
+import milletKodoImg from '../assets/images/kodo-millet.webp';
+import milletLittleImg from '../assets/images/little-millet.webp';
+import milletBarnyardImg from '../assets/images/barnyard-millet.webp';
+import milletProsoImg from '../assets/images/proso_millet.webp';
+import milletSorghumImg from '../assets/images/sorghum_millet.webp';
 import aloeveraGelImg from '../assets/images/aloevera_gel.jpeg';
 
 // Aliases used in Category & Product definitions

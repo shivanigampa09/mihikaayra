@@ -11,7 +11,7 @@ import imgController from '../assets/images/gaming_controller_1786176384061.jpg'
 import imgCooling from '../assets/images/pc_cooling_kits_1786176453582.jpg';
 import imgVr from '../assets/images/vr_headset_1786176472013.jpg';
 import imgDesk from '../assets/images/desk_accessories_1786176490141.jpg';
-import gamingHeaderImg from '../assets/images/category-gaming.png';
+import gamingHeaderImg from '../assets/images/category-gaming.webp';
 
 interface GamingItem {
   id: string;

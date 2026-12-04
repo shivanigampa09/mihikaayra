@@ -10,7 +10,7 @@ import imgClay from '../assets/images/clay_pots_1785757898575.jpg';
 import imgGift from '../assets/images/gift_items_1785757932694.jpg';
 import imgJewelry from '../assets/images/handmade_jewelry_1786176061475.jpg';
 import imgWall from '../assets/images/wall_hangings_1786176199615.jpg';
-import handcraftHeaderImg from '../assets/images/category-handcrafts.png';
+import handcraftHeaderImg from '../assets/images/category-handcrafts.webp';
 
 interface HandcraftItem {
   id: string;

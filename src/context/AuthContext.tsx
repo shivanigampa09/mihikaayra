@@ -16,6 +16,7 @@ export interface UserProfile {
   firstName: string;
   lastName: string;
   mobile: string;
+  normalizedPhone?: string;
   companyName: string;
   sector: string;
   state: string;
@@ -97,13 +98,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
     const user = userCredential.user;
 
-    // 2. Save full business profile into Cloud Firestore 'users' collection
+    const normalizedPhone = data.mobile.replace(/\D/g, '').slice(-10);
+
+    // Save business profile in Firestore users collection
     const profilePayload: UserProfile = {
       uid: user.uid,
       email: data.email,
       firstName: data.firstName,
       lastName: data.lastName,
       mobile: data.mobile,
+      normalizedPhone,
       companyName: data.companyName,
       sector: data.sector,
       state: data.state,
@@ -118,35 +122,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const findUserByPhone = async (phone: string): Promise<UserProfile | null> => {
     if (!db) return null;
-    const cleanInput = phone.replace(/\D/g, '');
-    const last10 = cleanInput.slice(-10);
+    const last10 = phone.replace(/\D/g, '').slice(-10);
     if (last10.length < 10) return null;
 
     const usersRef = collection(db, 'users');
 
-    // 1. Direct match query
-    try {
-      const q = query(usersRef, where('mobile', '==', phone.trim()));
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return snap.docs[0].data() as UserProfile;
+    // Match indexed normalized phone or exact formatted mobile string
+    for (const [field, value] of [
+      ['normalizedPhone', last10],
+      ['mobile', phone.trim()],
+    ] as const) {
+      try {
+        const snap = await getDocs(query(usersRef, where(field, '==', value)));
+        if (!snap.empty) {
+          return snap.docs[0].data() as UserProfile;
+        }
+      } catch (err) {
+        console.warn(`Phone lookup query failed on ${field}:`, err);
       }
-    } catch (err) {
-      console.warn('Direct phone query fallback:', err);
     }
 
-    // 2. Scan match last 10 digits
+    // Fallback scan for legacy user documents created before normalizedPhone was stored
     try {
       const allSnap = await getDocs(usersRef);
       for (const docSnap of allSnap.docs) {
         const data = docSnap.data() as UserProfile;
-        const cleanDbPhone = (data.mobile || '').replace(/\D/g, '');
-        if (cleanDbPhone.slice(-10) === last10) {
+        if ((data.mobile || '').replace(/\D/g, '').slice(-10) === last10) {
           return data;
         }
       }
     } catch (err) {
-      console.error('Error scanning users for phone:', err);
+      console.error('Error querying users by phone:', err);
     }
 
     return null;

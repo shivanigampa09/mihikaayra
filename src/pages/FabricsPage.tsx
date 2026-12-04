@@ -11,7 +11,7 @@ import khadiFabricImg from '../assets/images/khadi_fabric.jpeg';
 import polyesterFabricImg from '../assets/images/polyester_fabric.jpeg';
 import denimFabricImg from '../assets/images/denim_fabric.jpeg';
 import woolFabricImg from '../assets/images/wool_fabric.jpeg';
-import fabricsHeaderImg from '../assets/images/category-fabrics.png';
+import fabricsHeaderImg from '../assets/images/category-fabrics.webp';
 
 const kalamkariFabricImg = chanderiFabricImg;
 const velvetFabricImg = rayonFabricImg;

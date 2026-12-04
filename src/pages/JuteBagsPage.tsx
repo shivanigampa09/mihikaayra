@@ -1,10 +1,10 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
-import juteShoppingBagsImg from '../assets/images/jute-shopping-bags.png';
-import juteJugBagsImg from '../assets/images/jute-jug-bags.png';
-import juteFoodCarrierImg from '../assets/images/jute-food-carrier.png';
-import juteBagsHeaderImg from '../assets/images/category-jute-bags.png';
+import juteShoppingBagsImg from '../assets/images/jute-shopping-bags.webp';
+import juteJugBagsImg from '../assets/images/jute-jug-bags.webp';
+import juteFoodCarrierImg from '../assets/images/jute-food-carrier.webp';
+import juteBagsHeaderImg from '../assets/images/category-jute-bags.webp';
 
 interface JuteBagItem {
   id: string;

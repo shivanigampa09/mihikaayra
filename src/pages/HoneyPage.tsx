@@ -1,6 +1,6 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
-import honeyMainImg from '../assets/images/honey.png';
+import honeyMainImg from '../assets/images/honey.webp';
 
 export const HoneyPage: React.FC = () => {
   const honeyList = [

@@ -1,17 +1,17 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
-import mysorePakImg from '../assets/images/mysore_pak.png';
-import ribbonPakodaImg from '../assets/images/ribbon-pakoda.png';
-import ippaPuvvuImg from '../assets/images/ippa-puvvu-laddu.png';
-import motichoorImg from '../assets/images/motichoor-laddu.png';
-import kajuKatliImg from '../assets/images/kaju-katli.png';
-import badushaImg from '../assets/images/badusha.png';
-import mixtureImg from '../assets/images/mixture.png';
-import karamBoondhiImg from '../assets/images/karam-boondi.png';
-import murukuluImg from '../assets/images/murukulu.png';
-import mahuaCookiesImg from '../assets/images/mahua-cookies.png';
-import sweetsHeaderImg from '../assets/images/category-snacks.png';
+import mysorePakImg from '../assets/images/mysore_pak.webp';
+import ribbonPakodaImg from '../assets/images/ribbon-pakoda.webp';
+import ippaPuvvuImg from '../assets/images/ippa-puvvu-laddu.webp';
+import motichoorImg from '../assets/images/motichoor-laddu.webp';
+import kajuKatliImg from '../assets/images/kaju-katli.webp';
+import badushaImg from '../assets/images/badusha.webp';
+import mixtureImg from '../assets/images/mixture.webp';
+import karamBoondhiImg from '../assets/images/karam-boondi.webp';
+import murukuluImg from '../assets/images/murukulu.webp';
+import mahuaCookiesImg from '../assets/images/mahua-cookies.webp';
+import sweetsHeaderImg from '../assets/images/category-snacks.webp';
 
 interface FoodItem {
   id: string;

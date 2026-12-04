@@ -1,38 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send, Globe, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useQuote } from '../../context/QuoteContext';
+import { db } from '../../lib/firebase';
+
+const INITIAL_FORM_STATE = {
+  fullName: '',
+  email: '',
+  phone: '',
+  country: '',
+  quantity: '',
+  message: '',
+};
 
 export const QuoteModal: React.FC = () => {
   const { isQuoteModalOpen, selectedProductName, closeQuoteModal } = useQuote();
-
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    company: '',
-    country: '',
-    quantity: '',
-    message: ''
-  });
-
+  const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (selectedProductName) {
-      setFormData(prev => ({
+      setFormData((prev) => ({
         ...prev,
-        message: `I am interested in receiving a formal commercial quote for: ${selectedProductName}`
+        message: `I am interested in receiving a formal commercial quote for: ${selectedProductName}`,
       }));
     }
   }, [selectedProductName]);
 
   useEffect(() => {
-    if (isQuoteModalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = isQuoteModalOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -40,13 +37,26 @@ export const QuoteModal: React.FC = () => {
 
   if (!isQuoteModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      if (db) {
+        await addDoc(collection(db, 'quote_requests'), {
+          ...formData,
+          productName: selectedProductName || '',
+          createdAt: serverTimestamp(),
+        });
+      }
       setIsSubmitted(true);
-    }, 1000);
+      setFormData(INITIAL_FORM_STATE);
+    } catch (err) {
+      console.error('Error submitting quote request:', err);
+      setIsSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {

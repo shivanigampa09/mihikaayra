@@ -2,7 +2,7 @@ import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
 import imgAlmond from '../assets/images/almond_badam_1785757421240.jpg';
-import dryFruitsHeaderImg from '../assets/images/category-dry-fruits.png';
+import dryFruitsHeaderImg from '../assets/images/category-dry-fruits.webp';
 import imgCashew from '../assets/images/cashew_kaju_1785757488672.jpg';
 import imgWalnut from '../assets/images/walnut_1785757500657.jpg';
 import imgSaltedPista from '../assets/images/salted_pista_1785757512618.jpg';

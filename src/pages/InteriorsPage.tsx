@@ -11,7 +11,7 @@ import pendantLightsImg from '../assets/images/pendant_lights_1786177676027.jpg'
 import teakMarbleFurnitureImg from '../assets/images/teak_marble_furniture_1786177688274.jpg';
 import goldAccentMirrorsImg from '../assets/images/gold_accent_mirrors_1786177700405.jpg';
 import ceramicBrassVasesImg from '../assets/images/ceramic_brass_vases_1786177714793.jpg';
-import interiorsHeaderImg from '../assets/images/category-interiors.png';
+import interiorsHeaderImg from '../assets/images/category-interiors.webp';
 
 interface InteriorItem {
   id: string;
