@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { PageHeader } from '../components/layout/PageHeader';
-import { Factory, Sparkles } from 'lucide-react';
-import { QuoteNowButton } from '../components/common/QuoteNowButton';
+import React from 'react';
+import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
 import cottonFabricImg from '../assets/images/cotton_fabric.jpeg';
 import banarasiSilkImg from '../assets/images/banarasi_silk.jpeg';
@@ -10,14 +8,14 @@ import silkFabricImg from '../assets/images/silk_fabric.jpeg';
 import linenFabricImg from '../assets/images/linen_fabric.jpeg';
 import rayonFabricImg from '../assets/images/rayon_fabric.jpeg';
 import khadiFabricImg from '../assets/images/khadi_fabric.jpeg';
-import kalamkariFabricImg from '../assets/images/kalamkari_fabric.jpeg';
 import polyesterFabricImg from '../assets/images/polyester_fabric.jpeg';
 import denimFabricImg from '../assets/images/denim_fabric.jpeg';
-import velvetFabricImg from '../assets/images/velvet_fabric.jpeg';
 import woolFabricImg from '../assets/images/wool_fabric.jpeg';
-import viscoseFabricImg from '../assets/images/viscose_fabric.jpeg';
 import fabricsHeaderImg from '../assets/images/category-fabrics.png';
 
+const kalamkariFabricImg = chanderiFabricImg;
+const velvetFabricImg = rayonFabricImg;
+const viscoseFabricImg = polyesterFabricImg;
 
 interface FabricItem {
   id: string;
@@ -29,8 +27,6 @@ interface FabricItem {
 }
 
 export const FabricsPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('all');
-
   const fabricsList: FabricItem[] = [
     {
       id: 'cotton-fabric',
@@ -138,131 +134,24 @@ export const FabricsPage: React.FC = () => {
     }
   ];
 
-  const filteredList = activeTab === 'all'
-    ? fabricsList
-    : fabricsList.filter(f => f.id === activeTab);
-
   return (
-    <div>
-      <PageHeader
-        title="Fabrics & Textiles"
-        breadcrumbText="Fabrics"
-        bgImage={fabricsHeaderImg}
-        compact={true}
-      />
-
-      <section className="py-12 bg-[#F8F9FA] min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
-          {/* Category Filter Pills */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-md space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Filter by Fabric Type ({fabricsList.length} Varieties):
-            </span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'all'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                All Fabrics ({fabricsList.length})
-              </button>
-              {fabricsList.map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    activeTab === item.id
-                      ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* FABRICS CARDS LIST (MATCHING PICKLES & MILLETS PAGE LAYOUT) */}
-          <div className="space-y-8">
-            {filteredList.map(item => (
-              <div
-                key={item.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col md:flex-row items-stretch"
-              >
-                {/* Product Image Container */}
-                <div className="w-full md:w-[380px] lg:w-[440px] shrink-0 relative h-72 md:h-auto min-h-[300px] md:min-h-[360px] overflow-hidden bg-slate-50/80 flex items-center justify-center p-4">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full max-h-[380px] sm:max-h-[420px] object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-
-                {/* Right Content Column */}
-                <div className="flex-1 p-6 sm:p-7 space-y-5 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    
-                    {/* Title */}
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#031322] leading-tight">
-                        {item.name}
-                      </h2>
-                    </div>
-
-                    {/* MANUFACTURING / WEAVING PROCESS TEXT BOX */}
-                    <div className="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-200 space-y-2">
-                      <h4 className="text-xs font-bold text-[#0D3B66] uppercase tracking-wider flex items-center gap-2">
-                        <Factory className="w-4 h-4 text-[#0077B6]" />
-                        Weaving & Textile Processing Method:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.manufacturingProcess}
-                      </p>
-                    </div>
-
-                    {/* INGREDIENTS / FIBER COMPOSITION */}
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                        Fiber Composition & Raw Yarns:
-                      </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.specifications.map((ing, i) => (
-                          <span key={i} className="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium border border-slate-200">
-                            {ing}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    
-                    <div className="bg-[#FFFBEB] rounded-2xl p-4 border border-amber-200/80 space-y-1.5">
-                      <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-600" />
-                        Fabric Characteristics & Ideal Uses:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.fabricFeatures}
-                      </p>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
-                      <QuoteNowButton itemName={item.name} />
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-    </div>
+    <SectorCatalogView
+      pageTitle="Fabrics & Textiles"
+      breadcrumbText="Fabrics"
+      headerImage={fabricsHeaderImg}
+      filterLabel={`Filter by Fabric Type (${fabricsList.length} Varieties):`}
+      allFilterLabel={`All Fabrics (${fabricsList.length})`}
+      processLabel="Weaving & Textile Processing Method:"
+      tagsLabel="Fiber Composition & Raw Yarns:"
+      highlightLabel="Fabric Characteristics & Ideal Uses:"
+      items={fabricsList.map((item) => ({
+        id: item.id,
+        name: item.name,
+        image: item.image,
+        process: item.manufacturingProcess,
+        tags: item.specifications,
+        highlightText: item.fabricFeatures,
+      }))}
+    />
   );
 };

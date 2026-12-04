@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { PageHeader } from '../components/layout/PageHeader';
-import { Factory, Sparkles, Stethoscope, ShieldCheck } from 'lucide-react';
-import { QuoteNowButton } from '../components/common/QuoteNowButton';
+import React from 'react';
+import { Stethoscope, ShieldCheck } from 'lucide-react';
+import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
 import surgicalInstrumentsImg from '../assets/images/medical-surgical-instruments.jpg';
 import nitrileGlovesImg from '../assets/images/medical-nitrile-gloves.avif';
@@ -9,8 +8,6 @@ import woundDressingsImg from '../assets/images/medical-wound-dressings.jpg';
 import orthopedicImplantsImg from '../assets/images/medical-orthopedic-implants.jpg';
 import medicalTubingImg from '../assets/images/medical-tubing.jpg';
 import ppeCoverallsImg from '../assets/images/medical-ppe-coveralls.jpg';
-
-const medicalMainImg = surgicalInstrumentsImg;
 
 interface MedicalItem {
   id: string;
@@ -22,13 +19,11 @@ interface MedicalItem {
 }
 
 export const MedicalMaterialsPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('all');
-
   const medicalItems: MedicalItem[] = [
     {
       id: 'surgical-instruments',
       name: 'Precision Surgical Instruments & Stainless Steel Tools',
-      image: medicalMainImg,
+      image: surgicalInstrumentsImg,
       manufacturingProcess: 'Forged from surgical-grade AISI 316L stainless steel, precision CNC machined, vacuum heat-treated for extreme hardness, passivated to resist corrosion, and 100% laser-inspected for microscopic dimensional accuracy.',
       specifications: ['AISI 316L Surgical Stainless Steel', 'Titanium Alloy Coating', 'Passivation Layer'],
       clinicalUtility: 'Ensures bio-compatibility, zero rust or oxidation under autoclave sterilization, ultra-sharp cutting edges, and lifetime durability in operating theaters.'
@@ -75,137 +70,30 @@ export const MedicalMaterialsPage: React.FC = () => {
     }
   ];
 
-  const filteredItems = activeTab === 'all'
-    ? medicalItems
-    : medicalItems.filter(item => item.id === activeTab);
-
   return (
-    <div>
-      <PageHeader
-        title="Medical Materials & Healthcare Supplies"
-        breadcrumbText="Medical Materials"
-        bgImage={medicalMainImg}
-        compact={true}
-      />
-
-      <section className="py-12 bg-[#F8F9FA] min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
-          {/* Category Selector Bar */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-md space-y-3">
-            <div className="flex items-center gap-2">
-              <Stethoscope className="w-5 h-5 text-[#0077B6]" />
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Medical & Healthcare Materials Catalog ({medicalItems.length} Products):
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'all'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                All Medical Materials ({medicalItems.length})
-              </button>
-              {medicalItems.map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    activeTab === item.id
-                      ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  }`}
-                >
-                  {item.name.split(' ')[0]} {item.name.split(' ')[1]}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Medical Items Grid */}
-          <div className="space-y-8">
-            {filteredItems.map(item => (
-              <div 
-                key={item.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col md:flex-row items-stretch"
-              >
-                {/* Product Image Container */}
-                <div className="w-full md:w-[380px] lg:w-[440px] shrink-0 relative h-72 md:h-auto min-h-[300px] md:min-h-[360px] overflow-hidden bg-slate-50 flex items-center justify-center p-4">
-                  <img 
-                    src={item.image} 
-                    alt={item.name} 
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full max-h-[380px] sm:max-h-[420px] object-cover rounded-2xl drop-shadow-md transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-
-                {/* Content Container */}
-                <div className="flex-1 p-6 sm:p-7 space-y-5 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    
-                    {/* Title */}
-                    <div className="flex items-start justify-between gap-4">
-                      <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#031322] leading-tight">
-                        {item.name}
-                      </h2>
-                      <span className="shrink-0 bg-sky-50 text-[#0077B6] border border-sky-200 text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5" /> ISO 13485
-                      </span>
-                    </div>
-
-                    {/* Manufacturing Process Text Box */}
-                    <div className="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-200 space-y-2">
-                      <h4 className="text-xs font-bold text-[#0D3B66] uppercase tracking-wider flex items-center gap-2">
-                        <Factory className="w-4 h-4 text-[#0077B6]" />
-                        Manufacturing & Processing Protocol:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.manufacturingProcess}
-                      </p>
-                    </div>
-
-                    {/* INGREDIENTS / MATERIAL COMPOSITION */}
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                        Material Composition & Standards:
-                      </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.specifications.map((ing, i) => (
-                          <span key={i} className="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium border border-slate-200">
-                            {ing}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Purpose Of Materials */}
-                    <div className="bg-[#E0F2FE] rounded-2xl p-4 border border-sky-200 space-y-1.5">
-                      <h4 className="text-xs font-bold text-[#0369A1] uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-[#0284C7]" />
-                        Clinical Purpose & Efficacy:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.clinicalUtility}
-                      </p>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
-                      <QuoteNowButton itemName={item.name} />
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-    </div>
+    <SectorCatalogView
+      pageTitle="Medical Materials & Healthcare Supplies"
+      breadcrumbText="Medical Materials"
+      headerImage={surgicalInstrumentsImg}
+      filterLabel={`Medical & Healthcare Materials Catalog (${medicalItems.length} Products):`}
+      filterHeaderIcon={<Stethoscope className="w-5 h-5 text-[#0077B6]" />}
+      allFilterLabel={`All Medical Materials (${medicalItems.length})`}
+      getFilterButtonLabel={(item) => `${item.name.split(' ')[0]} ${item.name.split(' ')[1]}`}
+      imageVariant="tall-cover"
+      processLabel="Manufacturing & Processing Protocol:"
+      tagsLabel="Material Composition & Standards:"
+      highlightLabel="Clinical Purpose & Efficacy:"
+      highlightTone="sky"
+      badgeText="ISO 13485"
+      badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
+      items={medicalItems.map((item) => ({
+        id: item.id,
+        name: item.name,
+        image: item.image,
+        process: item.manufacturingProcess,
+        tags: item.specifications,
+        highlightText: item.clinicalUtility,
+      }))}
+    />
   );
 };

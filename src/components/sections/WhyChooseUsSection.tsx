@@ -1,6 +1,5 @@
 import React from 'react';
 import { FeatureCard } from '../cards/FeatureCard';
-import { ShieldCheck, Award, Zap, Users, Globe2, DollarSign, Headphones, Truck } from 'lucide-react';
 
 export const WhyChooseUsSection: React.FC = () => {
   const features = [

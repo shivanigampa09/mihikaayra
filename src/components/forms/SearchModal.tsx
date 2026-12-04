@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Search, ArrowRight, Tag } from 'lucide-react';
 import { useQuote } from '../../context/QuoteContext';
-import { ALL_PRODUCTS, PRODUCT_CATEGORIES } from '../../constants/productsData';
+import { ALL_PRODUCTS, PRODUCT_CATEGORIES, getCategoryRoute } from '../../constants/productsData';
 
 export const SearchModal: React.FC = () => {
   const { isSearchOpen, closeSearchModal } = useQuote();
@@ -125,7 +125,7 @@ export const SearchModal: React.FC = () => {
                     {filteredCategories.map(c => (
                       <Link
                         key={c.id}
-                        to={`/products?category=${c.id}`}
+                        to={getCategoryRoute(c.id)}
                         onClick={closeSearchModal}
                         className="p-2.5 rounded-xl border border-slate-200 hover:border-[#0077B6] hover:bg-slate-50 transition-colors flex items-center gap-2.5"
                       >

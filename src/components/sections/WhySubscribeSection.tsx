@@ -34,7 +34,7 @@ export const WhySubscribeSection: React.FC = () => {
     },
     {
       emoji: '🏭',
-      title: 'China Factory Visit',
+      title: 'Factory Visit',
       description: 'Dedicated physical factory audits, assembly line verifications, and supplier background checks across major manufacturing hubs.',
     },
     {
@@ -127,31 +127,29 @@ export const WhySubscribeSection: React.FC = () => {
           </p>
         </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {highlights.map((item, idx) => {
-            return (
-              <div
-                key={idx}
-                className="group relative bg-white rounded-2xl p-7 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-[#0077B6] transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden"
-              >
-                                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0077B6] via-[#00B4D8] to-[#90E0EF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {highlights.map((item, idx) => (
+            <div
+              key={idx}
+              className="group relative bg-white rounded-2xl p-7 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-[#0077B6] transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0077B6] via-[#00B4D8] to-[#90E0EF] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                <div className="space-y-4 relative z-10">
-                                    <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-sky-50 text-3xl sm:text-4xl flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-md group-hover:scale-110 group-hover:bg-[#0077B6]/10">
-                    <span>{item.emoji}</span>
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-[#031322] group-hover:text-[#0077B6] transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {item.description}
-                  </p>
+              <div className="space-y-4 relative z-10">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-sky-50 text-3xl sm:text-4xl flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-md group-hover:scale-110 group-hover:bg-[#0077B6]/10">
+                  <span>{item.emoji}</span>
                 </div>
+
+                <h3 className="text-lg sm:text-xl font-bold text-[#031322] group-hover:text-[#0077B6] transition-colors leading-snug">
+                  {item.title}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  {item.description}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
       </div>

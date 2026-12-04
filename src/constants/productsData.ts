@@ -21,20 +21,20 @@ import categoryJuteBagsImg from '../assets/images/category-jute-bags.png';
 
 // Product Items Images - Powders & Spices
 import redChillisImg from '../assets/images/red-chillies.jpeg';
-import turmericImg from '../assets/images/turmeric_whole.svg';
-import blackPepperImg from '../assets/images/black_pepper.svg';
-import clovesImg from '../assets/images/black_pepper.svg';
-import greenCardamomImg from '../assets/images/black_pepper.svg';
-import cinnamonImg from '../assets/images/black_pepper.svg';
-import cuminSeedsImg from '../assets/images/black_pepper.svg';
-import corianderSeedsImg from '../assets/images/black_pepper.svg';
-import redChilliPowderImg from '../assets/images/black_pepper.svg';
+import turmericImg from '../assets/images/turmeric.jpeg';
+import blackPepperImg from '../assets/images/black-pepper.jpeg';
+import clovesImg from '../assets/images/cloves.jpeg';
+import greenCardamomImg from '../assets/images/green-cardamom.jpeg';
+import cinnamonImg from '../assets/images/cinnamon.jpeg';
+import cuminSeedsImg from '../assets/images/cumin-seeds.jpeg';
+import corianderSeedsImg from '../assets/images/coriander-seeds.jpeg';
+import redChilliPowderImg from '../assets/images/red-chilli-powder.jpeg';
 import nallaKaramImg from '../assets/images/nalla_karam_powder_1786093143622.jpg';
-import teaPowderImg from '../assets/images/tea_powder.svg';
-import turmericPowderImg from '../assets/images/turmeric_powder.svg';
-import toorDalImg from '../assets/images/toor_dal.svg';
-import sambarPowderImg from '../assets/images/sambar_powder.svg';
-import rasamPowderImg from '../assets/images/rasam_powder.svg';
+import teaPowderImg from '../assets/images/tea-powder.png';
+import turmericPowderImg from '../assets/images/turmeric-powder.png';
+import toorDalImg from '../assets/images/toor-dal-karam.png';
+import sambarPowderImg from '../assets/images/sambar-powder.png';
+import rasamPowderImg from '../assets/images/rasam-powder.png';
 import kuraKaramImg from '../assets/images/kura-karam.png';
 
 // Product Items Images - Sweets & Snacks
@@ -1484,3 +1484,36 @@ export const ALL_PRODUCTS: ProductItem[] = [
     isFeatured: true
   }
 ];
+
+export const CATEGORY_ROUTES: Record<string, string> = {
+  pickles: '/pickles',
+  sweets: '/sweets-and-snacks',
+  snacks: '/sweets-and-snacks',
+  millets: '/millets',
+  podies: '/podies',
+  powders: '/podies',
+  'jute-bags': '/jute-bags',
+  'jug-bags': '/jute-bags',
+  honey: '/honey',
+  fishes: '/fishes',
+  'dry-fruits': '/dry-fruits',
+  cosmetics: '/cosmetics',
+  handcraft: '/handcraft',
+  handcrafts: '/handcraft',
+  textiles: '/fabrics',
+  fabrics: '/fabrics',
+  'gaming-products': '/gaming',
+  gaming: '/gaming',
+  interiors: '/interiors',
+  'home-interiors': '/interiors',
+  automobiles: '/automobiles',
+  industrial: '/industrial',
+  'medical-materials': '/medical-materials',
+  medical: '/medical-materials',
+  'engineering-materials': '/engineering-materials',
+  engineering: '/engineering-materials',
+};
+
+/** Resolves a product category or sector slug to its dedicated page route. */
+export const getCategoryRoute = (categoryId: string): string =>
+  CATEGORY_ROUTES[categoryId] ?? `/products?category=${categoryId}`;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, User, Package, Calendar, Truck, FileText, CheckCircle, LogOut } from 'lucide-react';
-import { PRODUCT_CATEGORIES } from '../../constants/productsData';
+import { PRODUCT_CATEGORIES, getCategoryRoute } from '../../constants/productsData';
 import { useQuote } from '../../context/QuoteContext';
 import { useAuth } from '../../context/AuthContext';
 import { Logo } from '../common/Logo';
@@ -212,27 +212,7 @@ export const Navbar: React.FC = () => {
                                 <Link
                                   key={cat.id}
                                   onClick={() => setIsMegaMenuOpen(false)}
-                                  to={
-                                    cat.id === 'pickles' ? '/pickles' :
-                                    cat.id === 'sweets' ? '/sweets-and-snacks' :
-                                    cat.id === 'millets' ? '/millets' :
-                                    cat.id === 'snacks' ? '/sweets-and-snacks' :
-                                    cat.id === 'podies' ? '/podies' :
-                                    cat.id === 'jute-bags' ? '/jute-bags' :
-                                    cat.id === 'honey' ? '/honey' :
-                                    cat.id === 'fishes' ? '/fishes' :
-                                    cat.id === 'dry-fruits' ? '/dry-fruits' :
-                                    cat.id === 'cosmetics' ? '/cosmetics' :
-                                    cat.id === 'handcraft' ? '/handcraft' :
-                                    cat.id === 'textiles' ? '/fabrics' :
-                                    cat.id === 'gaming-products' ? '/gaming' :
-                                    cat.id === 'interiors' ? '/interiors' :
-                                    cat.id === 'automobiles' ? '/automobiles' :
-                                    cat.id === 'industrial' ? '/industrial' :
-                                    cat.id === 'medical-materials' ? '/medical-materials' :
-                                    cat.id === 'engineering-materials' ? '/engineering-materials' :
-                                    `/products?category=${cat.id}`
-                                  }
+                                  to={getCategoryRoute(cat.id)}
                                   className="group/item p-2 rounded-xl hover:bg-white/10 transition-colors flex items-center gap-2.5"
                                 >
                                   <img 
@@ -552,30 +532,19 @@ export const Navbar: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>Import Export Code (IEC)</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>Certificate of Origin (COO)</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>Phytosanitary Certificate</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>APEDA & FSSAI Licenses</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>Bill of Lading (B/L) & Invoice</span>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>SGS Lab Analysis (COA)</span>
-                  </div>
+                  {[
+                    'Import Export Code (IEC)',
+                    'Certificate of Origin (COO)',
+                    'Phytosanitary Certificate',
+                    'APEDA & FSSAI Licenses',
+                    'Bill of Lading (B/L) & Invoice',
+                    'SGS Lab Analysis (COA)',
+                  ].map((docLabel) => (
+                    <div key={docLabel} className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
+                      <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                      <span>{docLabel}</span>
+                    </div>
+                  ))}
                 </div>
 
                 <button

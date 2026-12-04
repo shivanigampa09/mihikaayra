@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ProductItem } from '../../types';
 import { Globe, ArrowRight } from 'lucide-react';
-import { useQuote } from '../../context/QuoteContext';
 import { QuoteNowButton } from '../common/QuoteNowButton';
 
 interface ProductCardProps {
@@ -10,8 +9,6 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { openQuoteModal } = useQuote();
-
   return (
     <div className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1">
       {/* Card Image & Badges */}

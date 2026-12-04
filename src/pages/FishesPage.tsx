@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { PageHeader } from '../components/layout/PageHeader';
-import { Factory, Sparkles } from 'lucide-react';
-import { QuoteNowButton } from '../components/common/QuoteNowButton';
+import React from 'react';
+import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
 import catlaImg from '../assets/images/catla.jpeg';
 import crabsImg from '../assets/images/crabs.jpeg';
@@ -27,8 +25,6 @@ interface FishItem {
 }
 
 export const FishesPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('all');
-
   const fishesList: FishItem[] = [
     {
       id: 'prawns',
@@ -129,159 +125,33 @@ export const FishesPage: React.FC = () => {
     }
   ];
 
-  const filteredFishes = activeTab === 'all'
-    ? fishesList
-    : activeTab === 'seafood'
-    ? fishesList.filter(f => (f.category || 'seafood') === 'seafood')
-    : activeTab === 'eggs'
-    ? fishesList.filter(f => f.category === 'eggs' || f.id === 'eggs')
-    : fishesList.filter(f => f.id === activeTab);
+  const seafoodCount = fishesList.filter((f) => (f.category || 'seafood') === 'seafood').length;
+  const eggsCount = fishesList.filter((f) => f.category === 'eggs' || f.id === 'eggs').length;
 
   return (
-    <div>
-      <PageHeader
-        title="Seafood and Eggs and Meat"
-        breadcrumbText="Seafood and Eggs and Meat"
-        compact={true}
-        showCloseButton={true}
-      />
-      <section className="py-12 bg-[#F8F9FA] min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
-          {/* Category Filter Pills */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-md space-y-4">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Filter Category & Items ({fishesList.length} Items):
-            </span>
-
-            {/* Sector Level Buttons */}
-            <div className="flex flex-wrap gap-2 pb-3 border-b border-slate-100">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'all'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                All ({fishesList.length})
-              </button>
-              <button
-                onClick={() => setActiveTab('seafood')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'seafood'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                Seafood Products (11)
-              </button>
-              <button
-                onClick={() => setActiveTab('eggs')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'eggs'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                Eggs & Poultry (1)
-              </button>
-            </div>
-
-            {/* Individual Item Buttons */}
-            <div className="flex flex-wrap gap-2">
-              {fishesList.map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                    activeTab === item.id
-                      ? 'bg-[#0077B6] text-white shadow-sm'
-                      : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/80'
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Fishes Cards List */}
-          <div className="space-y-8">
-            {filteredFishes.map(item => (
-              <div
-                key={item.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col md:flex-row items-stretch"
-              >
-                {/* Compact Left Image Column */}
-                <div className="w-full md:w-64 lg:w-72 shrink-0 relative h-52 md:h-auto overflow-hidden bg-slate-100 flex items-center justify-center p-3">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover md:object-contain rounded-2xl transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-
-                {/* Right Content Column */}
-                <div className="flex-1 p-6 sm:p-7 space-y-5 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    
-                    {/* Title */}
-                    <div>
-                      <h2 className="text-2xl font-bold font-serif text-[#031322] leading-tight">
-                        {item.name}
-                      </h2>
-                    </div>
-
-                    {/* Manufacturing Process Text Box */}
-                    <div className="bg-[#F8FAFC] rounded-2xl p-4.5 border border-slate-200 space-y-2">
-                      <h4 className="text-xs font-bold text-[#0D3B66] uppercase tracking-wider flex items-center gap-2">
-                        <Factory className="w-4 h-4 text-[#0077B6]" />
-                        Catching & Processing:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.manufacturingProcess}
-                      </p>
-                    </div>
-
-                    {/* Ingredients List */}
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                        Natural Contents:
-                      </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.ingredients.map((ing, i) => (
-                          <span key={i} className="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium border border-slate-200">
-                            {ing}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    
-                    <div className="bg-[#FFFBEB] rounded-2xl p-4 border border-amber-200/80 space-y-1.5">
-                      <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-600" />
-                        Nutritional Benefits:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.purposeOfIngredients}
-                      </p>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
-                      <QuoteNowButton itemName={item.name} />
-                    </div>
-
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+    <SectorCatalogView
+      pageTitle="Seafood and Eggs and Meat"
+      breadcrumbText="Seafood and Eggs and Meat"
+      filterLabel={`Filter Category & Items (${fishesList.length} Items):`}
+      allFilterLabel={`All (${fishesList.length})`}
+      extraFilterGroups={[
+        { value: 'seafood', label: `Seafood Products (${seafoodCount})` },
+        { value: 'eggs', label: `Eggs & Poultry (${eggsCount})` },
+      ]}
+      separateGroupButtons={true}
+      imageVariant="compact-cover"
+      processLabel="Catching & Processing:"
+      tagsLabel="Natural Contents:"
+      highlightLabel="Nutritional Benefits:"
+      items={fishesList.map((item) => ({
+        id: item.id,
+        name: item.name,
+        image: item.image,
+        filterGroup: item.category || (item.id === 'eggs' ? 'eggs' : 'seafood'),
+        process: item.manufacturingProcess,
+        tags: item.ingredients,
+        highlightText: item.purposeOfIngredients,
+      }))}
+    />
   );
 };

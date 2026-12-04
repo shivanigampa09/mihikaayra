@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../components/layout/PageHeader';
-import { ALL_PRODUCTS, PRODUCT_CATEGORIES } from '../constants/productsData';
+import { ALL_PRODUCTS, PRODUCT_CATEGORIES, CATEGORY_ROUTES } from '../constants/productsData';
 import { ProductCard } from '../components/cards/ProductCard';
-import { Search, Filter, RefreshCw, Package } from 'lucide-react';
+import { Search, RefreshCw, Package } from 'lucide-react';
 
 export const Products: React.FC = () => {
   const navigate = useNavigate();
@@ -14,38 +14,18 @@ export const Products: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    if (categoryParam === 'pickles') { navigate('/pickles'); return; }
-    if (categoryParam === 'sweets') { navigate('/sweets'); return; }
-    if (categoryParam === 'millets') { navigate('/millets'); return; }
-    if (categoryParam === 'snacks') { navigate('/snacks'); return; }
-    if (categoryParam === 'podies') { navigate('/podies'); return; }
-    if (categoryParam === 'jute-bags' || categoryParam === 'jug-bags') { navigate('/jute-bags'); return; }
-    if (categoryParam === 'honey') { navigate('/honey'); return; }
-    if (categoryParam === 'fishes') { navigate('/fishes'); return; }
-    if (categoryParam === 'dry-fruits') { navigate('/dry-fruits'); return; }
-    if (categoryParam === 'cosmetics') { navigate('/cosmetics'); return; }
-    if (categoryParam === 'handcraft' || categoryParam === 'handcrafts') { navigate('/handcraft'); return; }
-    if (categoryParam === 'textiles' || categoryParam === 'fabrics') { navigate('/fabrics'); return; }
-    if (categoryParam === 'gaming-products' || categoryParam === 'gaming') { navigate('/gaming'); return; }
-    if (categoryParam === 'interiors' || categoryParam === 'home-interiors') { navigate('/interiors'); return; }
+    if (CATEGORY_ROUTES[categoryParam]) {
+      navigate(CATEGORY_ROUTES[categoryParam]);
+      return;
+    }
     setSelectedCategory(categoryParam);
   }, [categoryParam, navigate]);
 
   const handleCategoryChange = (catId: string) => {
-    if (catId === 'pickles') { navigate('/pickles'); return; }
-    if (catId === 'sweets') { navigate('/sweets'); return; }
-    if (catId === 'millets') { navigate('/millets'); return; }
-    if (catId === 'snacks') { navigate('/snacks'); return; }
-    if (catId === 'podies') { navigate('/podies'); return; }
-    if (catId === 'jute-bags' || catId === 'jug-bags') { navigate('/jute-bags'); return; }
-    if (catId === 'honey') { navigate('/honey'); return; }
-    if (catId === 'fishes') { navigate('/fishes'); return; }
-    if (catId === 'dry-fruits') { navigate('/dry-fruits'); return; }
-    if (catId === 'cosmetics') { navigate('/cosmetics'); return; }
-    if (catId === 'handcraft' || catId === 'handcrafts') { navigate('/handcraft'); return; }
-    if (catId === 'textiles' || catId === 'fabrics') { navigate('/fabrics'); return; }
-    if (catId === 'gaming-products' || catId === 'gaming') { navigate('/gaming'); return; }
-    if (catId === 'interiors' || catId === 'home-interiors') { navigate('/interiors'); return; }
+    if (CATEGORY_ROUTES[catId]) {
+      navigate(CATEGORY_ROUTES[catId]);
+      return;
+    }
     setSelectedCategory(catId);
     if (catId === 'all') {
       searchParams.delete('category');

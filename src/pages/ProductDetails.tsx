@@ -4,12 +4,10 @@ import { ALL_PRODUCTS } from '../constants/productsData';
 import { PageHeader } from '../components/layout/PageHeader';
 import { ProductCard } from '../components/cards/ProductCard';
 import { Globe, CheckCircle2 } from 'lucide-react';
-import { useQuote } from '../context/QuoteContext';
 import { QuoteNowButton } from '../components/common/QuoteNowButton';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { openQuoteModal } = useQuote();
 
   const product = ALL_PRODUCTS.find(p => p.id === id) || ALL_PRODUCTS[0];
   const [selectedImg, setSelectedImg] = useState(product.image);

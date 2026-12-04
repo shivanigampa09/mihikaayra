@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
-import { PageHeader } from '../components/layout/PageHeader';
-import { CheckCircle2, Leaf, Sparkles } from 'lucide-react';
-import { QuoteNowButton } from '../components/common/QuoteNowButton';
-import { useQuote } from '../context/QuoteContext';
+import React from 'react';
+import { Leaf } from 'lucide-react';
+import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
 import milletProsoImg from '../assets/images/proso_millet.png';
 import milletSorghumImg from '../assets/images/sorghum_millet.png';
@@ -14,7 +12,6 @@ import milletLittleImg from '../assets/images/little-millet.png';
 import milletBarnyardImg from '../assets/images/barnyard-millet.png';
 import milletsHeaderImg from '../assets/images/category-millets.png';
 
-
 interface MilletItem {
   id: string;
   name: string;
@@ -25,9 +22,6 @@ interface MilletItem {
 }
 
 export const MilletsPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('all');
-  const { openQuoteModal } = useQuote();
-
   const milletsList: MilletItem[] = [
     {
       id: 'foxtail-millet',
@@ -127,128 +121,25 @@ export const MilletsPage: React.FC = () => {
     }
   ];
 
-  const filteredMillets = activeTab === 'all' 
-    ? milletsList 
-    : milletsList.filter(m => m.id === activeTab);
-
   return (
-    <div>
-      <PageHeader
-        title="Ancient Superfood Millets"
-        breadcrumbText="Millets"
-        bgImage={milletsHeaderImg}
-        compact={true}
-      />
-
-      <section className="py-12 bg-[#F8F9FA] min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          
-          {/* Category Selector Tabs */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
-              Filter by Millet Variety ({milletsList.length} Items):
-            </span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all border cursor-pointer ${
-                  activeTab === 'all'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] border-[#0D3B66] shadow-md'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-                }`}
-              >
-                All Millets ({milletsList.length})
-              </button>
-              {milletsList.map(millet => (
-                <button
-                  key={millet.id}
-                  onClick={() => setActiveTab(millet.id)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-bold transition-all border cursor-pointer ${
-                    activeTab === millet.id
-                      ? 'bg-[#0D3B66] text-[#D4AF37] border-[#0D3B66] shadow-md'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-                  }`}
-                >
-                  {millet.name.replace(' Unpolished', '')}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* MILLETS GRID (1 COL ON MOBILE, 2 COLS ON LAPTOP: 1, 2 DOWN 3, 4) */}
-          <div className="space-y-8">
-            {filteredMillets.map(millet => (
-              <div 
-                key={millet.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col md:flex-row items-stretch"
-              >
-                {/* Product Image Container */}
-                <div className="w-full md:w-[380px] lg:w-[440px] shrink-0 relative h-72 md:h-auto min-h-[300px] md:min-h-[360px] overflow-hidden bg-slate-50/80 flex items-center justify-center p-4">
-                  <img 
-                    src={millet.image} 
-                    alt={millet.name} 
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full max-h-[380px] sm:max-h-[420px] object-contain transition-transform duration-500 hover:scale-105 drop-shadow-md"
-                  />
-                </div>
-
-                {/* Content Container */}
-                <div className="flex-1 p-6 sm:p-7 space-y-5 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    
-                    {/* Title */}
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#031322] leading-tight">
-                        {millet.name}
-                      </h2>
-                    </div>
-
-                    {/* Manufacturing Process Text Box */}
-                    <div className="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-200 space-y-2">
-                      <h4 className="text-xs font-bold text-[#0D3B66] uppercase tracking-wider flex items-center gap-2">
-                        <Leaf className="w-4 h-4 text-[#0077B6]" />
-                        Harvesting & Processing:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {millet.manufacturingProcess}
-                      </p>
-                    </div>
-
-                    {/* Nutritional Benefits */}
-                    <div className="bg-[#FFFBEB] rounded-2xl p-4 border border-amber-200/80 space-y-1.5">
-                      <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-600" />
-                        Nutritional Benefits:
-                      </h4>
-                      <ul className="text-xs text-slate-700 leading-relaxed font-sans list-disc list-inside space-y-1">
-                        {millet.nutritionalBenefits.map((benefit, i) => (
-                          <li key={i}>{benefit}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Key Highlights */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                      {millet.keyHighlights.map((hl, i) => (
-                        <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{hl}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
-                      <QuoteNowButton itemName={millet.name} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-    </div>
+    <SectorCatalogView
+      pageTitle="Ancient Superfood Millets"
+      breadcrumbText="Millets"
+      headerImage={milletsHeaderImg}
+      filterLabel={`Filter by Millet Variety (${milletsList.length} Items):`}
+      allFilterLabel={`All Millets (${milletsList.length})`}
+      getFilterButtonLabel={(item) => item.name.replace(' Unpolished', '')}
+      processLabel="Harvesting & Processing:"
+      processIcon={<Leaf className="w-4 h-4 text-[#0077B6]" />}
+      highlightLabel="Nutritional Benefits:"
+      items={milletsList.map((millet) => ({
+        id: millet.id,
+        name: millet.name,
+        image: millet.image,
+        process: millet.manufacturingProcess,
+        highlightBullets: millet.nutritionalBenefits,
+        keyHighlights: millet.keyHighlights,
+      }))}
+    />
   );
 };

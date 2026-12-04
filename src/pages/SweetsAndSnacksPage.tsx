@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import { PageHeader } from '../components/layout/PageHeader';
-import { Factory, Sparkles } from 'lucide-react';
-import { QuoteNowButton } from '../components/common/QuoteNowButton';
+import React from 'react';
+import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 
 import mysorePakImg from '../assets/images/mysore_pak.png';
 import ribbonPakodaImg from '../assets/images/ribbon-pakoda.png';
@@ -15,7 +13,6 @@ import murukuluImg from '../assets/images/murukulu.png';
 import mahuaCookiesImg from '../assets/images/mahua-cookies.png';
 import sweetsHeaderImg from '../assets/images/category-snacks.png';
 
-
 interface FoodItem {
   id: string;
   name: string;
@@ -27,8 +24,6 @@ interface FoodItem {
 }
 
 export const SweetsAndSnacksPage: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('all');
-
   const foodList: FoodItem[] = [
     // SWEETS
     {
@@ -224,156 +219,32 @@ export const SweetsAndSnacksPage: React.FC = () => {
     }
   ];
 
-  const filteredItems = activeTab === 'all'
-    ? foodList
-    : activeTab === 'sweets'
-    ? foodList.filter(item => item.category === 'sweet')
-    : activeTab === 'snacks'
-    ? foodList.filter(item => item.category === 'snack')
-    : foodList.filter(item => item.id === activeTab);
+  const sweetsCount = foodList.filter((item) => item.category === 'sweet').length;
+  const snacksCount = foodList.filter((item) => item.category === 'snack').length;
 
   return (
-    <div>
-      <PageHeader
-        title="Sweets & Snacks"
-        breadcrumbText="Sweets & Snacks"
-        bgImage={sweetsHeaderImg}
-        compact={true}
-      />
-
-      <section className="py-12 bg-[#F8F9FA] min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
-          {/* Category Filter Pills */}
-          <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-md space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
-              Filter by Sweets & Snacks Variety ({foodList.length} Items):
-            </span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'all'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                All Sweets & Snacks ({foodList.length})
-              </button>
-              <button
-                onClick={() => setActiveTab('sweets')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'sweets'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                Traditional Sweets (5)
-              </button>
-              <button
-                onClick={() => setActiveTab('snacks')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'snacks'
-                    ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                }`}
-              >
-                Traditional Snacks (5)
-              </button>
-              {foodList.map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveTab(item.id)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    activeTab === item.id
-                      ? 'bg-[#0D3B66] text-[#D4AF37] shadow-md'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Food Items Grid */}
-          <div className="space-y-8">
-            {filteredItems.map(item => (
-              <div 
-                key={item.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col md:flex-row items-stretch"
-              >
-                {/* Product Image Container */}
-                <div className="w-full md:w-[380px] lg:w-[440px] shrink-0 relative h-72 md:h-auto min-h-[300px] md:min-h-[360px] overflow-hidden bg-slate-50/80 flex items-center justify-center p-4">
-                  <img 
-                    src={item.image} 
-                    alt={item.name} 
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full max-h-[380px] sm:max-h-[420px] object-contain drop-shadow-md transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-
-                {/* Content Container */}
-                <div className="flex-1 p-6 sm:p-7 space-y-5 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    
-                    {/* Title */}
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#031322] leading-tight">
-                        {item.name}
-                      </h2>
-                    </div>
-
-                    {/* Manufacturing Process Text Box */}
-                    <div className="bg-[#F8FAFC] rounded-2xl p-4 border border-slate-200 space-y-2">
-                      <h4 className="text-xs font-bold text-[#0D3B66] uppercase tracking-wider flex items-center gap-2">
-                        <Factory className="w-4 h-4 text-[#0077B6]" />
-                        Manufacturing Process:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.manufacturingProcess}
-                      </p>
-                    </div>
-
-                    {/* Ingredients List */}
-                    <div className="space-y-2">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-                        Ingredients:
-                      </h4>
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.ingredients.map((ing, i) => (
-                          <span key={i} className="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium border border-slate-200">
-                            {ing}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    
-                    <div className="bg-[#FFFBEB] rounded-2xl p-4 border border-amber-200/80 space-y-1.5">
-                      <h4 className="text-xs font-bold text-amber-900 uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-amber-600" />
-                        Purpose of Ingredients:
-                      </h4>
-                      <p className="text-xs text-slate-700 leading-relaxed font-sans">
-                        {item.purposeOfIngredients}
-                      </p>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="pt-4 border-t border-slate-100 flex items-center justify-end">
-                      <QuoteNowButton itemName={item.name} />
-                    </div>
-
-                  </div>
-
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-    </div>
+    <SectorCatalogView
+      pageTitle="Sweets & Snacks"
+      breadcrumbText="Sweets & Snacks"
+      headerImage={sweetsHeaderImg}
+      filterLabel={`Filter by Sweets & Snacks Variety (${foodList.length} Items):`}
+      allFilterLabel={`All Sweets & Snacks (${foodList.length})`}
+      extraFilterGroups={[
+        { value: 'sweets', label: `Traditional Sweets (${sweetsCount})` },
+        { value: 'snacks', label: `Traditional Snacks (${snacksCount})` },
+      ]}
+      processLabel="Manufacturing Process:"
+      tagsLabel="Ingredients:"
+      highlightLabel="Purpose of Ingredients:"
+      items={foodList.map((item) => ({
+        id: item.id,
+        name: item.name,
+        image: item.image,
+        filterGroup: item.category === 'sweet' ? 'sweets' : 'snacks',
+        process: item.manufacturingProcess,
+        tags: item.ingredients,
+        highlightText: item.purposeOfIngredients,
+      }))}
+    />
   );
 };
