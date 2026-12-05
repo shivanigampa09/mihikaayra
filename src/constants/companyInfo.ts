@@ -34,6 +34,8 @@ export const COMPANY_INFO = {
     instagram: "https://www.instagram.com/mihikaayra_exports/",
     facebook: "https://www.facebook.com/profile.php?id=61593477276304",
     youtube: "https://www.youtube.com/@Mihika_369",
+    linkedin: "https://linkedin.com",
+    twitter: "https://x.com",
   },
   googleMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3808.823908298711!2d78.3072236!3d17.372138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb97121bdfc08f%3A0x6b8761a3848b598b!2sAziznagar%2C%20Telangana%20500075!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
 };
