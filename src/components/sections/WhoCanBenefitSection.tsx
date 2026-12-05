@@ -1,14 +1,8 @@
 import React from 'react';
-import { Award, Boxes, Target } from 'lucide-react';
+import { Boxes, Target } from 'lucide-react';
 
 export const WhoCanBenefitSection: React.FC = () => {
   const targetAudience = [
-    {
-      icon: Award,
-      title: 'MSMEs Seeking Global Contracts',
-      description: 'Indian exporters looking to diversify markets and increase global visibility in emerging and developed international economies.',
-      accentColor: 'from-amber-500 to-orange-500',
-    },
     {
       icon: Boxes,
       title: 'Indian Manufacturers',
@@ -34,7 +28,7 @@ export const WhoCanBenefitSection: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {targetAudience.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -63,4 +57,3 @@ export const WhoCanBenefitSection: React.FC = () => {
     </section>
   );
 };
-

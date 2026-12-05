@@ -80,7 +80,7 @@ export const WhySubscribeSection: React.FC = () => {
     {
       emoji: '🌐',
       title: 'International Logistics',
-      description: 'Global multimodal freight forwarding by ocean, air, rail, and road connecting primary international trade lanes and ports.',
+      description: 'Global multimodal freight forwarding by ocean, air, and shipment connecting primary international trade lanes and ports.',
     },
     {
       emoji: '📑',

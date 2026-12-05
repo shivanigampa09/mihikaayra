@@ -92,12 +92,21 @@ export const ExportServices: React.FC = () => {
                   </h2>
                 </div>
                 <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-                  We aim to serve customers across Asia, Europe, Africa, the Middle East, North America, South America, and other international markets, subject to product availability and applicable export regulations.
+                  We serve international buyers, distributors, and trade partners across key global markets worldwide, subject to product availability and applicable export regulations:
                 </p>
-                <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs font-semibold text-slate-600">
-                  {['Asia', 'Europe', 'Africa', 'Middle East', 'North America', 'South America'].map((region, i) => (
-                    <span key={i} className="bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200/80">
-                      {region}
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-1.5 text-xs font-semibold text-slate-700">
+                  {[
+                    'India', 'USA', 'United Kingdom', 'China', 'Japan', 'Germany', 'France', 'Russia',
+                    'Canada', 'Australia', 'UAE', 'Saudi Arabia', 'Singapore', 'Malaysia', 'Indonesia',
+                    'Thailand', 'Vietnam', 'South Korea', 'Sri Lanka', 'Nepal', 'South Africa', 'Brazil',
+                    'Mexico', 'Italy', 'Spain', 'Netherlands', 'Switzerland', 'Turkey', 'New Zealand',
+                    'Qatar', 'Oman', 'Kuwait', 'Egypt', 'Nigeria', 'Kenya', 'Iraq', 'Iran', 'Afghanistan'
+                  ].map((country) => (
+                    <span
+                      key={country}
+                      className="bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200/80 hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-800 transition-colors"
+                    >
+                      {country}
                     </span>
                   ))}
                 </div>
