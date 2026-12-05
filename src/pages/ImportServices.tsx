@@ -3,7 +3,7 @@ import { PageHeader } from '../components/layout/PageHeader';
 import { Building2, CheckCircle2, ShieldCheck, Handshake, ArrowRight, PackageSearch } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
 import headerBg from '../assets/images/bamboo_products_1785757801080.jpg';
-import importGraphicImg from '../assets/images/from_the_world_to_india_import.jpg';
+import importGraphicImg from '../assets/images/import_world_to_india.jpg';
 
 export const ImportServices: React.FC = () => {
   const { openQuoteModal } = useQuote();
@@ -54,7 +54,7 @@ export const ImportServices: React.FC = () => {
           <div className="relative rounded-3xl overflow-hidden shadow-xl border border-slate-200/90 bg-white group hover:shadow-2xl transition-all duration-300">
             <img
               src={importGraphicImg}
-              alt="From the World to India - Importing Quality, Sourcing Globally, Delivering to India"
+              alt="From the World to India - Importing Quality, Connecting Global Sources"
               className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-[1.01]"
             />
           </div>

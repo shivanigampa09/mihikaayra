@@ -3,7 +3,7 @@ import { PageHeader } from '../components/layout/PageHeader';
 import { Globe, Ship, CheckCircle2, ArrowRight, PackageCheck } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
 import headerBg from '../assets/images/bamboo_products_1785757801080.jpg';
-import exportGraphicImg from '../assets/images/from_india_to_the_world_export.jpg';
+import exportGraphicImg from '../assets/images/export_india_to_world.jpg';
 
 export const ExportServices: React.FC = () => {
   const { openQuoteModal } = useQuote();
