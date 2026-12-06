@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Factory, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CheckCircle2, Factory, Sparkles, X } from 'lucide-react';
 import { PageHeader } from '../layout/PageHeader';
 import { QuoteNowButton } from '../common/QuoteNowButton';
 
@@ -24,6 +25,10 @@ interface SectorCatalogViewProps {
   pageTitle: string;
   breadcrumbText: string;
   headerImage?: string;
+  heroBannerImage?: string;
+  heroBannerAlt?: string;
+  afterFiltersSlot?: React.ReactNode;
+  afterProductsSlot?: React.ReactNode;
   filterLabel: string;
   allFilterLabel: string;
   filterHeaderIcon?: React.ReactNode;
@@ -65,6 +70,10 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
   pageTitle,
   breadcrumbText,
   headerImage,
+  heroBannerImage,
+  heroBannerAlt,
+  afterFiltersSlot,
+  afterProductsSlot,
   filterLabel,
   allFilterLabel,
   filterHeaderIcon,
@@ -84,6 +93,19 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
   items,
 }) => {
   const [activeTab, setActiveTab] = useState<string>('all');
+  const navigate = useNavigate();
+
+  const handleCloseHero = () => {
+    navigate('/');
+    setTimeout(() => {
+      const sectorsSection = document.getElementById('imports-exports-sectors') || document.getElementById('sectors');
+      if (sectorsSection) {
+        sectorsSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 500, behavior: 'smooth' });
+      }
+    }, 120);
+  };
 
   const filteredItems =
     activeTab === 'all'
@@ -127,12 +149,33 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
 
   return (
     <div>
-      <PageHeader
-        title={pageTitle}
-        breadcrumbText={breadcrumbText}
-        bgImage={headerImage}
-        compact={true}
-      />
+      {heroBannerImage ? (
+        <div className="bg-[#031322] pt-[72px] sm:pt-[76px] lg:pt-[102px] border-b-2 border-[#D4AF37]">
+          <div className="relative w-full">
+            <button
+              onClick={handleCloseHero}
+              title="Close page and go back"
+              aria-label="Close page and go back"
+              className="absolute top-3 right-3 sm:top-4 sm:right-6 z-40 bg-[#0D3B66]/90 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-slate-950 p-2 sm:p-2.5 rounded-full border-2 border-[#D4AF37]/80 hover:border-slate-950 shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer group flex items-center justify-center"
+            >
+              <X className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-90 transition-transform duration-300" />
+              <span className="sr-only">Close</span>
+            </button>
+            <img
+              src={heroBannerImage}
+              alt={heroBannerAlt || pageTitle}
+              className="w-full h-auto block"
+            />
+          </div>
+        </div>
+      ) : (
+        <PageHeader
+          title={pageTitle}
+          breadcrumbText={breadcrumbText}
+          bgImage={headerImage}
+          compact={true}
+        />
+      )}
 
       <section className="py-12 bg-[#F8F9FA] min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -183,6 +226,8 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
               </div>
             )}
           </div>
+
+          {afterFiltersSlot}
 
           <div className="space-y-8">
             {filteredItems.map((item) => (
@@ -281,6 +326,8 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
               </div>
             ))}
           </div>
+
+          {afterProductsSlot}
         </div>
       </section>
     </div>
