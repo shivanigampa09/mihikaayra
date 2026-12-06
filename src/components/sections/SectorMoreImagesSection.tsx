@@ -19,6 +19,11 @@ export const SectorMoreImagesSection: React.FC<SectorMoreImagesSectionProps> = (
 }) => {
   const [lightboxImage, setLightboxImage] = useState<SectorGalleryPhoto | null>(null);
 
+  const gridColsClass =
+    images.length === 3
+      ? 'grid-cols-1 sm:grid-cols-3 gap-5'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+
   return (
     <section className="pt-6 space-y-6">
       <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
@@ -37,7 +42,7 @@ export const SectorMoreImagesSection: React.FC<SectorMoreImagesSectionProps> = (
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className={gridColsClass}>
         {images.map((item, idx) => (
           <button
             key={idx}
