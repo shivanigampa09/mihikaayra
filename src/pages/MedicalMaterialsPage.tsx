@@ -16,6 +16,7 @@ import galleryLaboratory from '../assets/images/medical_gallery_laboratory.jpg';
 import galleryIcuWard from '../assets/images/medical_gallery_icu_ward.jpg';
 import gallerySurgicalSuite from '../assets/images/medical_gallery_surgical_suite.jpg';
 import galleryImagingMri from '../assets/images/medical_gallery_imaging_mri.jpg';
+import galleryQualityTestingLab from '../assets/images/medical_gallery_quality_testing_lab.jpg';
 
 interface MedicalItem {
   id: string;
@@ -76,6 +77,7 @@ const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryIcuWard, caption: 'ICU Patient Monitoring & Critical Care Systems' },
   { src: gallerySurgicalSuite, caption: 'Modern Surgical Theatres & Robotic OT Systems' },
   { src: galleryImagingMri, caption: 'Advanced CT, MRI & Diagnostic Imaging Suites' },
+  { src: galleryQualityTestingLab, caption: 'Biomedical & Implant Quality Testing Laboratory' },
 ];
 
 export const MedicalMaterialsPage: React.FC = () => {
