@@ -1,10 +1,69 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/jute_bags_exports_banner.jpg';
 import juteShoppingBagsImg from '../assets/images/jute-shopping-bags.webp';
 import juteJugBagsImg from '../assets/images/jute-jug-bags.webp';
 import juteFoodCarrierImg from '../assets/images/jute-food-carrier.webp';
-import juteBagsHeaderImg from '../assets/images/category-jute-bags.webp';
+
+import galleryManufacturing from '../assets/images/jute_bags_gallery_manufacturing.jpg';
+import galleryHandcraftedTotes from '../assets/images/jute_bags_gallery_handcrafted_totes.jpg';
+import galleryBulkSacks from '../assets/images/jute_bags_gallery_bulk_sacks.jpg';
+import galleryEcoPouches from '../assets/images/jute_bags_gallery_eco_pouches.jpg';
+
+const JUTE_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of jute bags are available in India?',
+    paragraphs: [
+      'India offers a wide range of jute bags, including shopping bags, tote bags, promotional bags, corporate gift bags, grocery bags, wine bags, beach bags, drawstring bags, lunch bags and customized packaging bags. These products are available in different sizes, designs, colours and finishes to meet various customer requirements.',
+    ],
+  },
+  {
+    question: '2. Which are the major jute bag manufacturing regions in India?',
+    paragraphs: [
+      'India has several important jute manufacturing regions, particularly in West Bengal, including Kolkata, Howrah, Hooghly and surrounding industrial areas. Other regions also contribute to jute product manufacturing and trading. These centres support the production of jute bags, packaging materials and eco-friendly textile products.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of jute bags?',
+    paragraphs: [
+      'Jute bags are widely used for shopping, grocery packaging, retail stores, promotional campaigns, corporate gifting, agricultural packaging, supermarkets, exhibitions and reusable packaging solutions. They are also popular among businesses looking for alternatives to conventional plastic packaging.',
+    ],
+  },
+  {
+    question: '4. Does India export jute bags to international markets?',
+    paragraphs: [
+      'Yes. India exports jute bags and various jute-based products to international markets, including Europe, the USA, the Middle East, Africa and Asia. Indian manufacturers and exporters supply standard and customized jute bags to international wholesalers, retailers, distributors and corporate buyers.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing jute bags?',
+    paragraphs: [
+      'International buyers should consider fabric quality, jute weight, GSM, bag dimensions, stitching strength, handle type, printing quality, finishing, colour options, customization, packaging and pricing. Buyers should also review product samples and confirm specifications before placing bulk orders.',
+    ],
+  },
+  {
+    question: '6. Which types of jute bags have strong demand in international markets?',
+    paragraphs: [
+      'Jute shopping bags, reusable tote bags, promotional bags, corporate gift bags, grocery bags, wine bags, customized retail bags and eco-friendly packaging bags have demand across international markets. Demand varies according to retail requirements, sustainability preferences and packaging trends.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global jute bag industry?',
+    paragraphs: [
+      'The global jute bag industry offers significant opportunities through reusable shopping bags, sustainable packaging, customized promotional products, organic textile products and innovative eco-friendly packaging solutions. Growing interest in reducing single-use plastic packaging creates opportunities for international sourcing, wholesale trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryManufacturing, caption: 'Jute Bag Manufacturing, Quality Inspection & Bulk Export' },
+  { src: galleryHandcraftedTotes, caption: 'Handcrafted Shopping Bags, Gift Bags & Printed Totes' },
+  { src: galleryBulkSacks, caption: 'Heavy-Duty Agricultural Jute Sacks & Packaging Bags' },
+  { src: galleryEcoPouches, caption: 'Eco-Friendly Tote, Drawstring & Custom Retail Bags' },
+];
 
 interface JuteBagItem {
   id: string;
@@ -65,13 +124,26 @@ export const JuteBagsPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Jute Bags"
       breadcrumbText="Jute Bags"
-      headerImage={juteBagsHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Jute Bags Exports — Eco-Friendly, Durable and Sustainable Jute Bags"
       filterLabel={`Filter by Jute Bag Variety (${juteBagsList.length} Items):`}
       allFilterLabel={`All Jute Bags (${juteBagsList.length})`}
       imageVariant="compact-cover"
       processLabel="Manufacturing Process:"
       tagsLabel="Raw Materials:"
       highlightLabel="Purpose of Materials:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Jute Bags & Eco-Friendly Packaging Products"
+          items={JUTE_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Biodegradable Shopping Totes, Drawstring Gift Pouches, Industrial Sacks & Custom Prints"
+          images={MORE_IMAGES}
+        />
+      }
       items={juteBagsList.map((bag) => ({
         id: bag.id,
         name: bag.name,

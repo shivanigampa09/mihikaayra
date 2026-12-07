@@ -1,5 +1,6 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/fabrics_exports_banner.jpg';
@@ -22,6 +23,51 @@ import galleryCottonLinen from '../assets/images/fabrics_gallery_cotton_linen.jp
 const kalamkariFabricImg = chanderiFabricImg;
 const velvetFabricImg = rayonFabricImg;
 const viscoseFabricImg = polyesterFabricImg;
+
+const FABRICS_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of fabrics are available in India?',
+    paragraphs: [
+      'India offers a wide range of fabrics, including cotton, silk, polyester, rayon, linen, wool, denim, knitted fabrics, woven fabrics, blended textiles and specialty fabrics. These materials are widely used in garments, home furnishings, fashion accessories and industrial applications.',
+    ],
+  },
+  {
+    question: '2. Which are the major fabric manufacturing regions in India?',
+    paragraphs: [
+      'India has several important textile manufacturing hubs, including Surat, Ahmedabad, Mumbai, Tiruppur, Coimbatore, Erode, Ludhiana, Panipat and Bengaluru. These regions specialize in different textile products, including cotton fabrics, synthetic textiles, silk, knitted fabrics, denim and home textiles.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of fabrics and textiles?',
+    paragraphs: [
+      'Fabrics and textiles are used in apparel manufacturing, fashion garments, home furnishings, upholstery, curtains, bedsheets, industrial applications, automotive interiors, healthcare textiles and technical textile products.',
+    ],
+  },
+  {
+    question: '4. Does India export fabrics and textiles to international markets?',
+    paragraphs: [
+      'Yes. India is a major textile and fabric exporting country, supplying a wide range of cotton, silk, synthetic, knitted, woven and blended fabrics to international markets. Indian textile exporters serve buyers across the Middle East, Europe, North America, Africa and Asia.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing fabrics?',
+    paragraphs: [
+      'International buyers should consider fabric composition, GSM, thread count, width, colour, texture, durability, shrinkage, colour fastness, finishing, quality certifications, pricing and packaging. Buyers should also evaluate fabric samples and technical specifications before confirming bulk orders.',
+    ],
+  },
+  {
+    question: '6. Which fabrics have strong demand in international markets?',
+    paragraphs: [
+      'Cotton fabrics, polyester fabrics, denim, silk, linen, knitted fabrics, woven textiles, blended fabrics and home furnishing textiles have demand across international markets. Demand varies according to fashion trends, seasonal requirements, garment manufacturing and consumer preferences.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global fabrics and textiles industry?',
+    paragraphs: [
+      'The global textile industry offers significant opportunities through sustainable fabrics, organic cotton, recycled textiles, technical textiles, performance fabrics, smart textiles and innovative fabric manufacturing technologies. Growing demand for eco-friendly materials and customized textile solutions creates opportunities for international sourcing, wholesale trading and export partnerships.',
+    ],
+  },
+];
 
 const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryUpholstery, caption: 'Jacquard Upholstery Brocades & Interior Swatches' },
@@ -158,6 +204,12 @@ export const FabricsPage: React.FC = () => {
       processLabel="Weaving & Textile Processing Method:"
       tagsLabel="Fiber Composition & Raw Yarns:"
       highlightLabel="Fabric Characteristics & Ideal Uses:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Fabrics & Textiles"
+          items={FABRICS_FAQS}
+        />
+      }
       afterProductsSlot={
         <SectorMoreImagesSection
           subtitle="Cotton, Silk, Velvet Brocades, Upholstery Textiles & Automated Weaving Facilities"

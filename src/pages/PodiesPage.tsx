@@ -1,6 +1,9 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/spices_exports_banner.jpg';
 import blackPepperImg from '../assets/images/black-pepper.jpeg';
 import cinnamonImg from '../assets/images/cinnamon.jpeg';
 import clovesImg from '../assets/images/cloves.jpeg';
@@ -17,7 +20,63 @@ import teaPowderImg from '../assets/images/tea-powder.webp';
 import toorDalImg from '../assets/images/toor-dal-karam.webp';
 import turmericImg from '../assets/images/turmeric.jpeg';
 import turmericPowderImg from '../assets/images/turmeric-powder.webp';
-import podiesHeaderImg from '../assets/images/category-spices-powders.jpeg';
+
+import galleryAromaCollection from '../assets/images/spices_gallery_aroma_collection.jpg';
+import galleryWholeGround from '../assets/images/spices_gallery_whole_ground.jpg';
+import galleryBurlapExport from '../assets/images/spices_gallery_burlap_export.jpg';
+import galleryIndianNatural from '../assets/images/spices_gallery_indian_natural.jpg';
+
+const SPICES_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of spices and spice powders are available in India?',
+    paragraphs: [
+      'India offers a wide range of whole spices and ground spice powders, including Red Chilli, Turmeric, Coriander, Cumin, Black Pepper, Cardamom, Cloves, Cinnamon, Fennel, Mustard, Fenugreek, Ginger, Garlic and various blended spice powders. These products are available in different grades, varieties and packaging options for domestic and international markets.',
+    ],
+  },
+  {
+    question: '2. Which are the major spice-producing regions in India?',
+    paragraphs: [
+      'India has several important spice-producing regions, including Andhra Pradesh, Telangana, Kerala, Karnataka, Tamil Nadu, Rajasthan, Gujarat, Maharashtra and Madhya Pradesh. These regions are known for producing different varieties of chilli, turmeric, pepper, cardamom, cumin, coriander and other spices.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of spices and spice powders?',
+    paragraphs: [
+      'Spices and spice powders are widely used in food processing, restaurants, hotels, food manufacturing, seasoning production, ready-to-eat foods, sauces, snacks, meat processing and traditional cooking. They are essential ingredients in various cuisines and food products worldwide.',
+    ],
+  },
+  {
+    question: '4. Does India export spices and spice powders to international markets?',
+    paragraphs: [
+      "Yes. India is one of the world's leading spice-producing and exporting countries. Indian exporters supply whole spices, ground spice powders, seasoning blends and processed spice products to international markets, including the USA, UAE, Saudi Arabia, Europe, Africa and Asia.",
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing spices?',
+    paragraphs: [
+      'International buyers should consider spice variety, origin, grade, colour, aroma, flavour, moisture content, purity, processing method, mesh size, packaging and pricing. Buyers should also verify laboratory test reports, pesticide residue levels, microbial safety, quality certifications and applicable destination-country import regulations.',
+    ],
+  },
+  {
+    question: '6. Which spices and spice powders have strong demand in international markets?',
+    paragraphs: [
+      'Red Chilli, Turmeric, Coriander, Cumin, Black Pepper, Cardamom, Cloves, Cinnamon, Ginger Powder, Garlic Powder, Chilli Powder and blended spice mixes have demand across international markets. Demand varies according to regional food preferences, food manufacturing requirements and market trends.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global spices industry?',
+    paragraphs: [
+      'The global spices industry offers significant opportunities through organic spices, premium spice powders, ready-to-use seasoning blends, customized spice mixes, dehydrated ingredients, private-label packaging and value-added spice products. Growing global demand for diverse flavours and authentic food ingredients creates opportunities for international sourcing, bulk trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryAromaCollection, caption: 'Whole & Cool-Ground Spices — Aroma of India Collection' },
+  { src: galleryWholeGround, caption: 'Turmeric, Red Chilli, Cumin, Cardamom & Pepper Exports' },
+  { src: galleryBurlapExport, caption: 'Export-Ready Indian Whole Spices & Custom Spice Blends' },
+  { src: galleryIndianNatural, caption: '100% Natural Preservative-Free Spices & Powders' },
+];
 
 interface PodiItem {
   id: string;
@@ -314,12 +373,25 @@ export const PodiesPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Powders & Spices"
       breadcrumbText="Powders & Spices"
-      headerImage={podiesHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Spices and Powders Exports — Authentic Indian Spices for Global Markets"
       filterLabel={`Filter by Spice Variety (${podiesList.length} Items):`}
       allFilterLabel={`All Spices & Powders (${podiesList.length})`}
       processLabel="Manufacturing Process:"
       tagsLabel="Ingredients:"
       highlightLabel="Purpose of Ingredients:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Spices & Spice Powders"
+          items={SPICES_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Whole Spices, Cool-Ground Powders, Blended Masalas & Export Packaging"
+          images={MORE_IMAGES}
+        />
+      }
       items={podiesList.map((podi) => ({
         id: podi.id,
         name: podi.name,
