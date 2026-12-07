@@ -1,7 +1,10 @@
 import React from 'react';
 import { Leaf } from 'lucide-react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/millets_exports_banner.jpg';
 import milletProsoImg from '../assets/images/proso_millet.webp';
 import milletSorghumImg from '../assets/images/sorghum_millet.webp';
 import milletFoxtailImg from '../assets/images/foxtail-millet.webp';
@@ -10,7 +13,63 @@ import milletPearlImg from '../assets/images/pearl-millet.webp';
 import milletKodoImg from '../assets/images/kodo-millet.webp';
 import milletLittleImg from '../assets/images/little-millet.webp';
 import milletBarnyardImg from '../assets/images/barnyard-millet.webp';
-import milletsHeaderImg from '../assets/images/category-millets.webp';
+
+import galleryFarmBowls from '../assets/images/millets_gallery_farm_bowls.jpg';
+import galleryNutritiousGrains from '../assets/images/millets_gallery_nutritious_grains.jpg';
+import gallerySustainableBenefits from '../assets/images/millets_gallery_sustainable_benefits.jpg';
+import gallerySuperfoodVarieties from '../assets/images/millets_gallery_superfood_varieties.jpg';
+
+const MILLETS_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of millets are available in India?',
+    paragraphs: [
+      'India offers a wide range of millets, including Pearl Millet (Bajra), Finger Millet (Ragi), Foxtail Millet, Little Millet, Kodo Millet, Barnyard Millet, Proso Millet and Sorghum (Jowar). These grains are available in whole, cleaned, dehulled, processed and flour forms to meet different domestic and international market requirements.',
+    ],
+  },
+  {
+    question: '2. Which are the major millet-producing regions in India?',
+    paragraphs: [
+      'India has several major millet-producing states, including Rajasthan, Maharashtra, Karnataka, Andhra Pradesh, Telangana, Gujarat, Uttar Pradesh, Madhya Pradesh and Tamil Nadu. These regions cultivate different millet varieties depending on climatic conditions, soil types and agricultural practices.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of millets?',
+    paragraphs: [
+      'Millets are widely used in food processing, bakery products, breakfast cereals, health foods, snacks, traditional foods, ready-to-cook products, millet flour and animal feed. They are also used in the manufacturing of gluten-free food products and various value-added grain-based products.',
+    ],
+  },
+  {
+    question: '4. Does India export millets to international markets?',
+    paragraphs: [
+      'Yes. India exports various millet varieties and millet-based products to international markets, including the Middle East, Europe, North America, Africa and Asia. Indian millet exporters supply whole grains, cleaned millets, millet flour and processed millet products to international buyers.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing millets?',
+    paragraphs: [
+      'International buyers should consider millet variety, grain size, purity, moisture content, foreign matter, quality grade, processing method, packaging, shelf life and pricing. Buyers should also verify laboratory test reports, food safety certifications, pesticide residue compliance and applicable destination-country import regulations.',
+    ],
+  },
+  {
+    question: '6. Which millet varieties have strong demand in international markets?',
+    paragraphs: [
+      'Pearl Millet, Finger Millet, Foxtail Millet, Little Millet, Kodo Millet, Barnyard Millet and Proso Millet have growing demand across international markets. Demand varies according to consumer preferences, food manufacturing requirements and the popularity of healthy and alternative grain-based foods.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global millet industry?',
+    paragraphs: [
+      'The global millet industry offers significant opportunities through organic millets, gluten-free food products, millet-based snacks, breakfast cereals, ready-to-cook foods, millet flour and value-added grain products. Growing interest in diverse grains, sustainable agriculture and nutritious food options creates opportunities for international sourcing, bulk trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryFarmBowls, caption: 'Finger, Pearl, Foxtail, Little, Kodo, Barnyard & Proso Millets' },
+  { src: galleryNutritiousGrains, caption: 'Unpolished Whole Millets & Burlap Export Grains' },
+  { src: gallerySustainableBenefits, caption: 'Gluten-Free High-Fiber Millets & Sorghum (Jowar)' },
+  { src: gallerySuperfoodVarieties, caption: 'Naturally Grown Unpolished Millet Export Varieties' },
+];
 
 interface MilletItem {
   id: string;
@@ -125,13 +184,26 @@ export const MilletsPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Ancient Superfood Millets"
       breadcrumbText="Millets"
-      headerImage={milletsHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Millets Exports — Nutritious Indian Millets for Global Markets"
       filterLabel={`Filter by Millet Variety (${milletsList.length} Items):`}
       allFilterLabel={`All Millets (${milletsList.length})`}
       getFilterButtonLabel={(item) => item.name.replace(' Unpolished', '')}
       processLabel="Harvesting & Processing:"
       processIcon={<Leaf className="w-4 h-4 text-[#0077B6]" />}
       highlightLabel="Nutritional Benefits:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Millets & Natural Grains"
+          items={MILLETS_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Unpolished Foxtail, Finger (Ragi), Pearl (Bajra), Kodo, Little, Barnyard & Proso Millets"
+          images={MORE_IMAGES}
+        />
+      }
       items={milletsList.map((millet) => ({
         id: millet.id,
         name: millet.name,

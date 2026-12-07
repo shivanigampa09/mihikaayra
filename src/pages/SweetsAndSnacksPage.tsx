@@ -1,6 +1,9 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/sweets_exports_banner.jpg';
 import mysorePakImg from '../assets/images/mysore_pak.webp';
 import ribbonPakodaImg from '../assets/images/ribbon-pakoda.webp';
 import ippaPuvvuImg from '../assets/images/ippa-puvvu-laddu.webp';
@@ -11,7 +14,63 @@ import mixtureImg from '../assets/images/mixture.webp';
 import karamBoondhiImg from '../assets/images/karam-boondi.webp';
 import murukuluImg from '../assets/images/murukulu.webp';
 import mahuaCookiesImg from '../assets/images/mahua-cookies.webp';
-import sweetsHeaderImg from '../assets/images/category-snacks.webp';
+
+import galleryManufacturing from '../assets/images/sweets_gallery_manufacturing.jpg';
+import galleryNamkeenPouches from '../assets/images/sweets_gallery_namkeen_pouches.jpg';
+import galleryTraditionalMithai from '../assets/images/sweets_gallery_traditional_mithai.jpg';
+import galleryAssortedSnacks from '../assets/images/sweets_gallery_assorted_snacks.jpg';
+
+const SWEETS_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of sweets and snacks are available in India?',
+    paragraphs: [
+      'India offers a wide variety of traditional and modern sweets and snacks, including Indian sweets, namkeen, mixture, murukku, biscuits, cookies, chips, savoury snacks, confectionery, chocolates, dry fruit sweets and ready-to-eat snack products. These products are available in different flavours, varieties and packaging options for domestic and international markets.',
+    ],
+  },
+  {
+    question: '2. Which are the major sweets and snacks manufacturing regions in India?',
+    paragraphs: [
+      'India has several important sweets and snacks manufacturing centres, including Hyderabad, Mumbai, Delhi, Kolkata, Bengaluru, Chennai, Ahmedabad, Indore, Jaipur and Nagpur. These regions are known for traditional sweets, savoury snacks, regional specialties, packaged foods and large-scale snack manufacturing.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of sweets and snacks?',
+    paragraphs: [
+      'Sweets and snacks are widely used in retail food markets, supermarkets, convenience stores, restaurants, hotels, catering services, gifting, celebrations and food service industries. They are also supplied to wholesalers, distributors and packaged food retailers.',
+    ],
+  },
+  {
+    question: '4. Does India export sweets and snacks to international markets?',
+    paragraphs: [
+      'Yes. India exports a variety of traditional sweets, packaged snacks, namkeen, biscuits, cookies, confectionery and other processed food products to international markets. Indian food exporters serve buyers across the Middle East, USA, Europe, Africa and Asia through retail packaging, wholesale supplies and bulk orders.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing sweets and snacks?',
+    paragraphs: [
+      'International buyers should consider product ingredients, taste, flavour, quality, texture, shelf life, manufacturing standards, food safety certifications, packaging, labeling, nutritional information and pricing. Buyers should also verify laboratory test reports, allergen declarations and applicable destination-country food import regulations.',
+    ],
+  },
+  {
+    question: '6. Which sweets and snacks have strong demand in international markets?',
+    paragraphs: [
+      'Traditional Indian sweets, namkeen, mixture, murukku, banana chips, potato chips, biscuits, cookies, roasted snacks, dry fruit sweets and ready-to-eat products have demand across international markets. Demand varies according to regional food preferences, consumer trends and retail requirements.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global sweets and snacks industry?',
+    paragraphs: [
+      'The global sweets and snacks industry offers significant opportunities through healthy snacks, millet-based snacks, baked products, traditional Indian snacks, premium confectionery, organic ingredients, ready-to-eat foods and innovative packaged food products. Growing international interest in diverse flavours and convenient food options creates opportunities for global sourcing, private-label manufacturing, wholesale trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryManufacturing, caption: 'Hygienic Sweets & Snacks Production & Export Packaging' },
+  { src: galleryNamkeenPouches, caption: 'Indian Namkeen, Bhujia, Sev & Export-Ready Pouches' },
+  { src: galleryTraditionalMithai, caption: 'Kaju Katli, Gulab Jamun, Rasgulla & Ghee Mithai' },
+  { src: galleryAssortedSnacks, caption: 'Assorted Savoury Mixtures, Chakli & Festive Sweets' },
+];
 
 interface FoodItem {
   id: string;
@@ -226,7 +285,8 @@ export const SweetsAndSnacksPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Sweets & Snacks"
       breadcrumbText="Sweets & Snacks"
-      headerImage={sweetsHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Sweet and Snacks Exports — Premium Indian Sweets and Snacks for Global Markets"
       filterLabel={`Filter by Sweets & Snacks Variety (${foodList.length} Items):`}
       allFilterLabel={`All Sweets & Snacks (${foodList.length})`}
       extraFilterGroups={[
@@ -236,6 +296,18 @@ export const SweetsAndSnacksPage: React.FC = () => {
       processLabel="Manufacturing Process:"
       tagsLabel="Ingredients:"
       highlightLabel="Purpose of Ingredients:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Sweets & Snacks"
+          items={SWEETS_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Traditional Indian Mithai, Savory Namkeen, Hygienic Production & Retail Export Pouches"
+          images={MORE_IMAGES}
+        />
+      }
       items={foodList.map((item) => ({
         id: item.id,
         name: item.name,

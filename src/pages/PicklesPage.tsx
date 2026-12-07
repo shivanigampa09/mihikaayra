@@ -1,6 +1,9 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/pickles_exports_banner.jpg';
 import mangoPickleImg from '../assets/images/mango_pickle_jar_1785663299589.jpg';
 import tomatoPickleImg from '../assets/images/tomato_pickle_jar_1785664055943.jpg';
 import gonguraPickleImg from '../assets/images/gongura_pickle_jar_1785664071317.jpg';
@@ -8,7 +11,63 @@ import amlaPickleImg from '../assets/images/amla_pickle_jar_1785664087103.jpg';
 import lemonPickleImg from '../assets/images/lemon_pickle_jar_1785664100116.jpg';
 import redChilliPickleImg from '../assets/images/red_chilli_pickle_jar_1785664116974.jpg';
 import redChilliGonguraPickleImg from '../assets/images/red_chilli_gongura_pickle_jar_1785664132250.jpg';
-import picklesHeaderImg from '../assets/images/category-pickles.jpeg';
+
+import galleryProcessing from '../assets/images/pickles_gallery_processing.jpg';
+import galleryJarVarieties from '../assets/images/pickles_gallery_jar_varieties.jpg';
+import gallerySpiceBowls from '../assets/images/pickles_gallery_spice_bowls.jpg';
+import galleryTraditionalCollection from '../assets/images/pickles_gallery_traditional_collection.jpg';
+
+const PICKLES_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of pickles are available in India?',
+    paragraphs: [
+      'India offers a wide variety of traditional and regional pickles, including Mango Pickle, Lemon Pickle, Tomato Pickle, Amla Pickle, Ginger Pickle, Garlic Pickle, Chilli Pickle, Mixed Vegetable Pickle and other specialty varieties. These products are prepared using different traditional recipes, spices, oils and preservation methods.',
+    ],
+  },
+  {
+    question: '2. Which are the major pickle-producing regions in India?',
+    paragraphs: [
+      'India has several important pickle-producing regions, including Andhra Pradesh, Telangana, Tamil Nadu, Kerala, Karnataka, Maharashtra, Gujarat, Rajasthan and Uttar Pradesh. These regions are known for their unique regional pickle recipes, traditional preparation methods and distinctive flavours.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of pickles and traditional condiments?',
+    paragraphs: [
+      'Pickles and traditional condiments are widely used as food accompaniments, side dishes, flavour enhancers and ingredients in restaurants, hotels, catering services, food processing industries and retail food markets. They are also popular in households and traditional cuisine worldwide.',
+    ],
+  },
+  {
+    question: '4. Does India export pickles to international markets?',
+    paragraphs: [
+      'Yes. India exports a wide range of traditional pickles and processed vegetable products to international markets, including the USA, UAE, Saudi Arabia, Europe, Africa and other Asian countries. Indian exporters supply different varieties through bulk orders, wholesale distribution and customized retail packaging.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing pickles?',
+    paragraphs: [
+      'International buyers should consider ingredients, taste, flavour, texture, spice levels, oil content, acidity, quality standards, shelf life, packaging and storage requirements. Buyers should also verify food safety certifications, laboratory test reports, ingredient declarations, allergen information and applicable destination-country import regulations.',
+    ],
+  },
+  {
+    question: '6. Which pickle varieties have strong demand in international markets?',
+    paragraphs: [
+      'Mango Pickle, Lemon Pickle, Mixed Vegetable Pickle, Chilli Pickle, Tomato Pickle, Garlic Pickle and Amla Pickle have demand across international markets. Demand varies according to regional food preferences, ethnic food markets and consumer interest in traditional Indian flavours.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global pickle industry?',
+    paragraphs: [
+      'The global pickle industry offers significant opportunities through traditional Indian pickles, premium regional varieties, organic pickles, customized spice levels, convenient packaging, private-label products and innovative condiment formulations. Growing international interest in ethnic foods and authentic flavours creates opportunities for global sourcing, wholesale trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryProcessing, caption: 'Hygienic Pickle Processing, Spice Prep & Export Glass Jars' },
+  { src: galleryJarVarieties, caption: 'Mango, Lime, Chilli, Garlic & Mixed Vegetable Jars' },
+  { src: gallerySpiceBowls, caption: 'Authentic Indian Pickles with Traditional Spices & Oils' },
+  { src: galleryTraditionalCollection, caption: 'Artisan Mango, Lime, Chilli & Ginger Export Collection' },
+];
 
 interface PickleItem {
   id: string;
@@ -91,12 +150,25 @@ export const PicklesPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Traditional Pickles"
       breadcrumbText="Pickles"
-      headerImage={picklesHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Pickles Exports — Authentic Indian Pickles for Global Markets"
       filterLabel={`Filter by Pickle Variety (${picklesList.length} Items):`}
       allFilterLabel={`All Pickles (${picklesList.length})`}
       processLabel="Manufacturing Process:"
       tagsLabel="Ingredients:"
       highlightLabel="Purpose of Ingredients:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Pickles & Traditional Indian Condiments"
+          items={PICKLES_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Authentic Mango, Lemon, Gongura, Amla, Garlic & Chilli Pickles Prepared for Global Exports"
+          images={MORE_IMAGES}
+        />
+      }
       items={picklesList.map((pickle) => ({
         id: pickle.id,
         name: pickle.name,
