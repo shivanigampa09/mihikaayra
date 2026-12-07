@@ -35,7 +35,7 @@ export const HeroSection: React.FC = () => {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover opacity-90 transition-opacity duration-1000"
         >
           <source src={tenderVid} type="video/mp4" />

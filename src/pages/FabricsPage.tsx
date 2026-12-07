@@ -3,22 +3,22 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/fabrics_exports_banner.jpg';
-import cottonFabricImg from '../assets/images/cotton_fabric.jpeg';
-import banarasiSilkImg from '../assets/images/banarasi_silk.jpeg';
-import chanderiFabricImg from '../assets/images/chanderi_fabric.jpeg';
-import silkFabricImg from '../assets/images/silk_fabric.jpeg';
-import linenFabricImg from '../assets/images/linen_fabric.jpeg';
-import rayonFabricImg from '../assets/images/rayon_fabric.jpeg';
-import khadiFabricImg from '../assets/images/khadi_fabric.jpeg';
-import polyesterFabricImg from '../assets/images/polyester_fabric.jpeg';
-import denimFabricImg from '../assets/images/denim_fabric.jpeg';
-import woolFabricImg from '../assets/images/wool_fabric.jpeg';
+import bannerImg from '../assets/images/fabrics_exports_banner.webp';
+import cottonFabricImg from '../assets/images/cotton_fabric.webp';
+import banarasiSilkImg from '../assets/images/banarasi_silk.webp';
+import chanderiFabricImg from '../assets/images/chanderi_fabric.webp';
+import silkFabricImg from '../assets/images/silk_fabric.webp';
+import linenFabricImg from '../assets/images/linen_fabric.webp';
+import rayonFabricImg from '../assets/images/rayon_fabric.webp';
+import khadiFabricImg from '../assets/images/khadi_fabric.webp';
+import polyesterFabricImg from '../assets/images/polyester_fabric.webp';
+import denimFabricImg from '../assets/images/denim_fabric.webp';
+import woolFabricImg from '../assets/images/wool_fabric.webp';
 
-import galleryUpholstery from '../assets/images/fabrics_gallery_upholstery.jpg';
-import gallerySilkVelvet from '../assets/images/fabrics_gallery_silk_velvet.jpg';
-import galleryWeavingMill from '../assets/images/fabrics_gallery_weaving_mill.jpg';
-import galleryCottonLinen from '../assets/images/fabrics_gallery_cotton_linen.jpg';
+import galleryUpholstery from '../assets/images/fabrics_gallery_upholstery.webp';
+import gallerySilkVelvet from '../assets/images/fabrics_gallery_silk_velvet.webp';
+import galleryWeavingMill from '../assets/images/fabrics_gallery_weaving_mill.webp';
+import galleryCottonLinen from '../assets/images/fabrics_gallery_cotton_linen.webp';
 
 const kalamkariFabricImg = chanderiFabricImg;
 const velvetFabricImg = rayonFabricImg;

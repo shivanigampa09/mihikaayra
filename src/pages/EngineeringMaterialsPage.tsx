@@ -4,17 +4,17 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/engineering_exports_banner.jpg';
-import aluminum7075Img from '../assets/images/engineering-aluminum-7075.jpg';
-import carbonFiberImg from '../assets/images/engineering-carbon-fiber.jpg';
-import berylliumCopperImg from '../assets/images/engineering-beryllium-copper.jpg';
-import alloySteelsImg from '../assets/images/engineering-alloy-steels.jpg';
-import zirconiaCeramicsImg from '../assets/images/engineering-zirconia-ceramics.jpg';
-import peekPtfeImg from '../assets/images/engineering-peek-ptfe.jpg';
+import bannerImg from '../assets/images/engineering_exports_banner.webp';
+import aluminum7075Img from '../assets/images/engineering-aluminum-7075.webp';
+import carbonFiberImg from '../assets/images/engineering-carbon-fiber.webp';
+import berylliumCopperImg from '../assets/images/engineering-beryllium-copper.webp';
+import alloySteelsImg from '../assets/images/engineering-alloy-steels.webp';
+import zirconiaCeramicsImg from '../assets/images/engineering-zirconia-ceramics.webp';
+import peekPtfeImg from '../assets/images/engineering-peek-ptfe.webp';
 
-import galleryCncLaser from '../assets/images/engineering_gallery_cnc_laser.jpg';
-import galleryStructuralYard from '../assets/images/engineering_gallery_structural_yard.jpg';
-import galleryCopperSheets from '../assets/images/engineering_gallery_copper_sheets.jpg';
+import galleryCncLaser from '../assets/images/engineering_gallery_cnc_laser.webp';
+import galleryStructuralYard from '../assets/images/engineering_gallery_structural_yard.webp';
+import galleryCopperSheets from '../assets/images/engineering_gallery_copper_sheets.webp';
 
 interface EngineeringItem {
   id: string;

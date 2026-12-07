@@ -4,7 +4,7 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/millets_exports_banner.jpg';
+import bannerImg from '../assets/images/millets_exports_banner.webp';
 import milletProsoImg from '../assets/images/proso_millet.webp';
 import milletSorghumImg from '../assets/images/sorghum_millet.webp';
 import milletFoxtailImg from '../assets/images/foxtail-millet.webp';
@@ -14,10 +14,10 @@ import milletKodoImg from '../assets/images/kodo-millet.webp';
 import milletLittleImg from '../assets/images/little-millet.webp';
 import milletBarnyardImg from '../assets/images/barnyard-millet.webp';
 
-import galleryFarmBowls from '../assets/images/millets_gallery_farm_bowls.jpg';
-import galleryNutritiousGrains from '../assets/images/millets_gallery_nutritious_grains.jpg';
-import gallerySustainableBenefits from '../assets/images/millets_gallery_sustainable_benefits.jpg';
-import gallerySuperfoodVarieties from '../assets/images/millets_gallery_superfood_varieties.jpg';
+import galleryFarmBowls from '../assets/images/millets_gallery_farm_bowls.webp';
+import galleryNutritiousGrains from '../assets/images/millets_gallery_nutritious_grains.webp';
+import gallerySustainableBenefits from '../assets/images/millets_gallery_sustainable_benefits.webp';
+import gallerySuperfoodVarieties from '../assets/images/millets_gallery_superfood_varieties.webp';
 
 const MILLETS_FAQS: SectorFaqItem[] = [
   {

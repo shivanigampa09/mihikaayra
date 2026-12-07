@@ -1,7 +1,7 @@
 import { ServiceItem } from '../types';
-import redChilliPowderImg from '../assets/images/black-pepper.jpeg';
-import bambooImg from '../assets/images/bamboo_products_1785757801080.jpg';
-import aloeveraGelImg from '../assets/images/aloevera_gel.jpeg';
+import redChilliPowderImg from '../assets/images/black-pepper.webp';
+import bambooImg from '../assets/images/bamboo_products_1785757801080.webp';
+import aloeveraGelImg from '../assets/images/aloevera_gel.webp';
 
 export const ALL_SERVICES: ServiceItem[] = [
   {

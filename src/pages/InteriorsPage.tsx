@@ -3,22 +3,22 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/interiors_exports_banner.jpg';
-import designerCurtainsImg from '../assets/images/designer_curtains_1786177444367.jpg';
-import sofaFabricsImg from '../assets/images/sofa_fabrics_1786177456216.jpg';
-import cushionCoversImg from '../assets/images/cushion_covers_1786177471013.jpg';
-import woolSilkCarpetsImg from '../assets/images/wool_silk_carpets_1786177484586.jpg';
-import metallicWallpapersImg from '../assets/images/metallic_wallpapers_1786177502087.jpg';
-import brassWallDecorImg from '../assets/images/brass_wall_decor_1786177659965.jpg';
-import pendantLightsImg from '../assets/images/pendant_lights_1786177676027.jpg';
-import teakMarbleFurnitureImg from '../assets/images/teak_marble_furniture_1786177688274.jpg';
-import goldAccentMirrorsImg from '../assets/images/gold_accent_mirrors_1786177700405.jpg';
-import ceramicBrassVasesImg from '../assets/images/ceramic_brass_vases_1786177714793.jpg';
+import bannerImg from '../assets/images/interiors_exports_banner.webp';
+import designerCurtainsImg from '../assets/images/designer_curtains_1786177444367.webp';
+import sofaFabricsImg from '../assets/images/sofa_fabrics_1786177456216.webp';
+import cushionCoversImg from '../assets/images/cushion_covers_1786177471013.webp';
+import woolSilkCarpetsImg from '../assets/images/wool_silk_carpets_1786177484586.webp';
+import metallicWallpapersImg from '../assets/images/metallic_wallpapers_1786177502087.webp';
+import brassWallDecorImg from '../assets/images/brass_wall_decor_1786177659965.webp';
+import pendantLightsImg from '../assets/images/pendant_lights_1786177676027.webp';
+import teakMarbleFurnitureImg from '../assets/images/teak_marble_furniture_1786177688274.webp';
+import goldAccentMirrorsImg from '../assets/images/gold_accent_mirrors_1786177700405.webp';
+import ceramicBrassVasesImg from '../assets/images/ceramic_brass_vases_1786177714793.webp';
 
-import galleryKitchenBath from '../assets/images/interiors_gallery_kitchen_bath.jpg';
-import galleryHotelLounge from '../assets/images/interiors_gallery_hotel_lounge.jpg';
-import galleryCorporateOffice from '../assets/images/interiors_gallery_corporate_office.jpg';
-import galleryLuxuryLiving from '../assets/images/interiors_gallery_luxury_living.jpg';
+import galleryKitchenBath from '../assets/images/interiors_gallery_kitchen_bath.webp';
+import galleryHotelLounge from '../assets/images/interiors_gallery_hotel_lounge.webp';
+import galleryCorporateOffice from '../assets/images/interiors_gallery_corporate_office.webp';
+import galleryLuxuryLiving from '../assets/images/interiors_gallery_luxury_living.webp';
 
 interface InteriorItem {
   id: string;

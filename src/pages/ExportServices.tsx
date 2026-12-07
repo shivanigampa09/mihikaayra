@@ -2,8 +2,8 @@ import React from 'react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { Globe, Ship, CheckCircle2, ArrowRight, PackageCheck } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
-import headerBg from '../assets/images/bamboo_products_1785757801080.jpg';
-import exportGraphicImg from '../assets/images/export_india_to_world.jpg';
+import headerBg from '../assets/images/bamboo_products_1785757801080.webp';
+import exportGraphicImg from '../assets/images/export_india_to_world.webp';
 
 export const ExportServices: React.FC = () => {
   const { openQuoteModal } = useQuote();
@@ -51,6 +51,8 @@ export const ExportServices: React.FC = () => {
             <img
               src={exportGraphicImg}
               alt="From India to the World - Exporting Quality, Building Global Partnerships"
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-[1.01]"
             />
           </div>

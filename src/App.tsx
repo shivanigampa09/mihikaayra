@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { QuoteProvider } from './context/QuoteContext';
 import { AuthProvider } from './context/AuthContext';
@@ -9,40 +9,50 @@ import { FloatingButtons } from './components/layout/FloatingButtons';
 import { QuoteModal } from './components/forms/QuoteModal';
 import { SearchModal } from './components/forms/SearchModal';
 import { AuthModal } from './components/forms/AuthModal';
-
-// PAGE IMPORTS
 import { Home } from './pages/Home';
-import { About } from './pages/About';
-import { Features } from './pages/Features';
-import { Benefits } from './pages/Benefits';
-import { Products } from './pages/Products';
-import { ProductDetails } from './pages/ProductDetails';
-import { PicklesPage } from './pages/PicklesPage';
-import { SweetsAndSnacksPage } from './pages/SweetsAndSnacksPage';
-import { MilletsPage } from './pages/MilletsPage';
-import { PodiesPage } from './pages/PodiesPage';
-import { JuteBagsPage } from './pages/JuteBagsPage';
-import { HoneyPage } from './pages/HoneyPage';
-import { FishesPage } from './pages/FishesPage';
-import { DryFruitsPage } from './pages/DryFruitsPage';
-import { CosmeticsPage } from './pages/CosmeticsPage';
-import { HandcraftsPage } from './pages/HandcraftsPage';
-import { FabricsPage } from './pages/FabricsPage';
-import { GamingPage } from './pages/GamingPage';
-import { InteriorsPage } from './pages/InteriorsPage';
-import { AutomobilesPage } from './pages/AutomobilesPage';
-import { IndustrialPage } from './pages/IndustrialPage';
-import { MedicalMaterialsPage } from './pages/MedicalMaterialsPage';
-import { EngineeringMaterialsPage } from './pages/EngineeringMaterialsPage';
-import { Services } from './pages/Services';
-import { ImportServices } from './pages/ImportServices';
-import { ExportServices } from './pages/ExportServices';
-import { Gallery } from './pages/Gallery';
-import { Contact } from './pages/Contact';
-import { PrivacyPolicy } from './pages/PrivacyPolicy';
-import { RefundPolicy } from './pages/RefundPolicy';
-import { Disclaimer } from './pages/Disclaimer';
-import { NotFound } from './pages/NotFound';
+
+const lazyNamed = (
+  loader: () => Promise<Record<string, React.ComponentType>>,
+  exportName: string
+) => lazy(() => loader().then((mod) => ({ default: mod[exportName] })));
+
+const About = lazyNamed(() => import('./pages/About'), 'About');
+const Features = lazyNamed(() => import('./pages/Features'), 'Features');
+const Benefits = lazyNamed(() => import('./pages/Benefits'), 'Benefits');
+const Products = lazyNamed(() => import('./pages/Products'), 'Products');
+const ProductDetails = lazyNamed(() => import('./pages/ProductDetails'), 'ProductDetails');
+const PicklesPage = lazyNamed(() => import('./pages/PicklesPage'), 'PicklesPage');
+const SweetsAndSnacksPage = lazyNamed(() => import('./pages/SweetsAndSnacksPage'), 'SweetsAndSnacksPage');
+const MilletsPage = lazyNamed(() => import('./pages/MilletsPage'), 'MilletsPage');
+const PodiesPage = lazyNamed(() => import('./pages/PodiesPage'), 'PodiesPage');
+const JuteBagsPage = lazyNamed(() => import('./pages/JuteBagsPage'), 'JuteBagsPage');
+const HoneyPage = lazyNamed(() => import('./pages/HoneyPage'), 'HoneyPage');
+const FishesPage = lazyNamed(() => import('./pages/FishesPage'), 'FishesPage');
+const DryFruitsPage = lazyNamed(() => import('./pages/DryFruitsPage'), 'DryFruitsPage');
+const CosmeticsPage = lazyNamed(() => import('./pages/CosmeticsPage'), 'CosmeticsPage');
+const HandcraftsPage = lazyNamed(() => import('./pages/HandcraftsPage'), 'HandcraftsPage');
+const FabricsPage = lazyNamed(() => import('./pages/FabricsPage'), 'FabricsPage');
+const GamingPage = lazyNamed(() => import('./pages/GamingPage'), 'GamingPage');
+const InteriorsPage = lazyNamed(() => import('./pages/InteriorsPage'), 'InteriorsPage');
+const AutomobilesPage = lazyNamed(() => import('./pages/AutomobilesPage'), 'AutomobilesPage');
+const IndustrialPage = lazyNamed(() => import('./pages/IndustrialPage'), 'IndustrialPage');
+const MedicalMaterialsPage = lazyNamed(() => import('./pages/MedicalMaterialsPage'), 'MedicalMaterialsPage');
+const EngineeringMaterialsPage = lazyNamed(() => import('./pages/EngineeringMaterialsPage'), 'EngineeringMaterialsPage');
+const Services = lazyNamed(() => import('./pages/Services'), 'Services');
+const ImportServices = lazyNamed(() => import('./pages/ImportServices'), 'ImportServices');
+const ExportServices = lazyNamed(() => import('./pages/ExportServices'), 'ExportServices');
+const Gallery = lazyNamed(() => import('./pages/Gallery'), 'Gallery');
+const Contact = lazyNamed(() => import('./pages/Contact'), 'Contact');
+const PrivacyPolicy = lazyNamed(() => import('./pages/PrivacyPolicy'), 'PrivacyPolicy');
+const RefundPolicy = lazyNamed(() => import('./pages/RefundPolicy'), 'RefundPolicy');
+const Disclaimer = lazyNamed(() => import('./pages/Disclaimer'), 'Disclaimer');
+const NotFound = lazyNamed(() => import('./pages/NotFound'), 'NotFound');
+
+const RouteFallback: React.FC = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-[#031322]/5">
+    <div className="w-8 h-8 border-4 border-[#0D3B66] border-t-[#D4AF37] rounded-full animate-spin" />
+  </div>
+);
 
 export default function App() {
   return (
@@ -57,7 +67,8 @@ export default function App() {
 
           {/* Routed Content */}
           <main className="flex-1">
-            <Routes>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/features" element={<Features />} />
@@ -108,7 +119,8 @@ export default function App() {
               <Route path="/refund" element={<RefundPolicy />} />
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="*" element={<NotFound />} />
-            </Routes>
+              </Routes>
+            </Suspense>
           </main>
 
           {/* Footer */}

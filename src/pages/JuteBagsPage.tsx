@@ -3,15 +3,15 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/jute_bags_exports_banner.jpg';
+import bannerImg from '../assets/images/jute_bags_exports_banner.webp';
 import juteShoppingBagsImg from '../assets/images/jute-shopping-bags.webp';
 import juteJugBagsImg from '../assets/images/jute-jug-bags.webp';
 import juteFoodCarrierImg from '../assets/images/jute-food-carrier.webp';
 
-import galleryManufacturing from '../assets/images/jute_bags_gallery_manufacturing.jpg';
-import galleryHandcraftedTotes from '../assets/images/jute_bags_gallery_handcrafted_totes.jpg';
-import galleryBulkSacks from '../assets/images/jute_bags_gallery_bulk_sacks.jpg';
-import galleryEcoPouches from '../assets/images/jute_bags_gallery_eco_pouches.jpg';
+import galleryManufacturing from '../assets/images/jute_bags_gallery_manufacturing.webp';
+import galleryHandcraftedTotes from '../assets/images/jute_bags_gallery_handcrafted_totes.webp';
+import galleryBulkSacks from '../assets/images/jute_bags_gallery_bulk_sacks.webp';
+import galleryEcoPouches from '../assets/images/jute_bags_gallery_eco_pouches.webp';
 
 const JUTE_FAQS: SectorFaqItem[] = [
   {

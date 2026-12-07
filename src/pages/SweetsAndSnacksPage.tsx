@@ -3,7 +3,7 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/sweets_exports_banner.jpg';
+import bannerImg from '../assets/images/sweets_exports_banner.webp';
 import mysorePakImg from '../assets/images/mysore_pak.webp';
 import ribbonPakodaImg from '../assets/images/ribbon-pakoda.webp';
 import ippaPuvvuImg from '../assets/images/ippa-puvvu-laddu.webp';
@@ -15,10 +15,10 @@ import karamBoondhiImg from '../assets/images/karam-boondi.webp';
 import murukuluImg from '../assets/images/murukulu.webp';
 import mahuaCookiesImg from '../assets/images/mahua-cookies.webp';
 
-import galleryManufacturing from '../assets/images/sweets_gallery_manufacturing.jpg';
-import galleryNamkeenPouches from '../assets/images/sweets_gallery_namkeen_pouches.jpg';
-import galleryTraditionalMithai from '../assets/images/sweets_gallery_traditional_mithai.jpg';
-import galleryAssortedSnacks from '../assets/images/sweets_gallery_assorted_snacks.jpg';
+import galleryManufacturing from '../assets/images/sweets_gallery_manufacturing.webp';
+import galleryNamkeenPouches from '../assets/images/sweets_gallery_namkeen_pouches.webp';
+import galleryTraditionalMithai from '../assets/images/sweets_gallery_traditional_mithai.webp';
+import galleryAssortedSnacks from '../assets/images/sweets_gallery_assorted_snacks.webp';
 
 const SWEETS_FAQS: SectorFaqItem[] = [
   {

@@ -3,21 +3,21 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/handcrafts_exports_banner.jpg';
-import imgWooden from '../assets/images/wooden_handicrafts_1785757750067.jpg';
-import imgBrass from '../assets/images/brass_metal_crafts_1785757769226.jpg';
-import imgTerracotta from '../assets/images/terracotta_items_1785757784239.jpg';
-import imgBamboo from '../assets/images/bamboo_products_1785757801080.jpg';
-import imgLamps from '../assets/images/decorative_lamps_1785757828733.jpg';
-import imgClay from '../assets/images/clay_pots_1785757898575.jpg';
-import imgGift from '../assets/images/gift_items_1785757932694.jpg';
-import imgJewelry from '../assets/images/handmade_jewelry_1786176061475.jpg';
-import imgWall from '../assets/images/wall_hangings_1786176199615.jpg';
+import bannerImg from '../assets/images/handcrafts_exports_banner.webp';
+import imgWooden from '../assets/images/wooden_handicrafts_1785757750067.webp';
+import imgBrass from '../assets/images/brass_metal_crafts_1785757769226.webp';
+import imgTerracotta from '../assets/images/terracotta_items_1785757784239.webp';
+import imgBamboo from '../assets/images/bamboo_products_1785757801080.webp';
+import imgLamps from '../assets/images/decorative_lamps_1785757828733.webp';
+import imgClay from '../assets/images/clay_pots_1785757898575.webp';
+import imgGift from '../assets/images/gift_items_1785757932694.webp';
+import imgJewelry from '../assets/images/handmade_jewelry_1786176061475.webp';
+import imgWall from '../assets/images/wall_hangings_1786176199615.webp';
 
-import galleryShowroom from '../assets/images/handcrafts_gallery_showroom.jpg';
-import galleryTextilesPottery from '../assets/images/handcrafts_gallery_textiles_pottery.jpg';
-import galleryArtisans from '../assets/images/handcrafts_gallery_artisans.jpg';
-import galleryBrassPottery from '../assets/images/handcrafts_gallery_brass_pottery.jpg';
+import galleryShowroom from '../assets/images/handcrafts_gallery_showroom.webp';
+import galleryTextilesPottery from '../assets/images/handcrafts_gallery_textiles_pottery.webp';
+import galleryArtisans from '../assets/images/handcrafts_gallery_artisans.webp';
+import galleryBrassPottery from '../assets/images/handcrafts_gallery_brass_pottery.webp';
 
 interface HandcraftItem {
   id: string;

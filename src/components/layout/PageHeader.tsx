@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, X } from 'lucide-react';
-import defaultHeaderBg from '../../assets/images/bamboo_products_1785757801080.jpg';
+import defaultHeaderBg from '../../assets/images/bamboo_products_1785757801080.webp';
 
 interface PageHeaderProps {
   title: string;

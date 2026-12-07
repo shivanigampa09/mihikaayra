@@ -4,19 +4,19 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/medical_exports_banner.jpg';
-import surgicalInstrumentsImg from '../assets/images/medical-surgical-instruments.jpg';
+import bannerImg from '../assets/images/medical_exports_banner.webp';
+import surgicalInstrumentsImg from '../assets/images/medical-surgical-instruments.webp';
 import nitrileGlovesImg from '../assets/images/medical-nitrile-gloves.avif';
-import woundDressingsImg from '../assets/images/medical-wound-dressings.jpg';
-import orthopedicImplantsImg from '../assets/images/medical-orthopedic-implants.jpg';
-import medicalTubingImg from '../assets/images/medical-tubing.jpg';
-import ppeCoverallsImg from '../assets/images/medical-ppe-coveralls.jpg';
+import woundDressingsImg from '../assets/images/medical-wound-dressings.webp';
+import orthopedicImplantsImg from '../assets/images/medical-orthopedic-implants.webp';
+import medicalTubingImg from '../assets/images/medical-tubing.webp';
+import ppeCoverallsImg from '../assets/images/medical-ppe-coveralls.webp';
 
-import galleryLaboratory from '../assets/images/medical_gallery_laboratory.jpg';
-import galleryIcuWard from '../assets/images/medical_gallery_icu_ward.jpg';
-import gallerySurgicalSuite from '../assets/images/medical_gallery_surgical_suite.jpg';
-import galleryImagingMri from '../assets/images/medical_gallery_imaging_mri.jpg';
-import galleryQualityTestingLab from '../assets/images/medical_gallery_quality_testing_lab.jpg';
+import galleryLaboratory from '../assets/images/medical_gallery_laboratory.webp';
+import galleryIcuWard from '../assets/images/medical_gallery_icu_ward.webp';
+import gallerySurgicalSuite from '../assets/images/medical_gallery_surgical_suite.webp';
+import galleryImagingMri from '../assets/images/medical_gallery_imaging_mri.webp';
+import galleryQualityTestingLab from '../assets/images/medical_gallery_quality_testing_lab.webp';
 
 interface MedicalItem {
   id: string;

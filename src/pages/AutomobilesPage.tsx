@@ -3,22 +3,22 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/automobile_exports_banner.jpg';
-import imgCargoTrucks from '../assets/images/heavy_cargo_trucks_1786176219238.jpg';
-import imgScooters from '../assets/images/electric_scooters_1786176233705.jpg';
-import imgRickshaws from '../assets/images/e_rickshaws_1786176247131.jpg';
-import imgSpareParts from '../assets/images/auto_spare_parts_1786176260166.jpg';
-import imgTractors from '../assets/images/agricultural_tractors_1786176274892.jpg';
-import imgBatteries from '../assets/images/industrial_ev_batteries_1786176288833.jpg';
+import bannerImg from '../assets/images/automobile_exports_banner.webp';
+import imgCargoTrucks from '../assets/images/heavy_cargo_trucks_1786176219238.webp';
+import imgScooters from '../assets/images/electric_scooters_1786176233705.webp';
+import imgRickshaws from '../assets/images/e_rickshaws_1786176247131.webp';
+import imgSpareParts from '../assets/images/auto_spare_parts_1786176260166.webp';
+import imgTractors from '../assets/images/agricultural_tractors_1786176274892.webp';
+import imgBatteries from '../assets/images/industrial_ev_batteries_1786176288833.webp';
 
-import galleryEngineParts from '../assets/images/auto_gallery_engine_parts.jpg';
-import galleryAgriTractor from '../assets/images/auto_gallery_agri_tractor.jpg';
-import galleryEvSuvCharging from '../assets/images/auto_gallery_ev_suv_charging.jpg';
-import galleryEvSolarStation from '../assets/images/auto_gallery_ev_solar_station.jpg';
-import galleryPortTrucks from '../assets/images/auto_gallery_port_trucks.jpg';
-import galleryHighwayTruck from '../assets/images/auto_gallery_highway_truck.jpg';
-import galleryLuxuryShowroom from '../assets/images/auto_gallery_luxury_showroom.jpg';
-import galleryLuxurySedan from '../assets/images/auto_gallery_luxury_sedan.jpg';
+import galleryEngineParts from '../assets/images/auto_gallery_engine_parts.webp';
+import galleryAgriTractor from '../assets/images/auto_gallery_agri_tractor.webp';
+import galleryEvSuvCharging from '../assets/images/auto_gallery_ev_suv_charging.webp';
+import galleryEvSolarStation from '../assets/images/auto_gallery_ev_solar_station.webp';
+import galleryPortTrucks from '../assets/images/auto_gallery_port_trucks.webp';
+import galleryHighwayTruck from '../assets/images/auto_gallery_highway_truck.webp';
+import galleryLuxuryShowroom from '../assets/images/auto_gallery_luxury_showroom.webp';
+import galleryLuxurySedan from '../assets/images/auto_gallery_luxury_sedan.webp';
 
 interface AutoItem {
   id: string;

@@ -3,21 +3,21 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/dry_fruits_exports_banner.jpg';
-import imgAlmond from '../assets/images/almond_badam_1785757421240.jpg';
-import imgCashew from '../assets/images/cashew_kaju_1785757488672.jpg';
-import imgWalnut from '../assets/images/walnut_1785757500657.jpg';
-import imgSaltedPista from '../assets/images/salted_pista_1785757512618.jpg';
-import imgNormalPista from '../assets/images/normal_pista_1785757526199.jpg';
-import imgKishmish from '../assets/images/kishmish_raisins_1785757537929.jpg';
-import imgDates from '../assets/images/dates_khajur_1785757551389.jpg';
-import imgFigs from '../assets/images/figs_anjeer_1785757598949.jpg';
-import imgPumpkinSeeds from '../assets/images/pumpkin_seeds_1785757623611.jpg';
+import bannerImg from '../assets/images/dry_fruits_exports_banner.webp';
+import imgAlmond from '../assets/images/almond_badam_1785757421240.webp';
+import imgCashew from '../assets/images/cashew_kaju_1785757488672.webp';
+import imgWalnut from '../assets/images/walnut_1785757500657.webp';
+import imgSaltedPista from '../assets/images/salted_pista_1785757512618.webp';
+import imgNormalPista from '../assets/images/normal_pista_1785757526199.webp';
+import imgKishmish from '../assets/images/kishmish_raisins_1785757537929.webp';
+import imgDates from '../assets/images/dates_khajur_1785757551389.webp';
+import imgFigs from '../assets/images/figs_anjeer_1785757598949.webp';
+import imgPumpkinSeeds from '../assets/images/pumpkin_seeds_1785757623611.webp';
 
-import galleryBowls from '../assets/images/dry_fruits_gallery_bowls.jpg';
-import galleryPackaging from '../assets/images/dry_fruits_gallery_packaging.jpg';
-import galleryWholesale from '../assets/images/dry_fruits_gallery_wholesale.jpg';
-import galleryBrassBowls from '../assets/images/dry_fruits_gallery_brass_bowls.jpg';
+import galleryBowls from '../assets/images/dry_fruits_gallery_bowls.webp';
+import galleryPackaging from '../assets/images/dry_fruits_gallery_packaging.webp';
+import galleryWholesale from '../assets/images/dry_fruits_gallery_wholesale.webp';
+import galleryBrassBowls from '../assets/images/dry_fruits_gallery_brass_bowls.webp';
 
 const DRY_FRUITS_FAQS: SectorFaqItem[] = [
   {

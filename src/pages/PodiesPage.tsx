@@ -3,28 +3,28 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/spices_exports_banner.jpg';
-import blackPepperImg from '../assets/images/black-pepper.jpeg';
-import cinnamonImg from '../assets/images/cinnamon.jpeg';
-import clovesImg from '../assets/images/cloves.jpeg';
-import corianderSeedsImg from '../assets/images/coriander-seeds.jpeg';
-import cuminSeedsImg from '../assets/images/cumin-seeds.jpeg';
-import greenCardamomImg from '../assets/images/green-cardamom.jpeg';
+import bannerImg from '../assets/images/spices_exports_banner.webp';
+import blackPepperImg from '../assets/images/black-pepper.webp';
+import cinnamonImg from '../assets/images/cinnamon.webp';
+import clovesImg from '../assets/images/cloves.webp';
+import corianderSeedsImg from '../assets/images/coriander-seeds.webp';
+import cuminSeedsImg from '../assets/images/cumin-seeds.webp';
+import greenCardamomImg from '../assets/images/green-cardamom.webp';
 import kuraKaramImg from '../assets/images/kura-karam.webp';
 import nallaKaramImg from '../assets/images/nalla-karam.webp';
 import rasamPowderImg from '../assets/images/rasam-powder.webp';
-import redChilliPowderImg from '../assets/images/red-chilli-powder.jpeg';
-import redChillisImg from '../assets/images/red-chillies.jpeg';
+import redChilliPowderImg from '../assets/images/red-chilli-powder.webp';
+import redChillisImg from '../assets/images/red-chillies.webp';
 import sambarPowderImg from '../assets/images/sambar-powder.webp';
 import teaPowderImg from '../assets/images/tea-powder.webp';
 import toorDalImg from '../assets/images/toor-dal-karam.webp';
-import turmericImg from '../assets/images/turmeric.jpeg';
+import turmericImg from '../assets/images/turmeric.webp';
 import turmericPowderImg from '../assets/images/turmeric-powder.webp';
 
-import galleryAromaCollection from '../assets/images/spices_gallery_aroma_collection.jpg';
-import galleryWholeGround from '../assets/images/spices_gallery_whole_ground.jpg';
-import galleryBurlapExport from '../assets/images/spices_gallery_burlap_export.jpg';
-import galleryIndianNatural from '../assets/images/spices_gallery_indian_natural.jpg';
+import galleryAromaCollection from '../assets/images/spices_gallery_aroma_collection.webp';
+import galleryWholeGround from '../assets/images/spices_gallery_whole_ground.webp';
+import galleryBurlapExport from '../assets/images/spices_gallery_burlap_export.webp';
+import galleryIndianNatural from '../assets/images/spices_gallery_indian_natural.webp';
 
 const SPICES_FAQS: SectorFaqItem[] = [
   {

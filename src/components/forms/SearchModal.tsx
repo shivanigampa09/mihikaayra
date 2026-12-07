@@ -99,7 +99,7 @@ export const SearchModal: React.FC = () => {
                         className="py-3 px-2 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-between group"
                       >
                         <div className="flex items-center gap-3">
-                          <img src={p.image} alt={p.name} className="w-10 h-10 rounded-lg object-cover border border-slate-200" />
+                          <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="w-10 h-10 rounded-lg object-cover border border-slate-200" />
                           <div>
                             <h5 className="text-xs font-bold text-slate-900 group-hover:text-[#0077B6] transition-colors">
                               {p.name}
@@ -129,7 +129,7 @@ export const SearchModal: React.FC = () => {
                         onClick={closeSearchModal}
                         className="p-2.5 rounded-xl border border-slate-200 hover:border-[#0077B6] hover:bg-slate-50 transition-colors flex items-center gap-2.5"
                       >
-                        <img src={c.image} alt={c.title} className="w-8 h-8 rounded-lg object-cover" />
+                        <img src={c.image} alt={c.title} loading="lazy" decoding="async" className="w-8 h-8 rounded-lg object-cover" />
                         <div>
                           <h5 className="text-xs font-bold text-slate-900">{c.title}</h5>
                           <span className="text-[10px] text-slate-500">{c.itemCount} Products</span>

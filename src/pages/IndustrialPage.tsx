@@ -3,18 +3,18 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/industrial_exports_banner.jpg';
-import solarPvImg from '../assets/images/industrial-solar-pv.jpg';
-import pumpsImg from '../assets/images/industrial-pumps.jpg';
-import valvesImg from '../assets/images/industrial-valves.jpg';
+import bannerImg from '../assets/images/industrial_exports_banner.webp';
+import solarPvImg from '../assets/images/industrial-solar-pv.webp';
+import pumpsImg from '../assets/images/industrial-pumps.webp';
+import valvesImg from '../assets/images/industrial-valves.webp';
 import transformersImg from '../assets/images/industrial-transformers.webp';
-import safetyPpeImg from '../assets/images/industrial-safety-ppe.jpg';
-import cncImg from '../assets/images/industrial-cnc.jpg';
+import safetyPpeImg from '../assets/images/industrial-safety-ppe.webp';
+import cncImg from '../assets/images/industrial-cnc.webp';
 
-import gallerySteelMill from '../assets/images/industrial_gallery_steel_mill.jpg';
-import galleryMiningLoader from '../assets/images/industrial_gallery_mining_loader.jpg';
-import galleryCrawlerCrane from '../assets/images/industrial_gallery_crawler_crane.jpg';
-import galleryExcavator from '../assets/images/industrial_gallery_excavator.jpg';
+import gallerySteelMill from '../assets/images/industrial_gallery_steel_mill.webp';
+import galleryMiningLoader from '../assets/images/industrial_gallery_mining_loader.webp';
+import galleryCrawlerCrane from '../assets/images/industrial_gallery_crawler_crane.webp';
+import galleryExcavator from '../assets/images/industrial_gallery_excavator.webp';
 
 interface IndustrialItem {
   id: string;

@@ -4,8 +4,8 @@ import { Target, Eye, Heart, CheckCircle2 } from 'lucide-react';
 import { WhyChooseUsSection } from '../components/sections/WhyChooseUsSection';
 import { CTASection } from '../components/sections/CTASection';
 
-import bambooImg from '../assets/images/bamboo_products_1785757801080.jpg';
-import redChilliPowderImg from '../assets/images/black-pepper.jpeg';
+import bambooImg from '../assets/images/bamboo_products_1785757801080.webp';
+import redChilliPowderImg from '../assets/images/black-pepper.webp';
 
 const aboutMihikaImg = redChilliPowderImg;
 const aboutBgImg = bambooImg;
@@ -56,7 +56,7 @@ export const About: React.FC = () => {
 
             <div className="lg:col-span-6">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-                <img src={aboutMihikaImg} alt="Mihika Ayra Store Infrastructure" className="w-full h-[450px] object-cover" />
+                <img src={aboutMihikaImg} alt="Mihika Ayra Store Infrastructure" loading="lazy" decoding="async" className="w-full h-[450px] object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0D3B66]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white p-4 bg-[#0D3B66]/90 backdrop-blur-md rounded-2xl border border-[#D4AF37]/30">
                   <span className="text-xs font-bold text-[#D4AF37] block">Mihika Ayra Store & Trade Hub</span>

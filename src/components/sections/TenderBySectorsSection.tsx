@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { getCategoryRoute } from '../../constants/productsData';
 
-import spicesPowdersImg from '../../assets/images/category-spices-powders.jpeg';
-import mangoPickleJarImg from '../../assets/images/category-pickles.jpeg';
+import spicesPowdersImg from '../../assets/images/category-spices-powders.webp';
+import mangoPickleJarImg from '../../assets/images/category-pickles.webp';
 import mysorePakImg from '../../assets/images/category-snacks.webp';
 import milletProsoPackImg from '../../assets/images/category-millets.webp';
 import juteBagsImg from '../../assets/images/category-jute-bags.webp';
@@ -17,9 +17,9 @@ import fabricsImg from '../../assets/images/category-fabrics.webp';
 import gamingImg from '../../assets/images/category-gaming.webp';
 import interiorsImg from '../../assets/images/category-interiors.webp';
 import automobilesImg from '../../assets/images/sector-automobiles.webp';
-import industrialImg from '../../assets/images/industrial_ev_batteries_1786176288833.jpg';
+import industrialImg from '../../assets/images/industrial_ev_batteries_1786176288833.webp';
 import medicalImg from '../../assets/images/sector-medical-materials.webp';
-import engineeringImg from '../../assets/images/auto_spare_parts_1786176260166.jpg';
+import engineeringImg from '../../assets/images/auto_spare_parts_1786176260166.webp';
 
 const podiesSectorImg = spicesPowdersImg;
 const pickleSectorImg = mangoPickleJarImg;

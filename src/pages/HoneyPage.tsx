@@ -3,13 +3,13 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/honey_exports_banner.jpg';
+import bannerImg from '../assets/images/honey_exports_banner.webp';
 import honeyMainImg from '../assets/images/honey.webp';
 
-import galleryExportJars from '../assets/images/honey_gallery_export_jars.jpg';
-import galleryProcessingUnit from '../assets/images/honey_gallery_processing_unit.jpg';
-import galleryRawHoneycomb from '../assets/images/honey_gallery_raw_honeycomb.jpg';
-import galleryVarieties from '../assets/images/honey_gallery_varieties.jpg';
+import galleryExportJars from '../assets/images/honey_gallery_export_jars.webp';
+import galleryProcessingUnit from '../assets/images/honey_gallery_processing_unit.webp';
+import galleryRawHoneycomb from '../assets/images/honey_gallery_raw_honeycomb.webp';
+import galleryVarieties from '../assets/images/honey_gallery_varieties.webp';
 
 const HONEY_FAQS: SectorFaqItem[] = [
   {

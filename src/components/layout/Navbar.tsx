@@ -215,10 +215,12 @@ export const Navbar: React.FC = () => {
                                   to={getCategoryRoute(cat.id)}
                                   className="group/item p-2 rounded-xl hover:bg-white/10 transition-colors flex items-center gap-2.5"
                                 >
-                                  <img 
-                                    src={cat.image} 
-                                    alt={cat.title} 
-                                    className="w-9 h-9 rounded-lg object-cover flex-shrink-0 border border-white/20 group-hover/item:scale-105 transition-transform" 
+                                  <img
+                                    src={cat.image}
+                                    alt={cat.title}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-9 h-9 rounded-lg object-cover flex-shrink-0 border border-white/20 group-hover/item:scale-105 transition-transform"
                                   />
                                   <div className="overflow-hidden">
                                     <h4 className="text-xs font-bold text-slate-100 group-hover/item:text-[#D4AF37] transition-colors truncate">

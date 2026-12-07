@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { RotateCcw, AlertTriangle, ShieldCheck, CheckCircle2, FileText, HelpCircle } from 'lucide-react';
-import bambooImg from '../assets/images/bamboo_products_1785757801080.jpg';
+import bambooImg from '../assets/images/bamboo_products_1785757801080.webp';
 
 const contactBgImg = bambooImg;
 

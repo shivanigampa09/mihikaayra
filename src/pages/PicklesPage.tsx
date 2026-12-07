@@ -3,19 +3,19 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/pickles_exports_banner.jpg';
-import mangoPickleImg from '../assets/images/mango_pickle_jar_1785663299589.jpg';
-import tomatoPickleImg from '../assets/images/tomato_pickle_jar_1785664055943.jpg';
-import gonguraPickleImg from '../assets/images/gongura_pickle_jar_1785664071317.jpg';
-import amlaPickleImg from '../assets/images/amla_pickle_jar_1785664087103.jpg';
-import lemonPickleImg from '../assets/images/lemon_pickle_jar_1785664100116.jpg';
-import redChilliPickleImg from '../assets/images/red_chilli_pickle_jar_1785664116974.jpg';
-import redChilliGonguraPickleImg from '../assets/images/red_chilli_gongura_pickle_jar_1785664132250.jpg';
+import bannerImg from '../assets/images/pickles_exports_banner.webp';
+import mangoPickleImg from '../assets/images/mango_pickle_jar_1785663299589.webp';
+import tomatoPickleImg from '../assets/images/tomato_pickle_jar_1785664055943.webp';
+import gonguraPickleImg from '../assets/images/gongura_pickle_jar_1785664071317.webp';
+import amlaPickleImg from '../assets/images/amla_pickle_jar_1785664087103.webp';
+import lemonPickleImg from '../assets/images/lemon_pickle_jar_1785664100116.webp';
+import redChilliPickleImg from '../assets/images/red_chilli_pickle_jar_1785664116974.webp';
+import redChilliGonguraPickleImg from '../assets/images/red_chilli_gongura_pickle_jar_1785664132250.webp';
 
-import galleryProcessing from '../assets/images/pickles_gallery_processing.jpg';
-import galleryJarVarieties from '../assets/images/pickles_gallery_jar_varieties.jpg';
-import gallerySpiceBowls from '../assets/images/pickles_gallery_spice_bowls.jpg';
-import galleryTraditionalCollection from '../assets/images/pickles_gallery_traditional_collection.jpg';
+import galleryProcessing from '../assets/images/pickles_gallery_processing.webp';
+import galleryJarVarieties from '../assets/images/pickles_gallery_jar_varieties.webp';
+import gallerySpiceBowls from '../assets/images/pickles_gallery_spice_bowls.webp';
+import galleryTraditionalCollection from '../assets/images/pickles_gallery_traditional_collection.webp';
 
 const PICKLES_FAQS: SectorFaqItem[] = [
   {

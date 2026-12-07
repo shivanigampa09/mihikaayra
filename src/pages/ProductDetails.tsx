@@ -36,6 +36,7 @@ export const ProductDetails: React.FC = () => {
                 <img
                   src={selectedImg || product.image}
                   alt={product.name}
+                  decoding="async"
                   className="w-full h-[380px] object-cover rounded-xl"
                 />
               </div>
@@ -51,7 +52,7 @@ export const ProductDetails: React.FC = () => {
                         selectedImg === img ? 'border-[#D4AF37] scale-105 shadow' : 'border-slate-200 opacity-70 hover:opacity-100'
                       }`}
                     >
-                      <img src={img} alt="Thumbnail" className="w-full h-full object-cover" />
+                      <img src={img} alt="Thumbnail" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>

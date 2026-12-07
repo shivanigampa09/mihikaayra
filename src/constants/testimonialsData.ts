@@ -1,9 +1,9 @@
 import { TestimonialItem } from '../types';
-import avatar1 from '../assets/images/gift_items_1785757932694.jpg';
-import avatar2 from '../assets/images/cashew_kaju_1785757488672.jpg';
-import avatar3 from '../assets/images/bamboo_products_1785757801080.jpg';
-import avatar4 from '../assets/images/almond_badam_1785757421240.jpg';
-import avatar5 from '../assets/images/black-pepper.jpeg';
+import avatar1 from '../assets/images/gift_items_1785757932694.webp';
+import avatar2 from '../assets/images/cashew_kaju_1785757488672.webp';
+import avatar3 from '../assets/images/bamboo_products_1785757801080.webp';
+import avatar4 from '../assets/images/almond_badam_1785757421240.webp';
+import avatar5 from '../assets/images/black-pepper.webp';
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {

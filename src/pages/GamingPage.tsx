@@ -3,22 +3,22 @@ import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/gaming_exports_banner.jpg';
-import imgKeyboard from '../assets/images/gaming_keyboard_1786176304220.jpg';
-import imgMouse from '../assets/images/gaming_mouse_1786176323378.jpg';
-import imgHeadset from '../assets/images/gaming_headset_1786176336002.jpg';
-import imgChair from '../assets/images/gaming_chair_1786176347860.jpg';
-import imgMonitor from '../assets/images/gaming_monitor_1786176360911.jpg';
-import imgConsole from '../assets/images/gaming_console_1786176371819.jpg';
-import imgController from '../assets/images/gaming_controller_1786176384061.jpg';
-import imgCooling from '../assets/images/pc_cooling_kits_1786176453582.jpg';
-import imgVr from '../assets/images/vr_headset_1786176472013.jpg';
-import imgDesk from '../assets/images/desk_accessories_1786176490141.jpg';
+import bannerImg from '../assets/images/gaming_exports_banner.webp';
+import imgKeyboard from '../assets/images/gaming_keyboard_1786176304220.webp';
+import imgMouse from '../assets/images/gaming_mouse_1786176323378.webp';
+import imgHeadset from '../assets/images/gaming_headset_1786176336002.webp';
+import imgChair from '../assets/images/gaming_chair_1786176347860.webp';
+import imgMonitor from '../assets/images/gaming_monitor_1786176360911.webp';
+import imgConsole from '../assets/images/gaming_console_1786176371819.webp';
+import imgController from '../assets/images/gaming_controller_1786176384061.webp';
+import imgCooling from '../assets/images/pc_cooling_kits_1786176453582.webp';
+import imgVr from '../assets/images/vr_headset_1786176472013.webp';
+import imgDesk from '../assets/images/desk_accessories_1786176490141.webp';
 
-import galleryConsolesVr from '../assets/images/gaming_gallery_consoles_vr.jpg';
-import galleryRacingRig from '../assets/images/gaming_gallery_racing_rig.jpg';
-import galleryEsportsStation from '../assets/images/gaming_gallery_esports_station.jpg';
-import galleryUltrawideSetup from '../assets/images/gaming_gallery_ultrawide_setup.jpg';
+import galleryConsolesVr from '../assets/images/gaming_gallery_consoles_vr.webp';
+import galleryRacingRig from '../assets/images/gaming_gallery_racing_rig.webp';
+import galleryEsportsStation from '../assets/images/gaming_gallery_esports_station.webp';
+import galleryUltrawideSetup from '../assets/images/gaming_gallery_ultrawide_setup.webp';
 
 interface GamingItem {
   id: string;

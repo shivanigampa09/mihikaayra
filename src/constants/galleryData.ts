@@ -1,10 +1,10 @@
 import { GalleryItem } from '../types';
-import redChilliPowderImg from '../assets/images/black-pepper.jpeg';
+import redChilliPowderImg from '../assets/images/black-pepper.webp';
 import mysorePakImg from '../assets/images/mysore_pak.webp';
-import ippaPuvvuImg from '../assets/images/ippa_puvvu_laddu_1786088519413.jpg';
-import aloeveraGelImg from '../assets/images/aloevera_gel.jpeg';
-import bambooImg from '../assets/images/bamboo_products_1785757801080.jpg';
-import prawnsImg from '../assets/images/prawns.jpeg';
+import ippaPuvvuImg from '../assets/images/ippa_puvvu_laddu_1786088519413.webp';
+import aloeveraGelImg from '../assets/images/aloevera_gel.webp';
+import bambooImg from '../assets/images/bamboo_products_1785757801080.webp';
+import prawnsImg from '../assets/images/prawns.webp';
 
 const sweetsCollectionImg = mysorePakImg;
 const herbalCareImg = aloeveraGelImg;

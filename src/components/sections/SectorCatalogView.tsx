@@ -164,6 +164,8 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
             <img
               src={heroBannerImage}
               alt={heroBannerAlt || pageTitle}
+              decoding="async"
+              fetchPriority="high"
               className="w-full h-auto block"
             />
           </div>
@@ -239,6 +241,8 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className={imgClass}
                   />

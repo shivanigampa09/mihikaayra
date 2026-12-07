@@ -2,24 +2,24 @@ import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import bannerImg from '../assets/images/seafood_exports_banner.jpg';
-import catlaImg from '../assets/images/catla.jpeg';
-import crabsImg from '../assets/images/crabs.jpeg';
-import hilsaImg from '../assets/images/hilsa.jpeg';
-import lobsterImg from '../assets/images/lobster.jpeg';
-import mackerelImg from '../assets/images/mackerel.jpeg';
-import pomfretImg from '../assets/images/pomfret.jpeg';
-import prawnsImg from '../assets/images/prawns.jpeg';
-import rohuImg from '../assets/images/rohu.jpeg';
-import salmonImg from '../assets/images/salmon.jpeg';
-import sardineImg from '../assets/images/sardine.jpeg';
-import tunaImg from '../assets/images/tuna.jpeg';
-import eggsImg from '../assets/images/farm_fresh_eggs_1786091590788.jpg';
+import bannerImg from '../assets/images/seafood_exports_banner.webp';
+import catlaImg from '../assets/images/catla.webp';
+import crabsImg from '../assets/images/crabs.webp';
+import hilsaImg from '../assets/images/hilsa.webp';
+import lobsterImg from '../assets/images/lobster.webp';
+import mackerelImg from '../assets/images/mackerel.webp';
+import pomfretImg from '../assets/images/pomfret.webp';
+import prawnsImg from '../assets/images/prawns.webp';
+import rohuImg from '../assets/images/rohu.webp';
+import salmonImg from '../assets/images/salmon.webp';
+import sardineImg from '../assets/images/sardine.webp';
+import tunaImg from '../assets/images/tuna.webp';
+import eggsImg from '../assets/images/farm_fresh_eggs_1786091590788.webp';
 
-import galleryFreshCatch from '../assets/images/seafood_gallery_fresh_catch.jpg';
-import galleryFrozenExports from '../assets/images/seafood_gallery_frozen_exports.jpg';
-import galleryProcessing from '../assets/images/seafood_gallery_processing.jpg';
-import galleryPortDispatch from '../assets/images/seafood_gallery_port_dispatch.jpg';
+import galleryFreshCatch from '../assets/images/seafood_gallery_fresh_catch.webp';
+import galleryFrozenExports from '../assets/images/seafood_gallery_frozen_exports.webp';
+import galleryProcessing from '../assets/images/seafood_gallery_processing.webp';
+import galleryPortDispatch from '../assets/images/seafood_gallery_port_dispatch.webp';
 
 const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryFreshCatch, caption: 'Fresh Marine Fish, Tiger Prawns, Lobster & Shellfish' },

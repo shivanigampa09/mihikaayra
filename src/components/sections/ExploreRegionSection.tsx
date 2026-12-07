@@ -159,6 +159,8 @@ export const ExploreRegionSection: React.FC = () => {
                   <img
                     src={reg.imageUrl}
                     alt={reg.name}
+                    loading="lazy"
+                    decoding="async"
                     className="max-w-full max-h-full object-contain filter drop-shadow-md transition-transform duration-300 group-hover:scale-110"
                     onError={() => handleImageError(reg.id)}
                   />
