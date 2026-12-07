@@ -1,8 +1,10 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/dry_fruits_exports_banner.jpg';
 import imgAlmond from '../assets/images/almond_badam_1785757421240.jpg';
-import dryFruitsHeaderImg from '../assets/images/category-dry-fruits.webp';
 import imgCashew from '../assets/images/cashew_kaju_1785757488672.jpg';
 import imgWalnut from '../assets/images/walnut_1785757500657.jpg';
 import imgSaltedPista from '../assets/images/salted_pista_1785757512618.jpg';
@@ -11,6 +13,63 @@ import imgKishmish from '../assets/images/kishmish_raisins_1785757537929.jpg';
 import imgDates from '../assets/images/dates_khajur_1785757551389.jpg';
 import imgFigs from '../assets/images/figs_anjeer_1785757598949.jpg';
 import imgPumpkinSeeds from '../assets/images/pumpkin_seeds_1785757623611.jpg';
+
+import galleryBowls from '../assets/images/dry_fruits_gallery_bowls.jpg';
+import galleryPackaging from '../assets/images/dry_fruits_gallery_packaging.jpg';
+import galleryWholesale from '../assets/images/dry_fruits_gallery_wholesale.jpg';
+import galleryBrassBowls from '../assets/images/dry_fruits_gallery_brass_bowls.jpg';
+
+const DRY_FRUITS_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of dry fruits and nuts are available in India?',
+    paragraphs: [
+      'India offers a wide range of dry fruits and nuts, including almonds, cashews, pistachios, walnuts, raisins, dates, figs, dried apricots, prunes, macadamia nuts and other dried fruit products. These products are available in different varieties, grades, sizes and packaging options.',
+    ],
+  },
+  {
+    question: '2. Which are the major dry fruit producing and trading regions in India?',
+    paragraphs: [
+      'India has several important dry fruit production and trading centres, including Kashmir, Himachal Pradesh, Maharashtra, Gujarat, Rajasthan, Kerala and Karnataka. These regions are known for different varieties of walnuts, almonds, cashews, raisins and other dried fruit products. India also imports and distributes several international dry fruit varieties.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of dry fruits and nuts?',
+    paragraphs: [
+      'Dry fruits and nuts are widely used in food processing, bakery products, confectionery, chocolates, snacks, breakfast cereals, dairy products, desserts, traditional sweets and packaged food manufacturing. They are also popular as retail food products and premium gifting items.',
+    ],
+  },
+  {
+    question: '4. Does India export dry fruits and nuts to international markets?',
+    paragraphs: [
+      'Yes. India exports various dry fruits, nuts and processed fruit products to international markets. Indian exporters supply products to buyers across the Middle East, Europe, North America, Africa and Asia. Export opportunities include bulk supplies, wholesale distribution and customized retail packaging.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing dry fruits?',
+    paragraphs: [
+      'International buyers should consider product variety, grade, size, moisture content, freshness, taste, quality standards, packaging, shelf life, storage conditions and pricing. Buyers should also verify food safety certifications, laboratory test reports, allergen information and applicable import regulations before confirming bulk orders.',
+    ],
+  },
+  {
+    question: '6. Which dry fruits and nuts have strong demand in international markets?',
+    paragraphs: [
+      'Almonds, cashews, pistachios, walnuts, raisins, dates, figs, dried apricots and mixed dry fruit products have demand across international markets. Demand varies depending on consumer preferences, food processing requirements, retail trends and seasonal consumption.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global dry fruits industry?',
+    paragraphs: [
+      'The global dry fruits industry offers significant opportunities through premium nuts, organic dried fruits, healthy snack products, mixed nut combinations, value-added food products, private-label packaging and bulk food supplies. Growing international demand for convenient and nutritious food products creates opportunities for global sourcing, wholesale trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryBowls, caption: 'Premium Graded Almonds, Cashews, Pistachios, Figs & Walnuts' },
+  { src: galleryPackaging, caption: 'Hygienic Export Sorting & Vacuum Pouch Packaging Line' },
+  { src: galleryWholesale, caption: 'Bulk Wholesale Dry Fruits & Nuts Export Collection' },
+  { src: galleryBrassBowls, caption: 'Hand-Sorted Kashmiri Walnuts, Raisins, Dates & Nuts' },
+];
 
 interface DryFruitItem {
   id: string;
@@ -101,13 +160,26 @@ export const DryFruitsPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Premium Dry Fruits & Nuts"
       breadcrumbText="Dry Fruits"
-      headerImage={dryFruitsHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Dry Fruits Exports — Premium Quality Dry Fruits and Nuts for Global Markets"
       filterLabel={`Filter by Dry Fruit Variety (${dryFruitsList.length} Items):`}
       allFilterLabel={`All Dry Fruits (${dryFruitsList.length})`}
       imageVariant="compact-cover"
       processLabel="Processing & Sorting Method:"
       tagsLabel="Raw Variety & Grade:"
       highlightLabel="Nutritional Benefits & Purpose:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Dry Fruits & Nuts"
+          items={DRY_FRUITS_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Premium Almonds, Cashews, Pistachios, Walnuts, Dates & Hygienic Export Packaging"
+          images={MORE_IMAGES}
+        />
+      }
       items={dryFruitsList.map((item) => ({
         id: item.id,
         name: item.name,

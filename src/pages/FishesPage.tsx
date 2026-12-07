@@ -1,6 +1,8 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/seafood_exports_banner.jpg';
 import catlaImg from '../assets/images/catla.jpeg';
 import crabsImg from '../assets/images/crabs.jpeg';
 import hilsaImg from '../assets/images/hilsa.jpeg';
@@ -13,6 +15,18 @@ import salmonImg from '../assets/images/salmon.jpeg';
 import sardineImg from '../assets/images/sardine.jpeg';
 import tunaImg from '../assets/images/tuna.jpeg';
 import eggsImg from '../assets/images/farm_fresh_eggs_1786091590788.jpg';
+
+import galleryFreshCatch from '../assets/images/seafood_gallery_fresh_catch.jpg';
+import galleryFrozenExports from '../assets/images/seafood_gallery_frozen_exports.jpg';
+import galleryProcessing from '../assets/images/seafood_gallery_processing.jpg';
+import galleryPortDispatch from '../assets/images/seafood_gallery_port_dispatch.jpg';
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryFreshCatch, caption: 'Fresh Marine Fish, Tiger Prawns, Lobster & Shellfish' },
+  { src: galleryFrozenExports, caption: '-18°C IQF Frozen Seafood Export Boxing & Cold Storage' },
+  { src: galleryProcessing, caption: 'Hygienic Seafood Grading & Quality Inspection Facility' },
+  { src: galleryPortDispatch, caption: 'Export-Grade Coastal Fish, Shrimp & Crabs Ready for Dispatch' },
+];
 
 interface FishItem {
   id: string;
@@ -132,6 +146,8 @@ export const FishesPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Seafood and Eggs and Meat"
       breadcrumbText="Seafood and Eggs and Meat"
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Sea Food Exports — Premium Quality Seafood from India for Global Markets"
       filterLabel={`Filter Category & Items (${fishesList.length} Items):`}
       allFilterLabel={`All (${fishesList.length})`}
       extraFilterGroups={[
@@ -143,6 +159,12 @@ export const FishesPage: React.FC = () => {
       processLabel="Catching & Processing:"
       tagsLabel="Natural Contents:"
       highlightLabel="Nutritional Benefits:"
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Fresh Marine Harvest, -18°C IQF Cold Storage & Hygienic Export Processing"
+          images={MORE_IMAGES}
+        />
+      }
       items={fishesList.map((item) => ({
         id: item.id,
         name: item.name,
