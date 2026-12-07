@@ -1,6 +1,8 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/fabrics_exports_banner.jpg';
 import cottonFabricImg from '../assets/images/cotton_fabric.jpeg';
 import banarasiSilkImg from '../assets/images/banarasi_silk.jpeg';
 import chanderiFabricImg from '../assets/images/chanderi_fabric.jpeg';
@@ -11,11 +13,22 @@ import khadiFabricImg from '../assets/images/khadi_fabric.jpeg';
 import polyesterFabricImg from '../assets/images/polyester_fabric.jpeg';
 import denimFabricImg from '../assets/images/denim_fabric.jpeg';
 import woolFabricImg from '../assets/images/wool_fabric.jpeg';
-import fabricsHeaderImg from '../assets/images/category-fabrics.webp';
+
+import galleryUpholstery from '../assets/images/fabrics_gallery_upholstery.jpg';
+import gallerySilkVelvet from '../assets/images/fabrics_gallery_silk_velvet.jpg';
+import galleryWeavingMill from '../assets/images/fabrics_gallery_weaving_mill.jpg';
+import galleryCottonLinen from '../assets/images/fabrics_gallery_cotton_linen.jpg';
 
 const kalamkariFabricImg = chanderiFabricImg;
 const velvetFabricImg = rayonFabricImg;
 const viscoseFabricImg = polyesterFabricImg;
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryUpholstery, caption: 'Jacquard Upholstery Brocades & Interior Swatches' },
+  { src: gallerySilkVelvet, caption: 'Embroidered Zari Silks, Velvets & Festive Textiles' },
+  { src: galleryWeavingMill, caption: 'Automated High-Speed Weaving Looms & Yarn Mill' },
+  { src: galleryCottonLinen, caption: 'Fine Cotton, Linen Bolts & Traditional Weaves' },
+];
 
 interface FabricItem {
   id: string;
@@ -138,12 +151,19 @@ export const FabricsPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Fabrics & Textiles"
       breadcrumbText="Fabrics"
-      headerImage={fabricsHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Fabrics Exports — High-Quality Fabrics for Global Markets"
       filterLabel={`Filter by Fabric Type (${fabricsList.length} Varieties):`}
       allFilterLabel={`All Fabrics (${fabricsList.length})`}
       processLabel="Weaving & Textile Processing Method:"
       tagsLabel="Fiber Composition & Raw Yarns:"
       highlightLabel="Fabric Characteristics & Ideal Uses:"
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Cotton, Silk, Velvet Brocades, Upholstery Textiles & Automated Weaving Facilities"
+          images={MORE_IMAGES}
+        />
+      }
       items={fabricsList.map((item) => ({
         id: item.id,
         name: item.name,

@@ -1,7 +1,9 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
-import herbalCosmeticsMainImg from '../assets/images/category-cosmetics.webp';
+import bannerImg from '../assets/images/cosmetics_exports_banner.jpg';
 import aloeveraGelImg from '../assets/images/aloevera_gel.jpeg';
 import conditionerImg from '../assets/images/conditioners_1.jpeg';
 import essentialOilsImg from '../assets/images/essential_oils.jpeg';
@@ -19,6 +21,11 @@ import imgBodyLotion from '../assets/images/body_lotion_1785758298702.jpg';
 import imgSunscreen from '../assets/images/sunscreen_1785758267808.jpg';
 import imgHerbalSoaps from '../assets/images/herbal_soaps_product_1786092692549.jpg';
 
+import gallerySerumsOils from '../assets/images/cosmetics_gallery_serums_oils.jpg';
+import galleryManufacturing from '../assets/images/cosmetics_gallery_manufacturing.jpg';
+import galleryAyurvedicRange from '../assets/images/cosmetics_gallery_ayurvedic_range.jpg';
+import galleryNaturalSkincare from '../assets/images/cosmetics_gallery_natural_skincare.jpg';
+
 interface CosmeticItem {
   id: string;
   name: string;
@@ -27,6 +34,58 @@ interface CosmeticItem {
   ingredients: string[];
   purposeOfIngredients: string;
 }
+
+const COSMETICS_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of herbal cosmetic products are available in India?',
+    paragraphs: [
+      'India offers a wide range of herbal and natural cosmetic products, including herbal skincare creams, face washes, shampoos, conditioners, hair oils, body lotions, soaps, face masks, herbal serums, essential oils and natural beauty products. These products are developed using plant-based ingredients and traditional herbal formulations.',
+    ],
+  },
+  {
+    question: '2. Which are the major herbal cosmetic ingredients used in India?',
+    paragraphs: [
+      'India is known for its traditional herbal ingredients, including Aloe Vera, Neem, Turmeric, Sandalwood, Amla, Tulsi, Rose, Ashwagandha, Hibiscus, Coconut Oil and various botanical extracts. These ingredients are widely used in skincare, haircare and personal care formulations.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of herbal cosmetic products?',
+    paragraphs: [
+      'Herbal cosmetics are used in skincare, haircare, personal hygiene, body care, beauty treatments and personal grooming. They are widely used in beauty salons, wellness centres, spas, retail stores and personal care product ranges.',
+    ],
+  },
+  {
+    question: '4. Does India export herbal cosmetics to international markets?',
+    paragraphs: [
+      'Yes. India exports a variety of herbal cosmetics, natural skincare products, haircare products, botanical extracts and personal care formulations to international markets. Indian manufacturers and exporters serve buyers across the Middle East, Europe, North America, Africa and Asia, subject to applicable destination-country regulations.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing herbal cosmetics?',
+    paragraphs: [
+      'International buyers should consider product ingredients, formulation, product quality, safety assessments, manufacturing standards, shelf life, packaging, labeling, certifications and regulatory compliance. Buyers should also review product samples, technical specifications and applicable import requirements before confirming bulk orders.',
+    ],
+  },
+  {
+    question: '6. Which herbal cosmetic products have strong demand in international markets?',
+    paragraphs: [
+      'Herbal shampoos, natural soaps, Aloe Vera skincare products, herbal hair oils, botanical face creams, natural body lotions, herbal face masks, essential oils and plant-based personal care products have demand across international markets. Demand varies according to consumer preferences, beauty trends and regional market requirements.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global herbal cosmetics industry?',
+    paragraphs: [
+      'The global herbal cosmetics industry offers significant opportunities through plant-based skincare, organic beauty products, natural haircare, botanical extracts, sustainable packaging, Ayurvedic-inspired formulations and eco-friendly personal care products. Growing consumer interest in natural beauty solutions creates opportunities for international sourcing, private-label manufacturing, wholesale trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: gallerySerumsOils, caption: 'Botanical Serums, Essential Oils & Handmade Soaps' },
+  { src: galleryManufacturing, caption: 'Certified GMP Herbal Cosmetics Manufacturing Line' },
+  { src: galleryAyurvedicRange, caption: 'Ayurvedic Aloe Vera, Turmeric, Neem & Amla Range' },
+  { src: galleryNaturalSkincare, caption: 'Natural Cleansers, Night Creams & Herbal Hair Oils' },
+];
 
 export const CosmeticsPage: React.FC = () => {
   const cosmeticsList: CosmeticItem[] = [
@@ -164,13 +223,26 @@ export const CosmeticsPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Herbal Cosmetics"
       breadcrumbText="Herbal Cosmetics"
-      headerImage={herbalCosmeticsMainImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Herbal Cosmetics Exports — Natural and Ayurvedic Beauty Care Products for Global Markets"
       filterLabel={`Filter by Cosmetic Product (${cosmeticsList.length} Categories):`}
       allFilterLabel={`All Cosmetics (${cosmeticsList.length})`}
       scrollableFilters={true}
       processLabel="Formulation & Preparation Process:"
       tagsLabel="Key Botanical Ingredients:"
       highlightLabel="Skin & Hair Benefits / Purpose:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Herbal Cosmetics"
+          items={COSMETICS_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Ayurvedic Skincare, Botanical Serums, Pure Essential Oils & GMP Manufacturing"
+          images={MORE_IMAGES}
+        />
+      }
       items={cosmeticsList.map((item) => ({
         id: item.id,
         name: item.name,

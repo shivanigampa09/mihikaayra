@@ -1,6 +1,9 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
+import bannerImg from '../assets/images/handcrafts_exports_banner.jpg';
 import imgWooden from '../assets/images/wooden_handicrafts_1785757750067.jpg';
 import imgBrass from '../assets/images/brass_metal_crafts_1785757769226.jpg';
 import imgTerracotta from '../assets/images/terracotta_items_1785757784239.jpg';
@@ -10,7 +13,11 @@ import imgClay from '../assets/images/clay_pots_1785757898575.jpg';
 import imgGift from '../assets/images/gift_items_1785757932694.jpg';
 import imgJewelry from '../assets/images/handmade_jewelry_1786176061475.jpg';
 import imgWall from '../assets/images/wall_hangings_1786176199615.jpg';
-import handcraftHeaderImg from '../assets/images/category-handcrafts.webp';
+
+import galleryShowroom from '../assets/images/handcrafts_gallery_showroom.jpg';
+import galleryTextilesPottery from '../assets/images/handcrafts_gallery_textiles_pottery.jpg';
+import galleryArtisans from '../assets/images/handcrafts_gallery_artisans.jpg';
+import galleryBrassPottery from '../assets/images/handcrafts_gallery_brass_pottery.jpg';
 
 interface HandcraftItem {
   id: string;
@@ -20,6 +27,58 @@ interface HandcraftItem {
   specifications: string[];
   craftsmanship: string;
 }
+
+const HANDCRAFTS_FAQS: SectorFaqItem[] = [
+  {
+    question: '1. What types of handicraft products are available in India?',
+    paragraphs: [
+      "India offers a diverse range of traditional and contemporary handicraft products, including wooden handicrafts, metal crafts, stone carvings, pottery, ceramic products, handmade textiles, bamboo crafts, jute products, decorative items, handmade jewellery, paintings and home décor accessories. These products reflect India's rich cultural heritage and skilled craftsmanship.",
+    ],
+  },
+  {
+    question: '2. Which are the major handicraft manufacturing regions in India?',
+    paragraphs: [
+      'India has several prominent handicraft manufacturing regions, including Jaipur, Moradabad, Saharanpur, Jodhpur, Varanasi, Kashmir, Kutch, Channapatna, Kondapalli and Khurja. These regions are known for their unique craftsmanship, traditional art forms, wooden products, metalwork, textiles, pottery and decorative items.',
+    ],
+  },
+  {
+    question: '3. What are the major applications of handicraft products?',
+    paragraphs: [
+      'Handicraft products are widely used for home decoration, interior design, gifting, lifestyle accessories, fashion, hospitality décor, cultural collections and retail merchandising. They are also popular among hotels, resorts, boutique stores and international gift retailers.',
+    ],
+  },
+  {
+    question: '4. Does India export handicraft products to international markets?',
+    paragraphs: [
+      'Yes. India is a major exporter of handicraft products, supplying handmade decorative items, wooden crafts, metal products, textiles, pottery, handmade jewellery and home décor products to international markets. Indian handicrafts are popular across the USA, Europe, Middle East, Africa and Asia.',
+    ],
+  },
+  {
+    question: '5. What factors should international buyers consider when purchasing handicraft products?',
+    paragraphs: [
+      'International buyers should consider craftsmanship, raw materials, product design, finishing, dimensions, durability, quality consistency, customization options, packaging and export documentation. Buyers should also evaluate product samples and confirm specifications before placing bulk orders.',
+    ],
+  },
+  {
+    question: '6. Which handicraft products have strong demand in international markets?',
+    paragraphs: [
+      'Wooden handicrafts, handmade home décor, metal crafts, ceramic products, bamboo and jute products, handmade textiles, decorative lighting, handmade jewellery and traditional art products have demand across international markets. Demand varies according to consumer preferences, interior design trends and cultural interests.',
+    ],
+  },
+  {
+    question: '7. What are the future opportunities in the global handicrafts industry?',
+    paragraphs: [
+      'The global handicrafts industry offers significant opportunities through sustainable handmade products, eco-friendly materials, customized home décor, traditional art collections, handmade lifestyle accessories and premium gifting products. Growing international interest in authentic craftsmanship and sustainable products creates opportunities for global sourcing, wholesale trading and export partnerships.',
+    ],
+  },
+];
+
+const MORE_IMAGES: SectorGalleryPhoto[] = [
+  { src: galleryShowroom, caption: 'Carved Wood Sculptures, Brass Vessels & Ceramic Art' },
+  { src: galleryTextilesPottery, caption: 'Handloom Cushions, Terracotta Pottery & Tribal Jewelry' },
+  { src: galleryArtisans, caption: 'Master Indian Artisans — Woodwork, Pottery & Handloom' },
+  { src: galleryBrassPottery, caption: 'Brass Lanterns, Painted Ceramics & Woven Jute Baskets' },
+];
 
 export const HandcraftsPage: React.FC = () => {
   const handcraftsList: HandcraftItem[] = [
@@ -101,13 +160,26 @@ export const HandcraftsPage: React.FC = () => {
     <SectorCatalogView
       pageTitle="Hand Crafts"
       breadcrumbText="Hand Crafts"
-      headerImage={handcraftHeaderImg}
+      heroBannerImage={bannerImg}
+      heroBannerAlt="Mihika Ayra Traders Hand Crafts Exports — Authentic Indian Handcrafts for Global Markets"
       filterLabel={`Filter by Handcraft Category (${handcraftsList.length} Items):`}
       allFilterLabel={`All Handcrafts (${handcraftsList.length})`}
       imageVariant="compact-cover"
       processLabel="Crafting & Creation Technique:"
       tagsLabel="Materials & Raw Components:"
       highlightLabel="Purpose of Materials & Heritage Value:"
+      afterFiltersSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Handicrafts & Handcrafted Products"
+          items={HANDCRAFTS_FAQS}
+        />
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Traditional Wood Carvings, Brass Metalwork, Terracotta Pottery & Artisan Textiles"
+          images={MORE_IMAGES}
+        />
+      }
       items={handcraftsList.map((item) => ({
         id: item.id,
         name: item.name,
