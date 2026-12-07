@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Container } from 'lucide-react';
 
 export const FloatingButtons: React.FC = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -24,8 +24,9 @@ export const FloatingButtons: React.FC = () => {
 
   return (
     <>
-      {/* Floating Whatsapp Button On The Left Side */}
-      <div className="fixed bottom-6 left-6 z-50 flex items-center group">
+      {/* Floating Action Buttons On The Left Side: WhatsApp & Cargo Guide */}
+      <div className="fixed bottom-6 left-6 z-50 flex items-center gap-3">
+        <div className="relative flex items-center group/wa">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -50,9 +51,28 @@ export const FloatingButtons: React.FC = () => {
           </span>
         </a>
 
-        {/* Tooltip Label On Hover */}
-        <div className="ml-3 hidden group-hover:block bg-[#031322] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl border border-white/20 whitespace-nowrap animate-fade-in">
-          Chat on WhatsApp (70132 58972)
+          {/* Tooltip Label On Hover */}
+          <div className="hidden group-hover/wa:block absolute left-full ml-3 bg-[#031322] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl border border-white/20 whitespace-nowrap pointer-events-none">
+            Chat on WhatsApp (70132 58972)
+          </div>
+        </div>
+
+        {/* Cargo Icon Beside WhatsApp Opening Standalone HTML Guide */}
+        <div className="relative flex items-center group/cargo">
+          <a
+            href="/cargo-export-packaging.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#0D3B66] hover:bg-[#0077B6] text-[#D4AF37] hover:text-white p-2 sm:p-2.5 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 transform hover:scale-110 active:scale-95 border-2 border-white"
+            title="Cargo & Export Packaging Guide"
+            aria-label="Open Cargo & Export Packaging HTML Guide"
+          >
+            <Container className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+          </a>
+
+          <div className="hidden group-hover/cargo:block absolute left-full ml-3 bg-[#031322] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xl border border-white/20 whitespace-nowrap pointer-events-none">
+            Cargo &amp; Export Packaging Guide
+          </div>
         </div>
       </div>
 
