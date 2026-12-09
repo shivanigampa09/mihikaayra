@@ -15,6 +15,7 @@ import peekPtfeImg from '../assets/images/engineering-peek-ptfe.webp';
 import galleryCncLaser from '../assets/images/engineering_gallery_cnc_laser.webp';
 import galleryStructuralYard from '../assets/images/engineering_gallery_structural_yard.webp';
 import galleryCopperSheets from '../assets/images/engineering_gallery_copper_sheets.webp';
+import galleryQualityTestingLab from '../assets/images/medical_gallery_quality_testing_lab.webp';
 
 interface EngineeringItem {
   id: string;
@@ -74,6 +75,7 @@ const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryCncLaser, caption: 'Precision CNC Laser Cutting & Machined Components' },
   { src: galleryStructuralYard, caption: 'Structural Steel Beams, Pipes, Fasteners & Brass Fittings' },
   { src: galleryCopperSheets, caption: 'Copper Wire Coils, Aluminium Sheets & Alloy Rods' },
+  { src: galleryQualityTestingLab, caption: 'Metallurgical Tensile & Alloy Quality Testing Laboratory' },
 ];
 
 export const EngineeringMaterialsPage: React.FC = () => {

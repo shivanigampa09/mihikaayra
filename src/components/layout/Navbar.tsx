@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, User, Package, Calendar, Truck, FileText, CheckCircle, LogOut } from 'lucide-react';
+import { Menu, X, ChevronDown, User, Package, FileText, CheckCircle, LogOut } from 'lucide-react';
 import { PRODUCT_CATEGORIES, getCategoryRoute } from '../../constants/productsData';
 import { useQuote } from '../../context/QuoteContext';
 import { useAuth } from '../../context/AuthContext';
@@ -12,8 +12,7 @@ export const Navbar: React.FC = () => {
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isQuickMenuOpen, setIsQuickMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  const [activeQuickModal, setActiveQuickModal] = useState<'schedule' | 'tracking' | 'documentation' | null>(null);
-  const [trackingNumber, setTrackingNumber] = useState('');
+  const [activeQuickModal, setActiveQuickModal] = useState<'documentation' | null>(null);
 
   const location = useLocation();
   const { openQuoteModal, openAuthModal } = useQuote();
@@ -151,18 +150,6 @@ export const Navbar: React.FC = () => {
 
                 {/* Quick Links Hover Dropdown Menu */}
                 <div className="absolute top-full left-0 mt-1 w-56 bg-[#071927] border border-white/15 rounded-xl shadow-2xl p-2 z-50 hidden group-hover/quick:block animate-in fade-in duration-150">
-                  <button
-                    onClick={() => setActiveQuickModal('schedule')}
-                    className="w-full text-left px-3 py-2 text-xs text-slate-200 hover:text-white hover:bg-white/10 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
-                  >
-                    <Calendar className="w-4 h-4 text-[#00B4D8]" /> Schedule
-                  </button>
-                  <button
-                    onClick={() => setActiveQuickModal('tracking')}
-                    className="w-full text-left px-3 py-2 text-xs text-slate-200 hover:text-white hover:bg-white/10 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
-                  >
-                    <Truck className="w-4 h-4 text-[#00B4D8]" /> Tracking
-                  </button>
                   <button
                     onClick={() => setActiveQuickModal('documentation')}
                     className="w-full text-left px-3 py-2 text-xs text-slate-200 hover:text-white hover:bg-white/10 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
@@ -350,19 +337,7 @@ export const Navbar: React.FC = () => {
               </Link>
             ))}
 
-            {/* SCHEDULE, TRACKING, DOCUMENTATION LINKS IN MOBILE MENU */}
-            <button
-              onClick={() => { setIsMobileMenuOpen(false); setActiveQuickModal('schedule'); }}
-              className="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-white hover:bg-white/10 hover:text-[#D4AF37] flex items-center gap-2 cursor-pointer"
-            >
-              <Calendar className="w-4 h-4 text-[#00B4D8]" /> Schedule
-            </button>
-            <button
-              onClick={() => { setIsMobileMenuOpen(false); setActiveQuickModal('tracking'); }}
-              className="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-white hover:bg-white/10 hover:text-[#D4AF37] flex items-center gap-2 cursor-pointer"
-            >
-              <Truck className="w-4 h-4 text-[#00B4D8]" /> Tracking
-            </button>
+            {/* DOCUMENTATION LINK IN MOBILE MENU */}
             <button
               onClick={() => { setIsMobileMenuOpen(false); setActiveQuickModal('documentation'); }}
               className="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-white hover:bg-white/10 hover:text-[#D4AF37] flex items-center gap-2 cursor-pointer"
@@ -420,105 +395,6 @@ export const Navbar: React.FC = () => {
             >
               <X className="w-5 h-5" />
             </button>
-
-            {/* Schedule Modal */}
-            {activeQuickModal === 'schedule' && (
-              <div className="space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#00B4D8]/20 text-[#00B4D8] flex items-center justify-center shrink-0">
-                    <Calendar className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold font-serif text-white">Global Trade & Vessel Schedule</h3>
-                    <p className="text-xs text-slate-300">Live shipping dispatches & freight cut-offs</p>
-                  </div>
-                </div>
-
-                <div className="space-y-3 text-xs text-slate-200 bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
-                  <div className="flex justify-between items-center pb-2 border-b border-slate-700">
-                    <span className="font-bold text-[#D4AF37]">Mundra → Jebel Ali (Dubai)</span>
-                    <span className="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono text-[10px]">Departs Every Tue & Fri</span>
-                  </div>
-                  <div className="flex justify-between items-center pb-2 border-b border-slate-700">
-                    <span className="font-bold text-[#D4AF37]">Nhava Sheva → Hamburg (Germany)</span>
-                    <span className="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono text-[10px]">Departs Every Mon</span>
-                  </div>
-                  <div className="flex justify-between items-center pb-2 border-b border-slate-700">
-                    <span className="font-bold text-[#D4AF37]">Chennai → Singapore / SE Asia</span>
-                    <span className="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono text-[10px]">Daily Express Feeders</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="font-bold text-[#D4AF37]">Kakinada / Vizag → USA East Coast</span>
-                    <span className="bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono text-[10px]">Bi-Weekly Charters</span>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => { setActiveQuickModal(null); openQuoteModal('Shipping Schedule Booking'); }}
-                  className="w-full bg-[#00B4D8] hover:bg-[#0096b4] text-slate-950 font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Calendar className="w-4 h-4" /> Schedule Custom Container Booking
-                </button>
-              </div>
-            )}
-
-            {/* Tracking Modal */}
-            {activeQuickModal === 'tracking' && (
-              <div className="space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#00B4D8]/20 text-[#00B4D8] flex items-center justify-center shrink-0">
-                    <Truck className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold font-serif text-white">Live Container & B/L Tracking</h3>
-                    <p className="text-xs text-slate-300">Track container location & telemetry status</p>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <label className="text-xs font-bold text-slate-300 block">Enter Bill of Lading (B/L) or Container No:</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      placeholder="e.g. MA-2026-90821"
-                      value={trackingNumber}
-                      onChange={(e) => setTrackingNumber(e.target.value)}
-                      className="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#00B4D8]"
-                    />
-                    <button
-                      onClick={() => {}}
-                      className="bg-[#00B4D8] text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs shrink-0 hover:bg-[#0096b4] transition-colors cursor-pointer"
-                    >
-                      Track
-                    </button>
-                  </div>
-                </div>
-
-                <div className="bg-slate-800/80 p-4 rounded-2xl border border-slate-700 space-y-3 text-xs">
-                  <div className="flex items-center gap-2 text-emerald-400 font-bold">
-                    <CheckCircle className="w-4 h-4" /> Live Sample Shipment Track (MA-882103):
-                  </div>
-                  <div className="space-y-2 text-slate-300 text-[11px] pl-6 border-l-2 border-[#00B4D8]">
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-white">Stuffing & Factory Dispatch</span>
-                      <span className="text-slate-400">Completed</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-white">Port Customs Cleared (Nhava Sheva)</span>
-                      <span className="text-slate-400">Completed</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-[#D4AF37]">Vessel Loaded & In Transit</span>
-                      <span className="text-emerald-400 font-bold">Live (Ocean Line)</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-slate-400">ETA Port of Destination</span>
-                      <span className="text-slate-400">3 Days</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
 
             {/* Documentation Modal */}
             {activeQuickModal === 'documentation' && (
