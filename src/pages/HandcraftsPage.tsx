@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/handcrafts_exports_banner.webp';
@@ -70,6 +71,65 @@ const HANDCRAFTS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global handicrafts industry offers significant opportunities through sustainable handmade products, eco-friendly materials, customized home décor, traditional art collections, handmade lifestyle accessories and premium gifting products. Growing international interest in authentic craftsmanship and sustainable products creates opportunities for global sourcing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Wooden Handicrafts',
+    items: ['Wooden Sculptures', 'Wooden Carvings', 'Wooden Toys', 'Wooden Furniture', 'Wooden Photo Frames', 'Decorative Wooden Items', 'Handcrafted Wooden Boxes'],
+  },
+  {
+    title: 'Metal Handicrafts',
+    items: ['Brass Handicrafts', 'Copper Handicrafts', 'Bronze Statues', 'Metal Sculptures', 'Brass Lamps', 'Metal Decorative Items', 'Metal Wall Hangings'],
+  },
+  {
+    title: 'Indian Handicrafts',
+    items: ['Pochampally Handloom Products', 'Kalamkari Handicrafts', 'Kondapalli Toys', 'Cheriyal Paintings', 'Etikoppaka Wooden Toys', 'Bidriware Products', 'Dhokra Art Products'],
+  },
+  {
+    title: 'Home Décor Handicrafts',
+    items: ['Handmade Wall Hangings', 'Decorative Showpieces', 'Handmade Vases', 'Candle Holders', 'Decorative Mirrors', 'Handmade Clocks', 'Table Décor Items'],
+  },
+  {
+    title: 'Handmade Textiles',
+    items: ['Handwoven Fabrics', 'Embroidered Fabrics', 'Handmade Rugs', 'Carpets', 'Cushion Covers', 'Handmade Curtains', 'Traditional Tapestries'],
+  },
+  {
+    title: 'Pottery & Ceramic Handicrafts',
+    items: ['Handmade Pottery', 'Ceramic Vases', 'Clay Pots', 'Terracotta Products', 'Ceramic Decorative Items', 'Handmade Plates', 'Ceramic Sculptures'],
+  },
+  {
+    title: 'Stone Handicrafts',
+    items: ['Marble Handicrafts', 'Granite Sculptures', 'Stone Carvings', 'Marble Statues', 'Stone Decorative Items', 'Handmade Stone Lamps'],
+  },
+  {
+    title: 'Bamboo & Cane Handicrafts',
+    items: ['Bamboo Baskets', 'Cane Furniture', 'Bamboo Lamps', 'Bamboo Home Décor', 'Handmade Bamboo Products', 'Wicker Baskets'],
+  },
+  {
+    title: 'Handmade Jewellery & Accessories',
+    items: ['Beaded Jewellery', 'Terracotta Jewellery', 'Handmade Necklaces', 'Handmade Earrings', 'Wooden Jewellery', 'Traditional Accessories'],
+  },
+  {
+    title: 'Leather Handicrafts',
+    items: ['Handmade Leather Bags', 'Leather Wallets', 'Leather Belts', 'Leather Footwear', 'Leather Decorative Items'],
+  },
+  {
+    title: 'Paper & Eco-Friendly Handicrafts',
+    items: ['Handmade Paper Products', 'Paper Bags', 'Paper Decorations', 'Recycled Paper Products', 'Jute Bags', 'Eco-Friendly Gift Items'],
+  },
+  {
+    title: 'Traditional Paintings & Artwork',
+    items: ['Madhubani Paintings', 'Warli Paintings', 'Kalamkari Paintings', 'Tanjore Paintings', 'Miniature Paintings', 'Handmade Canvas Art'],
+  },
+  {
+    title: 'Handmade Toys & Gifts',
+    items: ['Wooden Toys', 'Soft Toys', 'Traditional Indian Toys', 'Handmade Dolls', 'Decorative Gift Items', 'Handcrafted Souvenirs'],
+  },
+  {
+    title: 'Festive & Religious Handicrafts',
+    items: ['Brass Diyas', 'Decorative Pooja Items', 'Handmade Idols', 'Festival Decorations', 'Traditional Lamps', 'Religious Wall Hangings'],
   },
 ];
 
@@ -169,10 +229,17 @@ export const HandcraftsPage: React.FC = () => {
       tagsLabel="Materials & Raw Components:"
       highlightLabel="Purpose of Materials & Heritage Value:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Handicrafts & Handcrafted Products"
-          items={HANDCRAFTS_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Handicrafts & Handcrafted Products"
+            items={HANDCRAFTS_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Handicrafts Export Products"
+            subtitle="Complete range of Indian wooden, metal, pottery, bamboo, stone, leather, painting, and festive artisan crafts"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

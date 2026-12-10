@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/spices_exports_banner.webp';
@@ -68,6 +69,57 @@ const SPICES_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global spices industry offers significant opportunities through organic spices, premium spice powders, ready-to-use seasoning blends, customized spice mixes, dehydrated ingredients, private-label packaging and value-added spice products. Growing global demand for diverse flavours and authentic food ingredients creates opportunities for international sourcing, bulk trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Whole Spices',
+    items: ['Black Pepper', 'White Pepper', 'Green Cardamom', 'Black Cardamom', 'Cloves', 'Cinnamon', 'Cumin Seeds', 'Coriander Seeds', 'Fennel Seeds', 'Fenugreek Seeds', 'Mustard Seeds', 'Star Anise', 'Nutmeg', 'Mace', 'Bay Leaves'],
+  },
+  {
+    title: 'Chilli Products',
+    items: ['Whole Red Chillies', 'Guntur Red Chillies', 'Byadgi Chillies', 'Teja Red Chillies', 'Kashmiri Red Chillies', 'Red Chilli Powder', 'Chilli Flakes', 'Chilli Seeds'],
+  },
+  {
+    title: 'Spice Powders',
+    items: ['Turmeric Powder', 'Red Chilli Powder', 'Coriander Powder', 'Cumin Powder', 'Black Pepper Powder', 'Ginger Powder', 'Garlic Powder', 'Onion Powder', 'Cinnamon Powder', 'Cardamom Powder', 'Clove Powder', 'Fennel Powder', 'Fenugreek Powder'],
+  },
+  {
+    title: 'Traditional Indian Masala Powders',
+    items: ['Garam Masala', 'Chicken Masala', 'Mutton Masala', 'Fish Masala', 'Biryani Masala', 'Sambar Powder', 'Rasam Powder', 'Curry Masala', 'Chaat Masala', 'Pav Bhaji Masala', 'Tandoori Masala', 'Kitchen King Masala'],
+  },
+  {
+    title: 'Herbal & Natural Powders',
+    items: ['Amla Powder', 'Neem Powder', 'Moringa Powder', 'Ashwagandha Powder', 'Tulsi Powder', 'Hibiscus Powder', 'Aloe Vera Powder', 'Shikakai Powder', 'Reetha Powder'],
+  },
+  {
+    title: 'Seed & Specialty Powders',
+    items: ['Sesame Seed Powder', 'Flaxseed Powder', 'Mustard Powder', 'Pumpkin Seed Powder', 'Sunflower Seed Powder', 'Chia Seed Powder', 'Fenugreek Powder'],
+  },
+  {
+    title: 'Dehydrated Vegetable Powders',
+    items: ['Onion Powder', 'Garlic Powder', 'Tomato Powder', 'Beetroot Powder', 'Carrot Powder', 'Spinach Powder', 'Curry Leaf Powder', 'Drumstick Leaf Powder'],
+  },
+  {
+    title: 'Organic Spice Products',
+    items: ['Organic Turmeric Powder', 'Organic Chilli Powder', 'Organic Black Pepper', 'Organic Coriander Powder', 'Organic Cumin Seeds', 'Organic Cardamom', 'Organic Ginger Powder'],
+  },
+  {
+    title: 'Spice Blends & Seasonings',
+    items: ['BBQ Seasoning', 'Peri Peri Seasoning', 'Pizza Seasoning', 'Pasta Seasoning', 'Italian Seasoning', 'Lemon Pepper Seasoning', 'Mixed Herb Seasoning', 'Tandoori Spice Mix'],
+  },
+  {
+    title: 'Food Processing Ingredients',
+    items: ['Paprika Powder', 'Dehydrated Garlic', 'Dehydrated Onion', 'Ginger Paste', 'Garlic Paste', 'Tamarind Powder', 'Curry Powder', 'Natural Food Seasonings'],
+  },
+  {
+    title: 'Traditional Indian Powders',
+    items: ['Sambar Powder', 'Rasam Powder', 'Idli Podi', 'Dosa Podi', 'Curry Leaf Podi', 'Peanut Chutney Powder', 'Garlic Podi', 'Karam Podi'],
+  },
+  {
+    title: 'Bulk & Wholesale Spice Products',
+    items: ['Bulk Whole Spices', 'Bulk Spice Powders', 'Industrial Spice Blends', 'Custom Masala Blends', 'Private Label Spice Products', 'Retail Spice Packaging', 'Export-Quality Spice Packs'],
   },
 ];
 
@@ -381,10 +433,17 @@ export const PodiesPage: React.FC = () => {
       tagsLabel="Ingredients:"
       highlightLabel="Purpose of Ingredients:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Spices & Spice Powders"
-          items={SPICES_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Spices & Spice Powders"
+            items={SPICES_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Spices & Powder Export Products"
+            subtitle="Complete range of whole Indian spices, chilli varieties, cool-ground spice powders, masalas, herbal powders, and seasonings"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

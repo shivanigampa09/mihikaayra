@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/pickles_exports_banner.webp';
@@ -59,6 +60,57 @@ const PICKLES_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global pickle industry offers significant opportunities through traditional Indian pickles, premium regional varieties, organic pickles, customized spice levels, convenient packaging, private-label products and innovative condiment formulations. Growing international interest in ethnic foods and authentic flavours creates opportunities for global sourcing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Mango Pickles',
+    items: ['Avakaya Pickle', 'Magaya Pickle', 'Cut Mango Pickle', 'Mango Thokku Pickle', 'Sweet Mango Pickle', 'Spicy Mango Pickle'],
+  },
+  {
+    title: 'Vegetable Pickles',
+    items: ['Tomato Pickle', 'Gongura Pickle', 'Lemon Pickle', 'Green Chilli Pickle', 'Red Chilli Pickle', 'Mixed Vegetable Pickle', 'Carrot Pickle', 'Cucumber Pickle', 'Amla Pickle'],
+  },
+  {
+    title: 'Traditional Andhra Pickles',
+    items: ['Andhra Avakaya', 'Gongura Pachadi', 'Usirikaya Pachadi', 'Tomato Pachadi', 'Allam Pachadi', 'Dosakaya Pickle', 'Pandu Mirchi Pickle', 'Nimmakaya Pickle'],
+  },
+  {
+    title: 'Fruit Pickles',
+    items: ['Lemon Pickle', 'Amla Pickle', 'Tamarind Pickle', 'Gooseberry Pickle', 'Raw Mango Pickle', 'Green Apple Pickle', 'Mixed Fruit Pickle'],
+  },
+  {
+    title: 'Non-Vegetarian Pickles',
+    items: ['Chicken Pickle', 'Mutton Pickle', 'Fish Pickle', 'Prawn Pickle', 'Gongura Chicken Pickle', 'Gongura Mutton Pickle', 'Boneless Chicken Pickle'],
+  },
+  {
+    title: 'Seafood Pickles',
+    items: ['Prawn Pickle', 'Fish Pickle', 'Shrimp Pickle', 'Crab Pickle', 'Dry Fish Pickle', 'Anchovy Pickle'],
+  },
+  {
+    title: 'Spice & Masala Pickles',
+    items: ['Garlic Pickle', 'Ginger Pickle', 'Green Chilli Pickle', 'Red Chilli Pickle', 'Mixed Spice Pickle', 'Tamarind Chutney Pickle'],
+  },
+  {
+    title: 'Oil-Based Pickles',
+    items: ['Sesame Oil Pickles', 'Mustard Oil Pickles', 'Groundnut Oil Pickles', 'Sunflower Oil Pickles', 'Traditional Spiced Oil Pickles'],
+  },
+  {
+    title: 'Sweet & Sour Pickles',
+    items: ['Sweet Mango Pickle', 'Sweet Lemon Pickle', 'Dates Pickle', 'Tamarind Sweet Pickle', 'Sweet Ginger Pickle'],
+  },
+  {
+    title: 'Chutneys & Pachadi Products',
+    items: ['Peanut Chutney', 'Coconut Chutney', 'Tomato Chutney', 'Gongura Chutney', 'Garlic Chutney', 'Curry Leaf Chutney', 'Podi & Chutney Powders'],
+  },
+  {
+    title: 'Pickle Ingredients & Raw Materials',
+    items: ['Mustard Seeds', 'Fenugreek Seeds', 'Red Chilli Powder', 'Turmeric Powder', 'Pickling Spices', 'Edible Oils', 'Tamarind'],
+  },
+  {
+    title: 'Pickle Packaging & Wholesale Products',
+    items: ['Glass Jar Pickles', 'Plastic Container Pickles', 'Vacuum-Packed Pickles', 'Ready-to-Eat Pickles', 'Premium Pickle Gift Packs', 'Bulk Wholesale Pickles', 'Private Label Pickles'],
   },
 ];
 
@@ -158,10 +210,17 @@ export const PicklesPage: React.FC = () => {
       tagsLabel="Ingredients:"
       highlightLabel="Purpose of Ingredients:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Pickles & Traditional Indian Condiments"
-          items={PICKLES_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Pickles & Traditional Indian Condiments"
+            items={PICKLES_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Pickles & Indian Preserved Food Export Products"
+            subtitle="Authentic Andhra, mango, vegetable, fruit, non-veg, seafood pickles, chutneys, ingredients, and retail/bulk packaging"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

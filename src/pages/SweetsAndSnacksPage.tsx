@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/sweets_exports_banner.webp';
@@ -62,6 +63,65 @@ const SWEETS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global sweets and snacks industry offers significant opportunities through healthy snacks, millet-based snacks, baked products, traditional Indian snacks, premium confectionery, organic ingredients, ready-to-eat foods and innovative packaged food products. Growing international interest in diverse flavours and convenient food options creates opportunities for global sourcing, private-label manufacturing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Traditional Indian Sweets',
+    items: ['Kaju Katli', 'Mysore Pak', 'Motichoor Laddu', 'Besan Laddu', 'Boondi Laddu', 'Soan Papdi', 'Peda', 'Kalakand', 'Milk Cake', 'Gulab Jamun'],
+  },
+  {
+    title: 'South Indian Sweets',
+    items: ['Ariselu', 'Pootharekulu', 'Kobbari Louz', 'Bellam Gavvalu', 'Sunnundalu', 'Bobbatlu', 'Kajjikayalu', 'Bandar Laddu', 'Jangri', 'Rava Laddu'],
+  },
+  {
+    title: 'Bengali & North Indian Sweets',
+    items: ['Rasgulla', 'Rasmalai', 'Sandesh', 'Cham Cham', 'Jalebi', 'Imarti', 'Ghewar', 'Balushahi', 'Petha', 'Gajak'],
+  },
+  {
+    title: 'Dry Fruit Sweets',
+    items: ['Kaju Roll', 'Badam Katli', 'Pista Roll', 'Anjeer Barfi', 'Dry Fruit Laddu', 'Dates Laddu', 'Nut Chikki', 'Dry Fruit Halwa'],
+  },
+  {
+    title: 'Indian Savoury Snacks',
+    items: ['Mixture', 'Murukku', 'Chakli', 'Chekkalu', 'Boondi', 'Sev', 'Bhujia', 'Kara Boondi', 'Ribbon Pakoda', 'Masala Peanuts'],
+  },
+  {
+    title: 'Traditional South Indian Snacks',
+    items: ['Sakinalu', 'Janthikalu', 'Garelu', 'Pappu Chekkalu', 'Nippattu', 'Atukula Mixture', 'Karam Pusa', 'Banana Chips', 'Tapioca Chips'],
+  },
+  {
+    title: 'Ready-to-Eat Snacks',
+    items: ['Potato Chips', 'Corn Chips', 'Banana Chips', 'Vegetable Chips', 'Popcorn', 'Roasted Peanuts', 'Roasted Chickpeas', 'Puffed Rice Snacks', 'Makhana Snacks'],
+  },
+  {
+    title: 'Bakery Products',
+    items: ['Cookies', 'Biscuits', 'Cakes', 'Muffins', 'Rusks', 'Khari Biscuits', 'Toast', 'Wafers', 'Crackers'],
+  },
+  {
+    title: 'Healthy & Millet Snacks',
+    items: ['Ragi Cookies', 'Jowar Puffs', 'Millet Chips', 'Millet Crackers', 'Multigrain Snacks', 'Oats Cookies', 'Protein Bars', 'Energy Bars'],
+  },
+  {
+    title: 'Chocolate & Confectionery',
+    items: ['Milk Chocolates', 'Dark Chocolates', 'White Chocolates', 'Chocolate Truffles', 'Chocolate Wafers', 'Toffees', 'Candies', 'Lollipops', 'Chewing Gum'],
+  },
+  {
+    title: 'Traditional Sweet Products',
+    items: ['Halwa', 'Soan Papdi', 'Coconut Burfi', 'Peanut Chikki', 'Sesame Chikki', 'Rice Puffs Chikki', 'Jaggery Sweets', 'Coconut Sweets'],
+  },
+  {
+    title: 'Frozen & Packaged Sweets',
+    items: ['Frozen Gulab Jamun', 'Frozen Rasmalai', 'Frozen Samosa', 'Frozen Kachori', 'Ready-to-Eat Indian Sweets', 'Vacuum-Packed Sweets', 'Assorted Sweet Gift Boxes'],
+  },
+  {
+    title: 'Namkeen & Savoury Products',
+    items: ['Aloo Bhujia', 'Khatta Meetha', 'Dal Moth', 'Moong Dal', 'Chana Dal Snacks', 'Masala Corn', 'Spicy Mixture', 'Peanut Masala'],
+  },
+  {
+    title: 'Export Packaging & Wholesale Products',
+    items: ['Premium Sweet Gift Boxes', 'Assorted Snack Packs', 'Individually Packed Sweets', 'Retail Snack Packs', 'Bulk Wholesale Snacks', 'Private Label Sweets & Snacks'],
   },
 ];
 
@@ -297,10 +357,17 @@ export const SweetsAndSnacksPage: React.FC = () => {
       tagsLabel="Ingredients:"
       highlightLabel="Purpose of Ingredients:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Sweets & Snacks"
-          items={SWEETS_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Sweets & Snacks"
+            items={SWEETS_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Sweets & Snacks Export Products"
+            subtitle="Complete export range across regional Indian sweets, savoury namkeen, millet snacks, bakery items, chocolates, and gift packs"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

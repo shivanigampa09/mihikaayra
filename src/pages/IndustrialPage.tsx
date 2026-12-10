@@ -206,23 +206,23 @@ export const IndustrialPage: React.FC = () => {
       tagsLabel="Core Materials & Engineering Grade:"
       highlightLabel="Application & Global Utility:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Industrial Equipment"
-          items={INDUSTRIAL_FAQS}
-        />
-      }
-      afterProductsSlot={
         <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Industrial Equipment"
+            items={INDUSTRIAL_FAQS}
+          />
           <SectorExportRangeSection
             title="Industrial Equipment Export Products"
             subtitle="Heavy industrial machinery, construction fleets, processing plants, power systems, and mechanical equipment"
             groups={EXPORT_PRODUCTS_RANGE}
           />
-          <SectorMoreImagesSection
-            subtitle="Manufacturing Plants, Construction Equipment, Heavy Cranes & Mining Machinery"
-            images={MORE_IMAGES}
-          />
         </>
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Manufacturing Plants, Construction Equipment, Heavy Cranes & Mining Machinery"
+          images={MORE_IMAGES}
+        />
       }
       items={industrialList.map((item) => ({
         id: item.id,

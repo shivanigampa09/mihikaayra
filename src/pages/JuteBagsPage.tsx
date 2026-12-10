@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/jute_bags_exports_banner.webp';
@@ -55,6 +56,57 @@ const JUTE_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global jute bag industry offers significant opportunities through reusable shopping bags, sustainable packaging, customized promotional products, organic textile products and innovative eco-friendly packaging solutions. Growing interest in reducing single-use plastic packaging creates opportunities for international sourcing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Shopping Jute Bags',
+    items: ['Plain Jute Shopping Bags', 'Printed Jute Bags', 'Laminated Jute Bags', 'Designer Jute Bags', 'Reusable Shopping Bags', 'Promotional Jute Bags'],
+  },
+  {
+    title: 'Jute Carry Bags',
+    items: ['Cotton Handle Jute Bags', 'Rope Handle Jute Bags', 'Zipper Jute Bags', 'Foldable Jute Bags', 'Fancy Jute Handbags', 'Eco-Friendly Carry Bags'],
+  },
+  {
+    title: 'Jute Gift Bags',
+    items: ['Wedding Gift Bags', 'Corporate Gift Bags', 'Festival Gift Bags', 'Jewellery Gift Bags', 'Bottle Gift Bags', 'Premium Gift Packaging Bags'],
+  },
+  {
+    title: 'Jute Grocery Bags',
+    items: ['Vegetable Shopping Bags', 'Grocery Carry Bags', 'Food Packaging Bags', 'Grain Storage Bags', 'Reusable Market Bags'],
+  },
+  {
+    title: 'Jute Promotional Bags',
+    items: ['Customized Logo Bags', 'Advertising Jute Bags', 'Corporate Branding Bags', 'Event Promotional Bags', 'Trade Show Bags', 'Custom Printed Bags'],
+  },
+  {
+    title: 'Jute Fashion Accessories',
+    items: ['Jute Handbags', 'Jute Sling Bags', 'Jute Shoulder Bags', 'Jute Clutches', 'Jute Wallets', 'Jute Backpacks'],
+  },
+  {
+    title: 'Jute Industrial Bags',
+    items: ['Jute Sacking Bags', 'Jute Gunny Bags', 'Jute Hessian Bags', 'Agricultural Storage Bags', 'Bulk Packaging Bags', 'Industrial Jute Sacks'],
+  },
+  {
+    title: 'Jute Home & Lifestyle Products',
+    items: ['Jute Storage Baskets', 'Jute Laundry Bags', 'Jute Organizers', 'Jute Cushion Covers', 'Jute Table Mats', 'Jute Rugs', 'Jute Door Mats'],
+  },
+  {
+    title: 'Jute Bottle & Wine Bags',
+    items: ['Single Bottle Jute Bags', 'Double Bottle Jute Bags', 'Wine Gift Bags', 'Water Bottle Bags', 'Customized Bottle Bags'],
+  },
+  {
+    title: 'Jute Fabric & Raw Materials',
+    items: ['Raw Jute Fibre', 'Jute Yarn', 'Jute Twine', 'Jute Hessian Cloth', 'Jute Canvas Fabric', 'Jute Webbing', 'Jute Rope'],
+  },
+  {
+    title: 'Eco-Friendly Packaging Products',
+    items: ['Biodegradable Jute Bags', 'Reusable Packaging Bags', 'Sustainable Shopping Bags', 'Organic Jute Bags', 'Customized Eco-Friendly Bags'],
+  },
+  {
+    title: 'Customized & Wholesale Jute Products',
+    items: ['Custom Size Jute Bags', 'Custom Printed Jute Bags', 'Private Label Jute Bags', 'Bulk Wholesale Jute Bags', 'Export Quality Jute Products'],
   },
 ];
 
@@ -133,10 +185,17 @@ export const JuteBagsPage: React.FC = () => {
       tagsLabel="Raw Materials:"
       highlightLabel="Purpose of Materials:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Jute Bags & Eco-Friendly Packaging Products"
-          items={JUTE_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Jute Bags & Eco-Friendly Packaging Products"
+            items={JUTE_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Jute Bags & Jute Products Export"
+            subtitle="Complete export range of shopping totes, promotional bags, fashion accessories, industrial sacks, hessian cloth, and custom packaging"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

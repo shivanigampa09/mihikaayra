@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/fabrics_exports_banner.webp';
@@ -66,6 +67,57 @@ const FABRICS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global textile industry offers significant opportunities through sustainable fabrics, organic cotton, recycled textiles, technical textiles, performance fabrics, smart textiles and innovative fabric manufacturing technologies. Growing demand for eco-friendly materials and customized textile solutions creates opportunities for international sourcing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Cotton Fabrics',
+    items: ['Cotton Fabric', 'Organic Cotton Fabric', 'Cotton Poplin', 'Cotton Canvas', 'Cotton Denim', 'Cotton Voile', 'Cotton Jersey'],
+  },
+  {
+    title: 'Silk Fabrics',
+    items: ['Pure Silk', 'Raw Silk', 'Mulberry Silk', 'Tussar Silk', 'Art Silk', 'Silk Blended Fabric'],
+  },
+  {
+    title: 'Polyester Fabrics',
+    items: ['Polyester Fabric', 'Polyester Satin', 'Polyester Chiffon', 'Polyester Georgette', 'Microfiber Fabric', 'Polyester Blended Fabric'],
+  },
+  {
+    title: 'Linen Fabrics',
+    items: ['Pure Linen', 'Cotton Linen', 'Linen Blended Fabric', 'Linen Canvas', 'Linen Shirting Fabric'],
+  },
+  {
+    title: 'Denim & Jeans Fabrics',
+    items: ['Denim Fabric', 'Stretch Denim', 'Cotton Denim', 'Raw Denim', 'Lightweight Denim', 'Heavyweight Denim'],
+  },
+  {
+    title: 'Knitted Fabrics',
+    items: ['Cotton Knitted Fabric', 'Single Jersey Fabric', 'Rib Fabric', 'Fleece Fabric', 'Interlock Fabric', 'Lycra Fabric'],
+  },
+  {
+    title: 'Traditional Indian Fabrics',
+    items: ['Ikat Fabric', 'Kalamkari Fabric', 'Khadi Fabric', 'Chanderi Fabric', 'Banarasi Fabric', 'Pochampally Fabric', 'Handloom Fabrics'],
+  },
+  {
+    title: 'Home Textile Fabrics',
+    items: ['Curtain Fabrics', 'Upholstery Fabrics', 'Sofa Fabrics', 'Bedsheet Fabrics', 'Cushion Fabrics', 'Table Linen', 'Towel Fabrics'],
+  },
+  {
+    title: 'Garment Fabrics',
+    items: ['Shirting Fabrics', 'Suiting Fabrics', 'Dress Materials', 'Uniform Fabrics', 'T-Shirt Fabrics', 'Sportswear Fabrics', 'School Uniform Fabrics'],
+  },
+  {
+    title: 'Industrial & Technical Textiles',
+    items: ['Industrial Fabrics', 'Non-Woven Fabrics', 'Filter Fabrics', 'Geotextiles', 'Medical Textiles', 'Fire-Resistant Fabrics', 'Waterproof Fabrics'],
+  },
+  {
+    title: 'Wool & Other Natural Fabrics',
+    items: ['Pure Wool Fabric', 'Merino Wool', 'Cashmere Fabric', 'Jute Fabric', 'Hemp Fabric', 'Bamboo Fabric'],
+  },
+  {
+    title: 'Textile Products',
+    items: ['Ready-Made Garments', 'Sarees', 'Dress Materials', 'Bedsheets', 'Blankets', 'Towels', 'Curtains', 'Textile Accessories'],
   },
 ];
 
@@ -205,10 +257,17 @@ export const FabricsPage: React.FC = () => {
       tagsLabel="Fiber Composition & Raw Yarns:"
       highlightLabel="Fabric Characteristics & Ideal Uses:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Fabrics & Textiles"
-          items={FABRICS_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Fabrics & Textiles"
+            items={FABRICS_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Fabrics & Textile Export Products"
+            subtitle="Complete range of cotton, silk, linen, denim, knitted, traditional Indian, technical, wool, and garment textiles"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

@@ -263,23 +263,23 @@ export const InteriorsPage: React.FC = () => {
       tagsLabel="Materials & Raw Components:"
       highlightLabel="Interior Function & Aesthetic Value:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Home & Commercial Interiors"
-          items={INTERIORS_FAQS}
-        />
-      }
-      afterProductsSlot={
         <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Home & Commercial Interiors"
+            items={INTERIORS_FAQS}
+          />
           <SectorExportRangeSection
             title="Home & Commercial Interiors Export Products"
             subtitle="Comprehensive residential, corporate, hospitality, flooring, lighting, architectural, and outdoor interior export range"
             groups={EXPORT_PRODUCTS_RANGE}
           />
-          <SectorMoreImagesSection
-            subtitle="Modular Kitchens, Hospitality Lounges, Corporate Offices & Luxury Living Spaces"
-            images={MORE_IMAGES}
-          />
         </>
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Modular Kitchens, Hospitality Lounges, Corporate Offices & Luxury Living Spaces"
+          images={MORE_IMAGES}
+        />
       }
       items={interiorsList.map((item) => ({
         id: item.id,

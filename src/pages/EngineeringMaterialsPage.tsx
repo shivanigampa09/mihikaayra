@@ -213,23 +213,23 @@ export const EngineeringMaterialsPage: React.FC = () => {
       badgeIcon={<Cpu className="w-3.5 h-3.5 text-[#0077B6]" />}
       badgeClassName="bg-slate-100 text-slate-800 border-slate-300"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Engineering Materials"
-          items={ENGINEERING_FAQS}
-        />
-      }
-      afterProductsSlot={
         <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Engineering Materials"
+            items={ENGINEERING_FAQS}
+          />
           <SectorExportRangeSection
             title="Engineering Materials Export Products"
             subtitle="Complete supply range across ferrous & non-ferrous metals, engineering components, hardware, polymers, and foundry castings"
             groups={EXPORT_PRODUCTS_RANGE}
           />
-          <SectorMoreImagesSection
-            subtitle="Structural Steel, Copper Coils, Aluminium Sheets, Precision Pipe Fittings & CNC Machining"
-            images={MORE_IMAGES}
-          />
         </>
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Structural Steel, Copper Coils, Aluminium Sheets, Precision Pipe Fittings & CNC Machining"
+          images={MORE_IMAGES}
+        />
       }
       items={engineeringItems.map((item) => ({
         id: item.id,

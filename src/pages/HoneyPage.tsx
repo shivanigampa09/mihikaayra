@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/honey_exports_banner.webp';
@@ -56,6 +57,45 @@ const HONEY_FAQS: SectorFaqItem[] = [
   },
 ];
 
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Natural Honey',
+    items: ['Pure Natural Honey', 'Raw Honey', 'Organic Honey', 'Forest Honey', 'Wildflower Honey', 'Multifloral Honey', 'Monofloral Honey'],
+  },
+  {
+    title: 'Indian Specialty Honey',
+    items: ['Himalayan Honey', 'Acacia Honey', 'Neem Honey', 'Eucalyptus Honey', 'Mustard Honey', 'Jamun Honey', 'Tulsi Honey', 'Litchi Honey'],
+  },
+  {
+    title: 'Premium Honey',
+    items: ['Sidr Honey', 'Manuka Honey', 'Clover Honey', 'Sunflower Honey', 'Buckwheat Honey', 'Orange Blossom Honey'],
+  },
+  {
+    title: 'Processed Honey Products',
+    items: ['Filtered Honey', 'Unfiltered Honey', 'Creamed Honey', 'Comb Honey', 'Honey Blends', 'Infused Honey', 'Flavoured Honey'],
+  },
+  {
+    title: 'Honeycomb Products',
+    items: ['Natural Honeycomb', 'Raw Honeycomb', 'Cut Honeycomb', 'Honeycomb Gift Packs'],
+  },
+  {
+    title: 'Bee Products',
+    items: ['Beeswax', 'Royal Jelly', 'Bee Pollen', 'Propolis', 'Bee Venom', 'Bee Pollen Powder'],
+  },
+  {
+    title: 'Honey-Based Food Products',
+    items: ['Honey Syrup', 'Honey Spread', 'Honey Ginger Blend', 'Honey Lemon Blend', 'Honey Cinnamon Blend', 'Honey Nut Mix'],
+  },
+  {
+    title: 'Honey Packaging & Bulk Supply',
+    items: ['Glass Jar Honey', 'Plastic Bottle Honey', 'Squeeze Bottle Honey', 'Premium Gift Honey Boxes', 'Bulk Honey Drums', 'Industrial Honey Packs'],
+  },
+  {
+    title: 'Organic & Specialty Honey Products',
+    items: ['Certified Organic Honey', 'Raw Forest Honey', 'Natural Herbal Honey Blends', 'Premium Export-Quality Honey'],
+  },
+];
+
 const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryExportJars, caption: 'Export-Grade Glass Jars & Bulk Wholesale Cartons' },
   { src: galleryProcessingUnit, caption: 'Hygienic Honey Processing, Lab Testing & Bottling Line' },
@@ -89,10 +129,17 @@ export const HoneyPage: React.FC = () => {
       tagsLabel="Natural Ingredients & Active Compounds:"
       highlightLabel="Purpose of Ingredients & Health Benefits:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Honey & Natural Sweeteners"
-          items={HONEY_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Honey & Natural Sweeteners"
+            items={HONEY_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Honey & Bee Products Export"
+            subtitle="Complete portfolio of raw natural, Indian specialty, monofloral, honeycomb, bee products, and bulk drums"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

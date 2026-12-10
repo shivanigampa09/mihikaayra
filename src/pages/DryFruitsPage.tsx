@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/dry_fruits_exports_banner.webp';
@@ -61,6 +62,49 @@ const DRY_FRUITS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global dry fruits industry offers significant opportunities through premium nuts, organic dried fruits, healthy snack products, mixed nut combinations, value-added food products, private-label packaging and bulk food supplies. Growing international demand for convenient and nutritious food products creates opportunities for global sourcing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Premium Dry Fruits',
+    items: ['Almonds', 'Cashew Nuts', 'Pistachios', 'Walnuts', 'Hazelnuts', 'Pecans', 'Macadamia Nuts', 'Brazil Nuts'],
+  },
+  {
+    title: 'Dried Fruits',
+    items: ['Raisins', 'Dates', 'Dried Figs', 'Dried Apricots', 'Dried Cranberries', 'Dried Blueberries', 'Dried Strawberries', 'Dried Mango', 'Dried Pineapple', 'Dried Papaya'],
+  },
+  {
+    title: 'Indian Dry Fruits',
+    items: ['Indian Cashew Nuts', 'Indian Almonds', 'Indian Raisins', 'Dried Indian Dates', 'Dried Coconut', 'Dried Banana', 'Dried Jackfruit', 'Dried Amla'],
+  },
+  {
+    title: 'Seeds & Healthy Nuts',
+    items: ['Pumpkin Seeds', 'Sunflower Seeds', 'Chia Seeds', 'Flax Seeds', 'Sesame Seeds', 'Watermelon Seeds', 'Melon Seeds'],
+  },
+  {
+    title: 'Premium Dates',
+    items: ['Medjool Dates', 'Ajwa Dates', 'Safawi Dates', 'Mabroom Dates', 'Kimia Dates', 'Deglet Noor Dates'],
+  },
+  {
+    title: 'Dried Berries',
+    items: ['Dried Goji Berries', 'Dried Cranberries', 'Dried Blueberries', 'Dried Mulberries', 'Dried Blackberries', 'Dried Strawberries'],
+  },
+  {
+    title: 'Coconut Products',
+    items: ['Dried Coconut', 'Desiccated Coconut', 'Coconut Chips', 'Coconut Flakes', 'Coconut Powder'],
+  },
+  {
+    title: 'Dry Fruit Processing Products',
+    items: ['Roasted Almonds', 'Salted Cashews', 'Roasted Pistachios', 'Flavoured Nuts', 'Mixed Dry Fruits', 'Dry Fruit Powder', 'Dry Fruit Gift Packs'],
+  },
+  {
+    title: 'Premium Gift & Retail Packs',
+    items: ['Mixed Dry Fruit Boxes', 'Premium Nut Gift Hampers', 'Assorted Dry Fruit Packs', 'Organic Dry Fruit Packs', 'Vacuum-Packed Dry Fruits', 'Bulk Wholesale Dry Fruits'],
+  },
+  {
+    title: 'Makhana & Fox Nuts',
+    items: ['Raw Makhana', 'Roasted Makhana', 'Flavoured Makhana', 'Organic Makhana', 'Premium Fox Nuts'],
   },
 ];
 
@@ -169,10 +213,17 @@ export const DryFruitsPage: React.FC = () => {
       tagsLabel="Raw Variety & Grade:"
       highlightLabel="Nutritional Benefits & Purpose:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Dry Fruits & Nuts"
-          items={DRY_FRUITS_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Dry Fruits & Nuts"
+            items={DRY_FRUITS_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Dry Fruits & Nuts Export Products"
+            subtitle="Complete range of premium dry fruits, dried fruits, seeds, dates, coconut products, makhana, and retail gift packs"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

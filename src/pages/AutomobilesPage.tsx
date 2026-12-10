@@ -281,20 +281,20 @@ export const AutomobilesPage: React.FC = () => {
       tagsLabel="Core Materials & Technical Components:"
       highlightLabel="Application & Global Utility:"
       afterFiltersSlot={
-        <SectorFaqSection title="FAQs – Indian Automobile Industry" items={AUTOMOBILE_FAQS} />
-      }
-      afterProductsSlot={
         <>
+          <SectorFaqSection title="FAQs – Indian Automobile Industry" items={AUTOMOBILE_FAQS} />
           <SectorExportRangeSection
             title="Automobile Export Products"
             subtitle="Complete export range across passenger, commercial, EV, two-wheeler, spare parts, and agricultural machinery lines"
             groups={EXPORT_PRODUCTS_RANGE}
           />
-          <SectorMoreImagesSection
-            subtitle="Automotive Fleet, Electric Mobility, Heavy Trucks, Tractors & Precision Components"
-            images={MORE_IMAGES}
-          />
         </>
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Automotive Fleet, Electric Mobility, Heavy Trucks, Tractors & Precision Components"
+          images={MORE_IMAGES}
+        />
       }
       items={autoList.map((item) => ({
         id: item.id,

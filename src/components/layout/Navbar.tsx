@@ -388,7 +388,7 @@ export const Navbar: React.FC = () => {
       {/* QUICK ACTION MODALS (Schedule, Tracking, Documentation) */}
       {activeQuickModal && (
         <div className="fixed inset-0 z-[9999] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-[#071927] text-white rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-slate-700/80 shadow-2xl relative space-y-6">
+          <div className="bg-[#071927] text-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-slate-700/80 shadow-2xl relative space-y-6 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setActiveQuickModal(null)}
               className="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
@@ -411,16 +411,23 @@ export const Navbar: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
                   {[
-                    'Import Export Code (IEC)',
-                    'Certificate of Origin (COO)',
-                    'Phytosanitary Certificate',
-                    'APEDA & FSSAI Licenses',
-                    'Bill of Lading (B/L) & Invoice',
-                    'SGS Lab Analysis (COA)',
-                  ].map((docLabel) => (
-                    <div key={docLabel} className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                      <span>{docLabel}</span>
+                    { title: 'IEC Certificate', note: 'Import Export Code' },
+                    { title: 'GST Registration', note: 'Tax registration' },
+                    { title: 'AD Code' },
+                    { title: 'LUT Certificate' },
+                    { title: 'Shipping Bill', note: 'Customs export clearance' },
+                    { title: 'Certificate of Origin (COO)' },
+                    { title: 'Insurance Certificate', note: 'Shipment insurance' },
+                    { title: 'Purchase Order (PO)', note: 'Buyer order confirmation' },
+                    { title: 'Phytosanitary Certificate', note: 'Applicable agricultural products' },
+                    { title: 'Fumigation Certificate', note: 'Applicable products / destination rules' },
+                  ].map((doc) => (
+                    <div key={doc.title} className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex items-start gap-2.5">
+                      <CheckCircle className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                      <div>
+                        <div className="font-semibold text-white">{doc.title}</div>
+                        {doc.note && <div className="text-[11px] text-slate-400 mt-0.5">{doc.note}</div>}
+                      </div>
                     </div>
                   ))}
                 </div>

@@ -221,23 +221,23 @@ export const MedicalMaterialsPage: React.FC = () => {
       badgeText="ISO 13485"
       badgeIcon={<ShieldCheck className="w-3.5 h-3.5" />}
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Medical Equipment"
-          items={MEDICAL_FAQS}
-        />
-      }
-      afterProductsSlot={
         <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Medical Equipment"
+            items={MEDICAL_FAQS}
+          />
           <SectorExportRangeSection
             title="Medical Equipment Export Products"
             subtitle="Complete hospital, diagnostic, surgical, laboratory, respiratory, dental, and medical consumable product lines"
             groups={EXPORT_PRODUCTS_RANGE}
           />
-          <SectorMoreImagesSection
-            subtitle="Diagnostic Laboratories, ICU Critical Care, Robotic Surgical Suites & Imaging Systems"
-            images={MORE_IMAGES}
-          />
         </>
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Diagnostic Laboratories, ICU Critical Care, Robotic Surgical Suites & Imaging Systems"
+          images={MORE_IMAGES}
+        />
       }
       items={medicalItems.map((item) => ({
         id: item.id,

@@ -301,23 +301,23 @@ export const GamingPage: React.FC = () => {
       tagsLabel="Key Components & Tech Specifications:"
       highlightLabel="Ergonomics & Competitive Gaming Advantage:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Gaming Industry"
-          items={GAMING_FAQS}
-        />
-      }
-      afterProductsSlot={
         <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Gaming Industry"
+            items={GAMING_FAQS}
+          />
           <SectorExportRangeSection
             title="Gaming Products Export"
             subtitle="Complete range of gaming consoles, esports peripherals, VR/AR hardware, streaming gear, components, and furniture"
             groups={EXPORT_PRODUCTS_RANGE}
           />
-          <SectorMoreImagesSection
-            subtitle="Esports Hardware, Consoles, Sim Racing Rigs, VR Headsets & Peripherals"
-            images={MORE_IMAGES}
-          />
         </>
+      }
+      afterProductsSlot={
+        <SectorMoreImagesSection
+          subtitle="Esports Hardware, Consoles, Sim Racing Rigs, VR Headsets & Peripherals"
+          images={MORE_IMAGES}
+        />
       }
       items={gamingList.map((item) => ({
         id: item.id,

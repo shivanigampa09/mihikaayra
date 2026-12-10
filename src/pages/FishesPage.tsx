@@ -1,5 +1,6 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/seafood_exports_banner.webp';
@@ -20,6 +21,57 @@ import galleryFreshCatch from '../assets/images/seafood_gallery_fresh_catch.webp
 import galleryFrozenExports from '../assets/images/seafood_gallery_frozen_exports.webp';
 import galleryProcessing from '../assets/images/seafood_gallery_processing.webp';
 import galleryPortDispatch from '../assets/images/seafood_gallery_port_dispatch.webp';
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Fresh Fish',
+    items: ['Indian Pomfret', 'Black Pomfret', 'Silver Pomfret', 'Indian Mackerel', 'Tuna', 'Seer Fish', 'Ribbon Fish', 'Sardines', 'Rohu', 'Catla'],
+  },
+  {
+    title: 'Frozen Fish',
+    items: ['Frozen Tuna', 'Frozen Mackerel', 'Frozen Pomfret', 'Frozen Sardines', 'Frozen Seer Fish', 'Frozen Ribbon Fish', 'Frozen Tilapia', 'Frozen Catfish'],
+  },
+  {
+    title: 'Shrimp & Prawns',
+    items: ['Vannamei Shrimp', 'Black Tiger Prawns', 'White Prawns', 'Indian Prawns', 'Frozen Shrimp', 'Peeled & Deveined Shrimp', 'Headless Shrimp', 'Cooked Shrimp'],
+  },
+  {
+    title: 'Crabs',
+    items: ['Mud Crabs', 'Blue Swimming Crabs', 'Frozen Crab', 'Crab Meat', 'Soft-Shell Crabs', 'Crab Claws'],
+  },
+  {
+    title: 'Squid & Cuttlefish',
+    items: ['Frozen Squid', 'Squid Rings', 'Squid Tubes', 'Squid Tentacles', 'Cuttlefish', 'Frozen Cuttlefish'],
+  },
+  {
+    title: 'Lobsters',
+    items: ['Live Lobsters', 'Frozen Lobsters', 'Lobster Tails', 'Lobster Meat'],
+  },
+  {
+    title: 'Molluscs & Shellfish',
+    items: ['Mussels', 'Oysters', 'Clams', 'Scallops', 'Cockles', 'Abalone'],
+  },
+  {
+    title: 'Dried & Processed Seafood',
+    items: ['Dried Fish', 'Dried Prawns', 'Dried Anchovies', 'Dried Squid', 'Salted Fish', 'Smoked Fish', 'Fish Fillets'],
+  },
+  {
+    title: 'Seafood Value-Added Products',
+    items: ['Breaded Shrimp', 'Fish Fingers', 'Fish Cutlets', 'Seafood Nuggets', 'Frozen Fish Fillets', 'Ready-to-Cook Seafood', 'Ready-to-Eat Seafood'],
+  },
+  {
+    title: 'Fish Meal & Marine Products',
+    items: ['Fish Meal', 'Fish Oil', 'Fish Protein', 'Fish Scales', 'Fish Gelatin', 'Chitin & Chitosan'],
+  },
+  {
+    title: 'Ornamental & Aquarium Products',
+    items: ['Ornamental Fish', 'Aquarium Fish', 'Aquarium Plants', 'Aquarium Accessories'],
+  },
+  {
+    title: 'Seafood Packaging & Bulk Supply',
+    items: ['IQF Frozen Seafood', 'Individually Packed Seafood', 'Vacuum-Packed Seafood', 'Frozen Seafood Bulk Packs', 'Retail Seafood Packs'],
+  },
+];
 
 const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryFreshCatch, caption: 'Fresh Marine Fish, Tiger Prawns, Lobster & Shellfish' },
@@ -159,6 +211,13 @@ export const FishesPage: React.FC = () => {
       processLabel="Catching & Processing:"
       tagsLabel="Natural Contents:"
       highlightLabel="Nutritional Benefits:"
+      afterFiltersSlot={
+        <SectorExportRangeSection
+          title="Seafood & Marine Products Export"
+          subtitle="Fresh and frozen marine fish, shrimp, crabs, squid, lobsters, value-added seafood, and IQF bulk packs"
+          groups={EXPORT_PRODUCTS_RANGE}
+        />
+      }
       afterProductsSlot={
         <SectorMoreImagesSection
           subtitle="Fresh Marine Harvest, -18°C IQF Cold Storage & Hygienic Export Processing"

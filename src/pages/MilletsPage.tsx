@@ -2,6 +2,7 @@ import React from 'react';
 import { Leaf } from 'lucide-react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/millets_exports_banner.webp';
@@ -61,6 +62,53 @@ const MILLETS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global millet industry offers significant opportunities through organic millets, gluten-free food products, millet-based snacks, breakfast cereals, ready-to-cook foods, millet flour and value-added grain products. Growing interest in diverse grains, sustainable agriculture and nutritious food options creates opportunities for international sourcing, bulk trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Major Millets',
+    items: ['Pearl Millet (Bajra)', 'Sorghum (Jowar)', 'Finger Millet (Ragi)', 'Foxtail Millet', 'Proso Millet', 'Barnyard Millet', 'Kodo Millet', 'Little Millet'],
+  },
+  {
+    title: 'Organic Millets',
+    items: ['Organic Pearl Millet', 'Organic Finger Millet', 'Organic Foxtail Millet', 'Organic Sorghum', 'Organic Little Millet', 'Organic Barnyard Millet'],
+  },
+  {
+    title: 'Millet Grains',
+    items: ['Whole Millet Grains', 'Dehulled Millets', 'Cleaned Millets', 'Graded Millets', 'Hulled Millets', 'Broken Millets'],
+  },
+  {
+    title: 'Millet Flours',
+    items: ['Ragi Flour', 'Jowar Flour', 'Bajra Flour', 'Foxtail Millet Flour', 'Kodo Millet Flour', 'Little Millet Flour', 'Multi-Millet Flour'],
+  },
+  {
+    title: 'Millet-Based Food Products',
+    items: ['Millet Rice', 'Millet Noodles', 'Millet Pasta', 'Millet Biscuits', 'Millet Cookies', 'Millet Bread', 'Millet Breakfast Cereals'],
+  },
+  {
+    title: 'Ready-to-Cook Millet Products',
+    items: ['Millet Dosa Mix', 'Millet Idli Mix', 'Millet Upma Mix', 'Millet Porridge Mix', 'Millet Khichdi Mix', 'Instant Millet Meals'],
+  },
+  {
+    title: 'Millet Snacks',
+    items: ['Millet Chips', 'Millet Puffs', 'Millet Namkeen', 'Roasted Millet Snacks', 'Millet Energy Bars', 'Millet Crackers'],
+  },
+  {
+    title: 'Millet Ingredients & Processed Products',
+    items: ['Millet Bran', 'Millet Starch', 'Millet Protein', 'Millet Malt', 'Millet Flakes', 'Popped Millets', 'Millet Semolina (Rava)'],
+  },
+  {
+    title: 'Traditional Indian Millet Products',
+    items: ['Ragi Malt', 'Ragi Balls', 'Jowar Puffs', 'Bajra Khakhra', 'Millet Papad', 'Traditional Millet Mixes'],
+  },
+  {
+    title: 'Millet Seeds & Agricultural Products',
+    items: ['Millet Seeds', 'Pearl Millet Seeds', 'Finger Millet Seeds', 'Foxtail Millet Seeds', 'Sorghum Seeds', 'Certified Millet Seeds'],
+  },
+  {
+    title: 'Bulk & Wholesale Millet Supply',
+    items: ['Bulk Millet Grains', 'Organic Millet Supply', 'Processed Millet Bulk Packs', 'Millet Flour Bulk Supply', 'Export-Quality Millet Packaging'],
   },
 ];
 
@@ -193,10 +241,17 @@ export const MilletsPage: React.FC = () => {
       processIcon={<Leaf className="w-4 h-4 text-[#0077B6]" />}
       highlightLabel="Nutritional Benefits:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Millets & Natural Grains"
-          items={MILLETS_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Millets & Natural Grains"
+            items={MILLETS_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Millets & Millet Products Export"
+            subtitle="Complete range of whole millets, organic grains, flours, ready-to-cook mixes, snacks, seeds, and bulk export supply"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection

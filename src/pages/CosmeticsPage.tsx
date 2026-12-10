@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/cosmetics_exports_banner.webp';
@@ -77,6 +78,57 @@ const COSMETICS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The global herbal cosmetics industry offers significant opportunities through plant-based skincare, organic beauty products, natural haircare, botanical extracts, sustainable packaging, Ayurvedic-inspired formulations and eco-friendly personal care products. Growing consumer interest in natural beauty solutions creates opportunities for international sourcing, private-label manufacturing, wholesale trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Herbal Skin Care Products',
+    items: ['Aloe Vera Gel', 'Herbal Face Cream', 'Natural Moisturizers', 'Herbal Face Wash', 'Herbal Cleansers', 'Natural Sunscreen', 'Herbal Face Masks'],
+  },
+  {
+    title: 'Herbal Hair Care Products',
+    items: ['Herbal Hair Oil', 'Amla Hair Oil', 'Bhringraj Hair Oil', 'Herbal Shampoo', 'Herbal Conditioner', 'Herbal Hair Masks', 'Natural Hair Serum'],
+  },
+  {
+    title: 'Herbal Beauty Products',
+    items: ['Herbal Face Serums', 'Natural Beauty Creams', 'Herbal Night Creams', 'Herbal Day Creams', 'Natural Skin Toners', 'Herbal Scrubs', 'Herbal Beauty Kits'],
+  },
+  {
+    title: 'Ayurvedic Products',
+    items: ['Ayurvedic Skin Care Oils', 'Herbal Massage Oils', 'Ayurvedic Face Packs', 'Herbal Bath Powders', 'Ayurvedic Hair Care Products', 'Natural Body Oils'],
+  },
+  {
+    title: 'Natural Bath & Body Products',
+    items: ['Herbal Soaps', 'Handmade Soaps', 'Natural Body Wash', 'Herbal Body Lotions', 'Body Scrubs', 'Bath Salts', 'Natural Body Butters'],
+  },
+  {
+    title: 'Herbal Ingredients & Extracts',
+    items: ['Aloe Vera Extract', 'Neem Extract', 'Amla Extract', 'Turmeric Extract', 'Sandalwood Extract', 'Tulsi Extract', 'Rose Extract', 'Hibiscus Extract'],
+  },
+  {
+    title: 'Essential Oils',
+    items: ['Lavender Oil', 'Tea Tree Oil', 'Peppermint Oil', 'Eucalyptus Oil', 'Rosemary Oil', 'Lemongrass Oil', 'Sandalwood Oil'],
+  },
+  {
+    title: 'Natural Makeup & Beauty Products',
+    items: ['Herbal Lip Balms', 'Natural Lipsticks', 'Herbal Kajal', 'Natural Face Powders', 'Herbal Foundation', 'Natural Makeup Removers'],
+  },
+  {
+    title: 'Herbal Oral Care Products',
+    items: ['Herbal Toothpaste', 'Neem Toothpaste', 'Herbal Mouthwash', 'Natural Tooth Powder', 'Herbal Dental Care Products'],
+  },
+  {
+    title: 'Organic & Eco-Friendly Cosmetics',
+    items: ['Organic Skin Care Products', 'Organic Hair Care Products', 'Vegan Cosmetics', 'Cruelty-Free Beauty Products', 'Chemical-Free Formulations', 'Eco-Friendly Beauty Products'],
+  },
+  {
+    title: 'Herbal Personal Care Products',
+    items: ['Natural Deodorants', 'Herbal Hand Wash', 'Herbal Sanitizers', 'Natural Foot Creams', 'Herbal Talcum Powder', 'Natural Feminine Hygiene Products'],
+  },
+  {
+    title: 'Herbal Cosmetic Raw Materials',
+    items: ['Aloe Vera Powder', 'Neem Powder', 'Amla Powder', 'Shikakai Powder', 'Reetha Powder', 'Multani Mitti', 'Rose Petal Powder', 'Herbal Cosmetic Blends'],
   },
 ];
 
@@ -232,10 +284,17 @@ export const CosmeticsPage: React.FC = () => {
       tagsLabel="Key Botanical Ingredients:"
       highlightLabel="Skin & Hair Benefits / Purpose:"
       afterFiltersSlot={
-        <SectorFaqSection
-          title="Frequently Asked Questions – Herbal Cosmetics"
-          items={COSMETICS_FAQS}
-        />
+        <>
+          <SectorFaqSection
+            title="Frequently Asked Questions – Herbal Cosmetics"
+            items={COSMETICS_FAQS}
+          />
+          <SectorExportRangeSection
+            title="Herbal & Natural Cosmetics Export Products"
+            subtitle="Complete Ayurvedic, herbal skincare, haircare, bath & body, essential oils, organic beauty, and botanical raw material lines"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+        </>
       }
       afterProductsSlot={
         <SectorMoreImagesSection
