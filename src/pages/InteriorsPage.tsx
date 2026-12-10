@@ -1,34 +1,14 @@
 import React from 'react';
-import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorLiveCatalogView, LiveCategoryCardItem } from '../components/sections/SectorLiveCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
-import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/interiors_exports_banner.webp';
-import designerCurtainsImg from '../assets/images/designer_curtains_1786177444367.webp';
-import sofaFabricsImg from '../assets/images/sofa_fabrics_1786177456216.webp';
-import cushionCoversImg from '../assets/images/cushion_covers_1786177471013.webp';
-import woolSilkCarpetsImg from '../assets/images/wool_silk_carpets_1786177484586.webp';
-import metallicWallpapersImg from '../assets/images/metallic_wallpapers_1786177502087.webp';
-import brassWallDecorImg from '../assets/images/brass_wall_decor_1786177659965.webp';
-import pendantLightsImg from '../assets/images/pendant_lights_1786177676027.webp';
-import teakMarbleFurnitureImg from '../assets/images/teak_marble_furniture_1786177688274.webp';
-import goldAccentMirrorsImg from '../assets/images/gold_accent_mirrors_1786177700405.webp';
-import ceramicBrassVasesImg from '../assets/images/ceramic_brass_vases_1786177714793.webp';
 
 import galleryKitchenBath from '../assets/images/interiors_gallery_kitchen_bath.webp';
 import galleryHotelLounge from '../assets/images/interiors_gallery_hotel_lounge.webp';
 import galleryCorporateOffice from '../assets/images/interiors_gallery_corporate_office.webp';
 import galleryLuxuryLiving from '../assets/images/interiors_gallery_luxury_living.webp';
-
-interface InteriorItem {
-  id: string;
-  name: string;
-  image: string;
-  manufacturingProcess: string;
-  specifications: string[];
-  designHighlights: string;
-}
 
 const INTERIORS_FAQS: SectorFaqItem[] = [
   {
@@ -75,61 +55,75 @@ const INTERIORS_FAQS: SectorFaqItem[] = [
   },
 ];
 
-const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+const INTERIORS_CATEGORIES: LiveCategoryCardItem[] = [
   {
     title: 'Home Furniture',
+    image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=640&q=75',
     items: ['Sofas', 'Beds', 'Dining Tables', 'Chairs', 'Wardrobes', 'Coffee Tables', 'TV Units', 'Bookshelves'],
   },
   {
     title: 'Office Furniture',
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=640&q=75',
     items: ['Office Desks', 'Executive Chairs', 'Conference Tables', 'Workstations', 'Reception Desks', 'Filing Cabinets', 'Office Storage Units'],
   },
   {
     title: 'Kitchen Interiors',
+    image: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=640&q=75',
     items: ['Modular Kitchens', 'Kitchen Cabinets', 'Kitchen Countertops', 'Kitchen Island Units', 'Pantry Storage Units', 'Kitchen Accessories'],
   },
   {
     title: 'Bedroom Interiors',
+    image: 'https://live.staticflickr.com/3767/9053899485_5d4250ba59.jpg',
     items: ['Bedroom Furniture', 'Bedside Tables', 'Dressing Tables', 'Wardrobes', 'Headboards', 'Storage Cabinets'],
   },
   {
     title: 'Living Room Interiors',
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=640&q=75',
     items: ['Sofa Sets', 'TV Cabinets', 'Wall Panels', 'Display Units', 'Centre Tables', 'Decorative Shelves'],
   },
   {
     title: 'Flooring Materials',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=640&q=75',
     items: ['Wooden Flooring', 'Laminate Flooring', 'Vinyl Flooring', 'Marble Flooring', 'Granite Flooring', 'Ceramic Tiles', 'Porcelain Tiles'],
   },
   {
     title: 'Doors & Windows',
+    image: 'https://live.staticflickr.com/6161/6186043233_fd476cbcf4_b.jpg',
     items: ['Wooden Doors', 'Aluminium Doors', 'Glass Doors', 'UPVC Windows', 'Aluminium Windows', 'Sliding Doors', 'Interior Partitions'],
   },
   {
     title: 'Lighting & Electrical Interiors',
+    image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=640&q=75',
     items: ['LED Lights', 'Chandeliers', 'Pendant Lights', 'Wall Lights', 'Ceiling Lights', 'Decorative Lamps', 'Smart Lighting Systems'],
   },
   {
     title: 'Wall & Ceiling Materials',
+    image: 'https://live.staticflickr.com/3307/4596152014_447bed5573_b.jpg',
     items: ['Wall Panels', 'PVC Wall Panels', 'Wooden Wall Panels', 'Gypsum Boards', 'False Ceiling Materials', 'Wallpaper', 'Decorative Laminates'],
   },
   {
     title: 'Bathroom & Sanitary Interiors',
+    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=640&q=75',
     items: ['Wash Basins', 'Bathroom Cabinets', 'Bathtubs', 'Shower Panels', 'Bathroom Mirrors', 'Faucets & Taps', 'Sanitary Ware'],
   },
   {
     title: 'Hotel & Restaurant Interiors',
+    image: 'https://live.staticflickr.com/3176/2603179299_b70ed1f4dd_b.jpg',
     items: ['Hotel Furniture', 'Restaurant Furniture', 'Reception Counters', 'Banquet Furniture', 'Restaurant Tables', 'Decorative Lighting', 'Hotel Room Furniture'],
   },
   {
     title: 'Commercial Interior Products',
+    image: 'https://live.staticflickr.com/65535/47955063506_9ee4337660_b.jpg',
     items: ['Retail Store Furniture', 'Display Racks', 'Showroom Furniture', 'Shopping Mall Fixtures', 'Office Partitions', 'Commercial Shelving', 'Exhibition Stands'],
   },
   {
     title: 'Home Décor & Accessories',
+    image: 'https://images.unsplash.com/photo-1638256049277-d405173a560b?auto=format&fit=crop&w=640&q=75',
     items: ['Curtains', 'Carpets', 'Rugs', 'Decorative Mirrors', 'Wall Art', 'Vases', 'Decorative Items', 'Cushion Covers'],
   },
   {
     title: 'Outdoor & Garden Furniture',
+    image: 'https://live.staticflickr.com/8124/8708405117_2b654e5bb6_b.jpg',
     items: ['Outdoor Sofas', 'Garden Chairs', 'Patio Tables', 'Balcony Furniture', 'Outdoor Lighting', 'Garden Décor'],
   },
 ];
@@ -142,153 +136,24 @@ const MORE_IMAGES: SectorGalleryPhoto[] = [
 ];
 
 export const InteriorsPage: React.FC = () => {
-  const interiorsList: InteriorItem[] = [
-    {
-      id: 'curtains',
-      name: 'Designer Blackout & Sheer Curtains',
-      image: designerCurtainsImg,
-      manufacturingProcess:
-        'Precision triple-weave polyester black yarn interlayer technology providing 99% light blockage and thermal insulation. Combined with delicate linen-blend sheer drapery, stainless steel grommet rings, and tailored pinch-pleat tailoring.',
-      specifications: ['Triple-Weave Blackout Polyester', 'Organic Linen Blend Sheer', 'Rust-Proof Stainless Steel Eyelets'],
-      designHighlights:
-        'Provides complete room darkening, thermal temperature regulation, UV solar protection, and elegant window framing for homes and luxury hotels.',
-    },
-    {
-      id: 'sofa-fabrics',
-      name: 'Premium Velvet & Chenille Sofa Upholstery Fabrics',
-      image: sofaFabricsImg,
-      manufacturingProcess:
-        'High-rub count (50,000+ Martindale) dense cut-pile velvet and textured chenille Jacquard weaving. Treated with nano stain-resistant coatings and fire-retardant backing suitable for heavy commercial lounge seating.',
-      specifications: ['High-Density Cotton Velvet Blend', 'Stain-Resistant Nano Finish', 'Fire-Retardant Commercial Backing'],
-      designHighlights:
-        'Offers opulent tactile softness, long-lasting spill resistance, and luxurious color retention for residential living rooms and commercial lobbies.',
-    },
-    {
-      id: 'cushions-pillow-covers',
-      name: 'Hand-Embroidered Velvet & Silk Cushion Covers',
-      image: cushionCoversImg,
-      manufacturingProcess:
-        'Crafted from silk organza, linen, and plush velvet adorned with intricate Zardozi metallic threadwork, tassel trim, and hidden brass zipper closures. Stuffed with hypoallergenic micro-fiber fill inserts.',
-      specifications: [
-        'Raw Silk & Velvet Base',
-        'Zardozi Metallic Threading',
-        'Hypoallergenic Virgin Microfiber Fill',
-        'Concealed Zipper',
-      ],
-      designHighlights:
-        'Adds instant pop of color, plush physical comfort, and rich cultural artisanal texture to sofas, armchairs, and beddings.',
-    },
-    {
-      id: 'carpets-rugs',
-      name: 'Hand-Tufted Wool & Silk Area Carpets & Rugs',
-      image: woolSilkCarpetsImg,
-      manufacturingProcess:
-        'Hand-tufted by skilled weavers using 100% New Zealand wool and viscose silk highlights on a heavy cotton canvas backing. Carved multi-level pile creates 3D dimensional floral and geometric motifs.',
-      specifications: ['100% New Zealand Fleece Wool', 'Bamboo Viscose Silk Accent Yarns', 'Natural Latex & Cotton Canvas Backing'],
-      designHighlights:
-        'Insulates hard flooring against cold, absorbs acoustic reverberation, and anchors living room and board room seating zones.',
-    },
-    {
-      id: 'wallpapers',
-      name: 'Luxury Textured Non-Woven & Metallic Wallpapers',
-      image: metallicWallpapersImg,
-      manufacturingProcess:
-        'Printed on breathable eco-friendly non-woven fiber substrates using water-based non-toxic inks. Embossed with subtle fabric textures, metallic gold foil accents, and scrubbable vinyl protective topcoats.',
-      specifications: ['Breathable Non-Woven Wood Pulp Base', 'Water-Based Eco Ink Pigments', 'Metallic Gold Leaf Detailing'],
-      designHighlights:
-        'Creates dramatic accent feature walls, conceals minor wall imperfections, and brings tactile warmth to master suites and reception areas.',
-    },
-    {
-      id: 'wall-decor',
-      name: 'Artisanal Brass & Carved Wooden Wall Decor',
-      image: brassWallDecorImg,
-      manufacturingProcess:
-        'Hand-chiseled reclaimed Sheesham wood panels combined with antique hand-hammered brass leaf motifs and geometric metal art frames finished in weather-sealed electroplated coats.',
-      specifications: ['Seasoned Teak / Sheesham Wood', 'Electroplated Brass Metalwork', 'Protective Clear Lacquer'],
-      designHighlights:
-        'Elevates plain wall spaces with dimensional sculpture, artistic storytelling, and timeless handcrafted elegance.',
-    },
-    {
-      id: 'lighting-fixtures',
-      name: 'Hand-Blown Glass & Brass Pendant Lighting Fixtures',
-      image: pendantLightsImg,
-      manufacturingProcess:
-        'Artisan hand-blown amber glass globes mounted on solid brushed brass stems. Fitted with dimmable warm LED filament bulbs and heat-resistant ceramic E27 socket hardware.',
-      specifications: ['Artisanal Hand-Blown Amber Glass', 'Solid Brushed Brass Fittings', 'Dimmable Warm LED Filament Light'],
-      designHighlights:
-        'Disperses warm, glare-free ambient illumination, serving as a captivating architectural centerpiece above dining tables and kitchen islands.',
-    },
-    {
-      id: 'furniture',
-      name: 'Bespoke Teak & Marble Living Room Furniture',
-      image: teakMarbleFurnitureImg,
-      manufacturingProcess:
-        'Kiln-dried solid Teak wood frame joinery paired with polished Italian Carrara marble tops. Precision CNC cut, hand-sanded, and sealed with anti-scratch matte polyurethane lacquer.',
-      specifications: ['Kiln-Dried Solid Teak Wood', 'Natural Italian Carrara Marble', 'Polyurethane Protective Coat'],
-      designHighlights:
-        'Delivers structural heirloom durability, ergonomic dining/lounge utility, and sophisticated organic beauty to residential and commercial spaces.',
-    },
-    {
-      id: 'decorative-mirrors',
-      name: 'Hand-Carved Gold Leaf Accent Decorative Mirrors',
-      image: goldAccentMirrorsImg,
-      manufacturingProcess:
-        '5mm HD copper-free silver mirror glass housed in intricately carved wooden frames overlaid with antiqued gold leaf foil and shatter-resistant safety backing film.',
-      specifications: ['5mm HD Copper-Free Silver Mirror Glass', 'Carved Solid Wood Frame', 'Antique Gold Leaf Foiling'],
-      designHighlights:
-        'Reflects natural room light, visually expands small rooms, and functions as a stunning focal wall art piece in foyers and vanity dressing areas.',
-    },
-    {
-      id: 'home-decor-accessories',
-      name: 'Luxury Ceramic Vases, Brass Artifacts & Home Décor Accessories',
-      image: ceramicBrassVasesImg,
-      manufacturingProcess:
-        'High-fired stoneware ceramic vases dipped in reactive glazes, paired with hand-cast solid brass bowls, marble coaster sets, and scented soy wax candles.',
-      specifications: ['High-Fired Stoneware Clay', 'Cast Solid Brass Alloys', 'Natural White Italian Marble'],
-      designHighlights:
-        'Provides subtle finishing touches, tabletop styling, and curated sophisticated ambiance across coffee tables, consoles, and shelves.',
-    },
-  ];
-
   return (
-    <SectorCatalogView
+    <SectorLiveCatalogView
       pageTitle="Home & Commercial Interiors"
-      breadcrumbText="Interiors"
       heroBannerImage={bannerImg}
       heroBannerAlt="Mihika Ayra Traders Home and Commercial Interiors Exports — Premium Interior Products for Homes, Offices, Hotels and Commercial Spaces Worldwide"
-      filterLabel={`Filter by Interior Decor Element (${interiorsList.length} Categories):`}
-      allFilterLabel={`All Interior Items (${interiorsList.length})`}
-      imageVariant="compact-cover"
-      processLabel="Crafting & Fabrication Technique:"
-      tagsLabel="Materials & Raw Components:"
-      highlightLabel="Interior Function & Aesthetic Value:"
-      afterFiltersSlot={
-        <>
-          <SectorFaqSection
-            title="Frequently Asked Questions – Home & Commercial Interiors"
-            items={INTERIORS_FAQS}
-          />
-          <SectorExportRangeSection
-            title="Home & Commercial Interiors Export Products"
-            subtitle="Comprehensive residential, corporate, hospitality, flooring, lighting, architectural, and outdoor interior export range"
-            groups={EXPORT_PRODUCTS_RANGE}
-          />
-        </>
+      faqSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Home & Commercial Interiors"
+          items={INTERIORS_FAQS}
+        />
       }
-      afterProductsSlot={
+      categories={INTERIORS_CATEGORIES}
+      moreImagesSlot={
         <SectorMoreImagesSection
           subtitle="Modular Kitchens, Hospitality Lounges, Corporate Offices & Luxury Living Spaces"
           images={MORE_IMAGES}
         />
       }
-      items={interiorsList.map((item) => ({
-        id: item.id,
-        name: item.name,
-        image: item.image,
-        process: item.manufacturingProcess,
-        tags: item.specifications,
-        highlightText: item.designHighlights,
-      }))}
     />
   );
 };

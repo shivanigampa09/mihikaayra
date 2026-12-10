@@ -1,33 +1,14 @@
 import React from 'react';
-import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorLiveCatalogView, LiveCategoryCardItem } from '../components/sections/SectorLiveCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
-import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/handcrafts_exports_banner.webp';
-import imgWooden from '../assets/images/wooden_handicrafts_1785757750067.webp';
-import imgBrass from '../assets/images/brass_metal_crafts_1785757769226.webp';
-import imgTerracotta from '../assets/images/terracotta_items_1785757784239.webp';
-import imgBamboo from '../assets/images/bamboo_products_1785757801080.webp';
-import imgLamps from '../assets/images/decorative_lamps_1785757828733.webp';
-import imgClay from '../assets/images/clay_pots_1785757898575.webp';
-import imgGift from '../assets/images/gift_items_1785757932694.webp';
-import imgJewelry from '../assets/images/handmade_jewelry_1786176061475.webp';
-import imgWall from '../assets/images/wall_hangings_1786176199615.webp';
 
 import galleryShowroom from '../assets/images/handcrafts_gallery_showroom.webp';
 import galleryTextilesPottery from '../assets/images/handcrafts_gallery_textiles_pottery.webp';
 import galleryArtisans from '../assets/images/handcrafts_gallery_artisans.webp';
 import galleryBrassPottery from '../assets/images/handcrafts_gallery_brass_pottery.webp';
-
-interface HandcraftItem {
-  id: string;
-  name: string;
-  image: string;
-  manufacturingProcess: string;
-  specifications: string[];
-  craftsmanship: string;
-}
 
 const HANDCRAFTS_FAQS: SectorFaqItem[] = [
   {
@@ -74,61 +55,75 @@ const HANDCRAFTS_FAQS: SectorFaqItem[] = [
   },
 ];
 
-const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+const HANDICRAFTS_CATEGORIES: LiveCategoryCardItem[] = [
   {
     title: 'Wooden Handicrafts',
+    image: 'https://images.unsplash.com/photo-1669687769369-383d3d562445?auto=format&fit=crop&w=640&q=75',
     items: ['Wooden Sculptures', 'Wooden Carvings', 'Wooden Toys', 'Wooden Furniture', 'Wooden Photo Frames', 'Decorative Wooden Items', 'Handcrafted Wooden Boxes'],
   },
   {
     title: 'Metal Handicrafts',
+    image: 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=640&q=75',
     items: ['Brass Handicrafts', 'Copper Handicrafts', 'Bronze Statues', 'Metal Sculptures', 'Brass Lamps', 'Metal Decorative Items', 'Metal Wall Hangings'],
   },
   {
     title: 'Indian Handicrafts',
+    image: 'https://live.staticflickr.com/200/459972363_7e87ca8b41.jpg',
     items: ['Pochampally Handloom Products', 'Kalamkari Handicrafts', 'Kondapalli Toys', 'Cheriyal Paintings', 'Etikoppaka Wooden Toys', 'Bidriware Products', 'Dhokra Art Products'],
   },
   {
     title: 'Home Décor Handicrafts',
+    image: 'https://images.unsplash.com/photo-1638256049277-d405173a560b?auto=format&fit=crop&w=640&q=75',
     items: ['Handmade Wall Hangings', 'Decorative Showpieces', 'Handmade Vases', 'Candle Holders', 'Decorative Mirrors', 'Handmade Clocks', 'Table Décor Items'],
   },
   {
     title: 'Handmade Textiles',
+    image: 'https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L25nYTE0ODMwLWltYWdlLmpwZw.jpg',
     items: ['Handwoven Fabrics', 'Embroidered Fabrics', 'Handmade Rugs', 'Carpets', 'Cushion Covers', 'Handmade Curtains', 'Traditional Tapestries'],
   },
   {
     title: 'Pottery & Ceramic Handicrafts',
+    image: 'https://images.unsplash.com/photo-1557644978-f61037cfbe49?auto=format&fit=crop&w=640&q=75',
     items: ['Handmade Pottery', 'Ceramic Vases', 'Clay Pots', 'Terracotta Products', 'Ceramic Decorative Items', 'Handmade Plates', 'Ceramic Sculptures'],
   },
   {
     title: 'Stone Handicrafts',
+    image: 'https://live.staticflickr.com/2219/2260861237_d499d9d1fd_b.jpg',
     items: ['Marble Handicrafts', 'Granite Sculptures', 'Stone Carvings', 'Marble Statues', 'Stone Decorative Items', 'Handmade Stone Lamps'],
   },
   {
     title: 'Bamboo & Cane Handicrafts',
+    image: 'https://images.unsplash.com/photo-1788869519818-55b35a8fcc20?auto=format&fit=crop&w=640&q=75',
     items: ['Bamboo Baskets', 'Cane Furniture', 'Bamboo Lamps', 'Bamboo Home Décor', 'Handmade Bamboo Products', 'Wicker Baskets'],
   },
   {
     title: 'Handmade Jewellery & Accessories',
+    image: 'https://images.unsplash.com/photo-1777846800324-0cbb1124fb9a?auto=format&fit=crop&w=640&q=75',
     items: ['Beaded Jewellery', 'Terracotta Jewellery', 'Handmade Necklaces', 'Handmade Earrings', 'Wooden Jewellery', 'Traditional Accessories'],
   },
   {
     title: 'Leather Handicrafts',
+    image: 'https://images.unsplash.com/photo-1680229892024-442bd681bbd1?auto=format&fit=crop&w=640&q=75',
     items: ['Handmade Leather Bags', 'Leather Wallets', 'Leather Belts', 'Leather Footwear', 'Leather Decorative Items'],
   },
   {
     title: 'Paper & Eco-Friendly Handicrafts',
+    image: 'https://images.unsplash.com/photo-1795016479665-fd30c2f11e16?auto=format&fit=crop&w=640&q=75',
     items: ['Handmade Paper Products', 'Paper Bags', 'Paper Decorations', 'Recycled Paper Products', 'Jute Bags', 'Eco-Friendly Gift Items'],
   },
   {
     title: 'Traditional Paintings & Artwork',
+    image: 'https://images.unsplash.com/photo-1769720205501-6da2da716884?auto=format&fit=crop&w=640&q=75',
     items: ['Madhubani Paintings', 'Warli Paintings', 'Kalamkari Paintings', 'Tanjore Paintings', 'Miniature Paintings', 'Handmade Canvas Art'],
   },
   {
     title: 'Handmade Toys & Gifts',
+    image: 'https://live.staticflickr.com/7302/12763400754_bcdac9d344_b.jpg',
     items: ['Wooden Toys', 'Soft Toys', 'Traditional Indian Toys', 'Handmade Dolls', 'Decorative Gift Items', 'Handcrafted Souvenirs'],
   },
   {
     title: 'Festive & Religious Handicrafts',
+    image: 'https://live.staticflickr.com/6056/6269624763_5f86c8d5fa_b.jpg',
     items: ['Brass Diyas', 'Decorative Pooja Items', 'Handmade Idols', 'Festival Decorations', 'Traditional Lamps', 'Religious Wall Hangings'],
   },
 ];
@@ -141,120 +136,24 @@ const MORE_IMAGES: SectorGalleryPhoto[] = [
 ];
 
 export const HandcraftsPage: React.FC = () => {
-  const handcraftsList: HandcraftItem[] = [
-    {
-      id: 'wooden-handicrafts',
-      name: 'Wooden Handicrafts',
-      image: imgWooden,
-      manufacturingProcess: 'Seasoned regional hardwoods are hand-chiseled and lathe-turned by generational artisans. Intricate geometric and floral motifs are carved with precision tools, followed by extensive hand-sanding, natural oil polishing, and lacquer sealing to preserve the wood grain.',
-      specifications: ['Seasoned Teak/Mango Wood', 'Natural Resin Lacquer', 'Organic Oils'],
-      craftsmanship: 'Hardwoods offer lasting durability and rich textures, while natural resins protect the carvings and enhance the timeless aesthetic of the artifacts.'
-    },
-    {
-      id: 'brass-metal-crafts',
-      name: 'Brass & Metal Crafts',
-      image: imgBrass,
-      manufacturingProcess: 'Traditional sand-casting and lost-wax metal casting techniques are employed to mold molten brass and copper alloys. The raw cast is then hand-engraved, polished, and finished with an antique patina or clear varnish to prevent oxidation.',
-      specifications: ['Solid Brass', 'Copper Alloys', 'Protective Varnish'],
-      craftsmanship: 'Brass provides weight, structural integrity, and a classic golden hue that signifies cultural heritage and longevity.'
-    },
-    {
-      id: 'terracotta-items',
-      name: 'Terracotta Items',
-      image: imgTerracotta,
-      manufacturingProcess: 'Locally sourced riverbed clay is purified, wedged, and wheel-thrown or hand-sculpted. The clay bodies are sun-dried and pit-fired at high temperatures to achieve the signature earthen reddish-brown color, sometimes finished with natural mineral slips.',
-      specifications: ['Natural River Clay', 'Mineral Slips'],
-      craftsmanship: 'Terracotta is porous and eco-friendly, offering a rustic aesthetic and breathability that honors traditional pottery.'
-    },
-    {
-      id: 'bamboo-products',
-      name: 'Bamboo Products',
-      image: imgBamboo,
-      manufacturingProcess: 'Mature bamboo stalks are harvested, treated to prevent pests, and split into fine slivers. These are then hand-woven into complex structural patterns to form baskets, mats, and decorative items.',
-      specifications: ['Treated Bamboo Splints', 'Natural Cane'],
-      craftsmanship: 'Bamboo is a highly sustainable, lightweight, and resilient material that allows for complex weaving and sturdy functional designs.'
-    },
-    {
-      id: 'handmade-jewelry',
-      name: 'Handmade Jewelry',
-      image: imgJewelry,
-      manufacturingProcess: 'Artisans hand-string and wire-wrap semi-precious stones, glass beads, and ethnic metallic charms. Each piece is meticulously assembled to ensure balance, durability, and a unique bohemian aesthetic.',
-      specifications: ['Semi-Precious Stones', 'Glass Beads', 'Hypoallergenic Metals'],
-      craftsmanship: 'Selected stones and metals provide unique textures and colors, creating statement pieces that reflect personal style and traditional craftsmanship.'
-    },
-    {
-      id: 'decorative-lamps',
-      name: 'Decorative Lamps',
-      image: imgLamps,
-      manufacturingProcess: 'Metal, wood, or hardened terracotta bases are combined with hand-painted or intricately cut lampshades. Electrical fittings are safely integrated to emit warm, ambient lighting through the crafted patterns.',
-      specifications: ['Metal/Wood Base', 'Textured Lamp Shades', 'Electrical Fittings'],
-      craftsmanship: 'Designed to cast beautiful shadows and warm light, enhancing the mood and decor of any interior space.'
-    },
-    {
-      id: 'wall-hangings',
-      name: 'Wall Hangings',
-      image: imgWall,
-      manufacturingProcess: 'A combination of macramé knotting, block printing, and embroidery on natural textiles, often adorned with mirrors, beads, and tassels to create rich, textured tapestries.',
-      specifications: ['Cotton Cords', 'Printed Fabrics', 'Mirrors & Beads'],
-      craftsmanship: 'These materials add vibrant colors, texture, and cultural storytelling to plain walls, creating an inviting atmosphere.'
-    },
-    {
-      id: 'clay-pots',
-      name: 'Clay Pots',
-      image: imgClay,
-      manufacturingProcess: 'Hand-thrown on a traditional potter\'s wheel, shaped with precision, and fired in a kiln. Often left unglazed to maintain natural cooling properties or decorated with simple geometric motifs.',
-      specifications: ['Natural Potters Clay'],
-      craftsmanship: 'Unglazed clay retains water naturally and provides an earthy, organic touch to gardens and kitchens.'
-    },
-    {
-      id: 'gift-items',
-      name: 'Gift Items',
-      image: imgGift,
-      manufacturingProcess: 'Curated sets of miniature crafts, hand-painted boxes, and artisanal novelties packaged in eco-friendly, aesthetically pleasing handcrafted boxes.',
-      specifications: ['Mixed Artisanal Materials', 'Eco-Friendly Packaging'],
-      craftsmanship: 'Thoughtfully assembled to provide a complete, premium gifting experience that supports local artisans.'
-    }
-  ];
-
   return (
-    <SectorCatalogView
+    <SectorLiveCatalogView
       pageTitle="Hand Crafts"
-      breadcrumbText="Hand Crafts"
       heroBannerImage={bannerImg}
       heroBannerAlt="Mihika Ayra Traders Hand Crafts Exports — Authentic Indian Handcrafts for Global Markets"
-      filterLabel={`Filter by Handcraft Category (${handcraftsList.length} Items):`}
-      allFilterLabel={`All Handcrafts (${handcraftsList.length})`}
-      imageVariant="compact-cover"
-      processLabel="Crafting & Creation Technique:"
-      tagsLabel="Materials & Raw Components:"
-      highlightLabel="Purpose of Materials & Heritage Value:"
-      afterFiltersSlot={
-        <>
-          <SectorFaqSection
-            title="Frequently Asked Questions – Handicrafts & Handcrafted Products"
-            items={HANDCRAFTS_FAQS}
-          />
-          <SectorExportRangeSection
-            title="Handicrafts Export Products"
-            subtitle="Complete range of Indian wooden, metal, pottery, bamboo, stone, leather, painting, and festive artisan crafts"
-            groups={EXPORT_PRODUCTS_RANGE}
-          />
-        </>
+      faqSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Handicrafts & Handcrafted Products"
+          items={HANDCRAFTS_FAQS}
+        />
       }
-      afterProductsSlot={
+      categories={HANDICRAFTS_CATEGORIES}
+      moreImagesSlot={
         <SectorMoreImagesSection
           subtitle="Traditional Wood Carvings, Brass Metalwork, Terracotta Pottery & Artisan Textiles"
           images={MORE_IMAGES}
         />
       }
-      items={handcraftsList.map((item) => ({
-        id: item.id,
-        name: item.name,
-        image: item.image,
-        process: item.manufacturingProcess,
-        tags: item.specifications,
-        highlightText: item.craftsmanship,
-      }))}
     />
   );
 };

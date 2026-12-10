@@ -182,9 +182,12 @@ export const TenderBySectorsSection: React.FC = () => {
                 onClick={() => handleSectorClick(sector.id)}
                 className="group relative h-[260px] sm:h-[300px] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl active:shadow-2xl transition-all duration-300 flex flex-col justify-between p-4 active:scale-[0.98]"
               >
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110 group-active:scale-110 brightness-105 contrast-105 saturate-110"
-                  style={{ backgroundImage: `url(${sector.bgImg})` }}
+                <img
+                  src={sector.bgImg}
+                  alt={sector.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-active:scale-110 brightness-105 contrast-105 saturate-110"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-black/10 group-hover:from-slate-950/75 transition-colors" />
@@ -212,9 +215,12 @@ export const TenderBySectorsSection: React.FC = () => {
               onClick={() => handleSectorClick(sector.id)}
               className="group relative h-[320px] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between p-6"
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110 brightness-105 contrast-105 saturate-110"
-                style={{ backgroundImage: `url(${sector.bgImg})` }}
+              <img
+                src={sector.bgImg}
+                alt={sector.title}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-105 contrast-105 saturate-110"
               />
 
               <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/25 to-slate-950/85 group-hover:from-slate-950/90 transition-colors" />

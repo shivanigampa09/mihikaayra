@@ -1,31 +1,14 @@
 import React from 'react';
-import { Cpu, Wrench } from 'lucide-react';
-import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorLiveCatalogView, LiveCategoryCardItem } from '../components/sections/SectorLiveCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
-import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/engineering_exports_banner.webp';
-import aluminum7075Img from '../assets/images/engineering-aluminum-7075.webp';
-import carbonFiberImg from '../assets/images/engineering-carbon-fiber.webp';
-import berylliumCopperImg from '../assets/images/engineering-beryllium-copper.webp';
-import alloySteelsImg from '../assets/images/engineering-alloy-steels.webp';
-import zirconiaCeramicsImg from '../assets/images/engineering-zirconia-ceramics.webp';
-import peekPtfeImg from '../assets/images/engineering-peek-ptfe.webp';
 
 import galleryCncLaser from '../assets/images/engineering_gallery_cnc_laser.webp';
 import galleryStructuralYard from '../assets/images/engineering_gallery_structural_yard.webp';
 import galleryCopperSheets from '../assets/images/engineering_gallery_copper_sheets.webp';
 import galleryQualityTestingLab from '../assets/images/medical_gallery_quality_testing_lab.webp';
-
-interface EngineeringItem {
-  id: string;
-  name: string;
-  image: string;
-  manufacturingProcess: string;
-  specifications: string[];
-  technicalProperties: string;
-}
 
 const ENGINEERING_FAQS: SectorFaqItem[] = [
   {
@@ -72,53 +55,65 @@ const ENGINEERING_FAQS: SectorFaqItem[] = [
   },
 ];
 
-const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+const ENGINEERING_CATEGORIES: LiveCategoryCardItem[] = [
   {
     title: 'Steel & Iron Materials',
+    image: 'https://live.staticflickr.com/8473/8110262611_1e57f5d252_b.jpg',
     items: ['Stainless Steel Sheets', 'Mild Steel Sheets', 'Steel Plates', 'Steel Coils', 'Iron Rods', 'Steel Bars', 'MS Pipes', 'GI Pipes', 'Steel Tubes'],
   },
   {
     title: 'Aluminium Materials',
+    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=640&q=75',
     items: ['Aluminium Sheets', 'Aluminium Coils', 'Aluminium Plates', 'Aluminium Rods', 'Aluminium Pipes', 'Aluminium Profiles', 'Aluminium Extrusions'],
   },
   {
     title: 'Copper & Brass Materials',
+    image: 'https://images.unsplash.com/photo-1620203853151-496c7228306c?auto=format&fit=crop&w=640&q=75',
     items: ['Copper Sheets', 'Copper Rods', 'Copper Pipes', 'Copper Wires', 'Brass Sheets', 'Brass Rods', 'Brass Fittings'],
   },
   {
     title: 'Industrial Metal Products',
+    image: 'https://images.unsplash.com/photo-1586527155314-1d25428324ff?auto=format&fit=crop&w=640&q=75',
     items: ['Metal Flanges', 'Industrial Valves', 'Metal Fittings', 'Fasteners', 'Nuts & Bolts', 'Metal Clamps', 'Metal Connectors'],
   },
   {
     title: 'Engineering Components',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=640&q=75',
     items: ['Bearings', 'Gearboxes', 'Shafts', 'Gears', 'Couplings', 'Bushes', 'Pulleys', 'Sprockets'],
   },
   {
     title: 'Construction Engineering Materials',
+    image: 'https://live.staticflickr.com/3591/3525054487_a0a3a02d1f_b.jpg',
     items: ['TMT Steel Bars', 'Structural Steel', 'Steel Channels', 'Steel Angles', 'Steel Beams', 'Metal Roofing Sheets', 'Wire Mesh'],
   },
   {
     title: 'Electrical Engineering Materials',
+    image: 'https://live.staticflickr.com/5144/5685550036_5310c6b308_b.jpg',
     items: ['Copper Cables', 'Aluminium Cables', 'Electrical Wires', 'Cable Trays', 'Switchgear Components', 'Electrical Connectors', 'Insulation Materials'],
   },
   {
     title: 'Welding & Fabrication Materials',
+    image: 'https://images.unsplash.com/photo-1581626221838-9715c0e06049?auto=format&fit=crop&w=640&q=75',
     items: ['Welding Electrodes', 'Welding Wires', 'Welding Rods', 'Metal Sheets', 'Fabricated Steel Structures', 'Cutting Discs', 'Grinding Discs'],
   },
   {
     title: 'Industrial Rubber & Plastic Materials',
+    image: 'https://images.unsplash.com/photo-1793340626465-6757ef7852de?auto=format&fit=crop&w=640&q=75',
     items: ['Industrial Rubber Sheets', 'PVC Pipes', 'HDPE Pipes', 'Plastic Sheets', 'Nylon Rods', 'Rubber Gaskets', 'Industrial Seals'],
   },
   {
     title: 'Industrial Hardware & Tools',
+    image: 'https://images.unsplash.com/photo-1620388640785-892616248ec8?auto=format&fit=crop&w=640&q=75',
     items: ['Hand Tools', 'Power Tools', 'Cutting Tools', 'Drill Bits', 'Measuring Instruments', 'Industrial Hardware', 'Workshop Accessories'],
   },
   {
     title: 'Mechanical Engineering Materials',
+    image: 'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?auto=format&fit=crop&w=640&q=75',
     items: ['Hydraulic Pipes', 'Pneumatic Fittings', 'Hydraulic Hoses', 'Springs', 'Mechanical Seals', 'Industrial Chains', 'Transmission Components'],
   },
   {
     title: 'Foundry & Casting Materials',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=75',
     items: ['Cast Iron Products', 'Steel Castings', 'Aluminium Castings', 'Metal Moulds', 'Forged Components', 'Precision Machined Parts'],
   },
 ];
@@ -131,114 +126,24 @@ const MORE_IMAGES: SectorGalleryPhoto[] = [
 ];
 
 export const EngineeringMaterialsPage: React.FC = () => {
-  const engineeringItems: EngineeringItem[] = [
-    {
-      id: 'structural-alloy-steels',
-      name: 'High-Strength Structural Alloy Steels & Billets',
-      image: alloySteelsImg,
-      manufacturingProcess:
-        'Electric arc furnace (EAF) melted, argon oxygen decarburized (AOD), continuous cast into precision billets, hot rolled at 1,200°C, and quenched/tempered to achieve ultra-high yield strength.',
-      specifications: ['AISI 4340 Alloy Steel', 'Chromium (1.1%)', 'Molybdenum (0.25%)', 'Nickel (1.8%)', 'Vanadium Trace'],
-      technicalProperties:
-        'Delivers high fatigue resistance, exceptional tensile strength, and impact toughness required for heavy machinery crankshafts, landing gears, and structural frames.',
-    },
-    {
-      id: 'carbon-fiber-composites',
-      name: 'Aerospace Grade Carbon Fiber Prepreg Sheets',
-      image: carbonFiberImg,
-      manufacturingProcess:
-        'PAN-based 3K/12K continuous carbon fiber filaments impregnated with toughened epoxy resin matrix under vacuum hot-melt calibration, stored at -18°C cold chain prior to autoclave curing.',
-      specifications: ['100% High Modulus PAN Carbon Fiber', 'Toughened Epoxy Matrix', 'Curing Agent Catalyst'],
-      technicalProperties:
-        'Offers exceptional strength-to-weight ratio, near-zero thermal expansion coefficient, and high vibration damping for drone frames, sports gear, and aircraft panels.',
-    },
-    {
-      id: 'copper-alloys',
-      name: 'High-Conductivity Beryllium Copper Rods & Strip',
-      image: berylliumCopperImg,
-      manufacturingProcess:
-        'Vacuum induction melted C17200 alloy, cold-drawn, precipitation age-hardened at 315°C for maximum mechanical spring tension, and pickling-cleaned for oxide-free surfaces.',
-      specifications: ['Copper (98%)', 'Beryllium (1.9%)', 'Cobalt (0.2%)', 'Trace Nickel'],
-      technicalProperties:
-        'Combines electrical conductivity of copper with tensile strength of hardened steel, non-sparking properties for hazardous oil/gas environments, and long cycle fatigue resistance.',
-    },
-    {
-      id: 'engineering-polymers',
-      name: 'Specialty PEEK & PTFE Engineering Polymer Stock Shapes',
-      image: peekPtfeImg,
-      manufacturingProcess:
-        'Compression molded or high-pressure extruded Polyether Ether Ketone (PEEK) resin reinforced with 30% glass fiber, stress-relieved via programmed thermal annealing.',
-      specifications: ['Virgin PEEK Resin', '30% Milled Glass Fiber Reinforcement', 'PTFE Dry Lubricant Filler'],
-      technicalProperties:
-        'Maintains dimensional stability up to 260°C continuous service, resists aggressive chemical solvents, and provides extremely low sliding friction for industrial bushings.',
-    },
-    {
-      id: 'precision-ceramics',
-      name: 'Industrial Zirconia (ZrO2) & Alumina Oxide Ceramics',
-      image: zirconiaCeramicsImg,
-      manufacturingProcess:
-        'Yttria-stabilized zirconia (YSZ) sub-micron powder cold isostatically pressed (CIP) at 200 MPa, sintered at 1,500°C, and diamond wheel ground to sub-micron surface tolerances.',
-      specifications: ['Yttria-Stabilized Zirconia (95% ZrO2 + 5% Y2O3)', 'High Purity Alumina (99.7% Al2O3)'],
-      technicalProperties:
-        'Extreme hardness (Mohs 9), extreme wear and thermal shock resistance, ideal for pump seal rings, cutting blades, and high-voltage electrical insulators.',
-    },
-    {
-      id: 'aluminum-alloys',
-      name: '7075-T6 Aerospace Aluminum Plates & Extrusions',
-      image: aluminum7075Img,
-      manufacturingProcess:
-        'Direct chill cast aluminum ingots hot-rolled into heavy plates, solution heat-treated, stress-relieved by stretching (T651 temper), and artificial aged to peak mechanical strength.',
-      specifications: ['Zinc (5.6%)', 'Magnesium (2.5%)', 'Copper (1.6%)', 'Chromium (0.23%)', 'Balance Aluminum'],
-      technicalProperties:
-        'One of the highest strength aluminum alloys available, comparable to many steels while maintaining low density for aerospace airframes and high-stress robotics.',
-    },
-  ];
-
   return (
-    <SectorCatalogView
+    <SectorLiveCatalogView
       pageTitle="Engineering Materials & Industrial Metallurgy"
-      breadcrumbText="Engineering Materials"
       heroBannerImage={bannerImg}
       heroBannerAlt="Mihika Ayra Traders Engineering Materials Exports — High-Quality Engineering Materials for Global Industries"
-      filterLabel={`Engineering & Industrial Materials Catalog (${engineeringItems.length} Products):`}
-      filterHeaderIcon={<Wrench className="w-5 h-5 text-[#0077B6]" />}
-      allFilterLabel={`All Engineering Materials (${engineeringItems.length})`}
-      getFilterButtonLabel={(item) => `${item.name.split(' ')[0]} ${item.name.split(' ')[1]}`}
-      imageVariant="tall-cover"
-      processLabel="Metallurgical Processing & Treatment:"
-      tagsLabel="Alloy & Chemical Composition:"
-      highlightLabel="Engineering Application & Benefits:"
-      highlightTone="emerald"
-      badgeText="ASTM / DIN"
-      badgeIcon={<Cpu className="w-3.5 h-3.5 text-[#0077B6]" />}
-      badgeClassName="bg-slate-100 text-slate-800 border-slate-300"
-      afterFiltersSlot={
-        <>
-          <SectorFaqSection
-            title="Frequently Asked Questions – Engineering Materials"
-            items={ENGINEERING_FAQS}
-          />
-          <SectorExportRangeSection
-            title="Engineering Materials Export Products"
-            subtitle="Complete supply range across ferrous & non-ferrous metals, engineering components, hardware, polymers, and foundry castings"
-            groups={EXPORT_PRODUCTS_RANGE}
-          />
-        </>
+      faqSlot={
+        <SectorFaqSection
+          title="Frequently Asked Questions – Engineering Materials"
+          items={ENGINEERING_FAQS}
+        />
       }
-      afterProductsSlot={
+      categories={ENGINEERING_CATEGORIES}
+      moreImagesSlot={
         <SectorMoreImagesSection
           subtitle="Structural Steel, Copper Coils, Aluminium Sheets, Precision Pipe Fittings & CNC Machining"
           images={MORE_IMAGES}
         />
       }
-      items={engineeringItems.map((item) => ({
-        id: item.id,
-        name: item.name,
-        image: item.image,
-        process: item.manufacturingProcess,
-        tags: item.specifications,
-        highlightText: item.technicalProperties,
-      }))}
     />
   );
 };

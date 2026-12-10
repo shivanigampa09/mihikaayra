@@ -20,11 +20,15 @@ export const SectorMoreImagesSection: React.FC<SectorMoreImagesSectionProps> = (
   const [lightboxImage, setLightboxImage] = useState<SectorGalleryPhoto | null>(null);
 
   const gridColsClass =
-    images.length === 3
-      ? 'grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto'
-      : images.length === 4
-        ? 'grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto'
-        : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 max-w-5xl mx-auto';
+    images.length === 1
+      ? 'grid-cols-1 max-w-xs mx-auto'
+      : images.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto'
+        : images.length === 3
+          ? 'grid-cols-2 sm:grid-cols-3 gap-4 max-w-3xl mx-auto'
+          : images.length === 4
+            ? 'grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto'
+            : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 max-w-5xl mx-auto';
 
   return (
     <section className="pt-6 space-y-6">

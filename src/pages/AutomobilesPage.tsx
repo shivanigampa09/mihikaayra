@@ -1,16 +1,9 @@
 import React from 'react';
-import { SectorCatalogView } from '../components/sections/SectorCatalogView';
+import { SectorLiveCatalogView, LiveCategoryCardItem } from '../components/sections/SectorLiveCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
-import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/automobile_exports_banner.webp';
-import imgCargoTrucks from '../assets/images/heavy_cargo_trucks_1786176219238.webp';
-import imgScooters from '../assets/images/electric_scooters_1786176233705.webp';
-import imgRickshaws from '../assets/images/e_rickshaws_1786176247131.webp';
-import imgSpareParts from '../assets/images/auto_spare_parts_1786176260166.webp';
-import imgTractors from '../assets/images/agricultural_tractors_1786176274892.webp';
-import imgBatteries from '../assets/images/industrial_ev_batteries_1786176288833.webp';
 
 import galleryEngineParts from '../assets/images/auto_gallery_engine_parts.webp';
 import galleryAgriTractor from '../assets/images/auto_gallery_agri_tractor.webp';
@@ -20,15 +13,6 @@ import galleryPortTrucks from '../assets/images/auto_gallery_port_trucks.webp';
 import galleryHighwayTruck from '../assets/images/auto_gallery_highway_truck.webp';
 import galleryLuxuryShowroom from '../assets/images/auto_gallery_luxury_showroom.webp';
 import galleryLuxurySedan from '../assets/images/auto_gallery_luxury_sedan.webp';
-
-interface AutoItem {
-  id: string;
-  name: string;
-  image: string;
-  manufacturingProcess: string;
-  specifications: string[];
-  application: string;
-}
 
 const AUTOMOBILE_FAQS: SectorFaqItem[] = [
   {
@@ -126,45 +110,55 @@ const AUTOMOBILE_FAQS: SectorFaqItem[] = [
   },
 ];
 
-const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+const AUTOMOBILE_CATEGORIES: LiveCategoryCardItem[] = [
   {
     title: 'Passenger Vehicles',
+    image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=640&q=75',
     items: ['New Cars', 'Used Cars', 'SUVs', 'Sedans', 'Luxury Cars', 'Electric Cars (EV)'],
   },
   {
     title: 'Commercial Vehicles',
+    image: 'https://images.unsplash.com/photo-1768638687895-b5ee4a586c7f?auto=format&fit=crop&w=640&q=75',
     items: ['Trucks', 'Mini Trucks', 'Buses', 'Vans', 'Pickup Trucks', 'Tanker Trucks'],
   },
   {
     title: 'Two Wheelers',
+    image: 'https://images.unsplash.com/photo-1558980394-da1f85d3b540?auto=format&fit=crop&w=640&q=75',
     items: ['Motorcycles', 'Scooters', 'Electric Scooters', 'Mopeds', 'Used Bikes'],
   },
   {
     title: 'Automobile Spare Parts',
+    image: 'https://images.unsplash.com/photo-1632733711679-529326f6db12?auto=format&fit=crop&w=640&q=75',
     items: ['Engines', 'Gearboxes', 'Clutches', 'Brake Parts', 'Suspension Parts', 'Radiators', 'Oil Filters', 'Air Filters', 'Batteries'],
   },
   {
     title: 'Car Body Parts',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=640&q=75',
     items: ['Bumpers', 'Headlights', 'Taillights', 'Car Doors', 'Side Mirrors', 'Bonnet', 'Fenders', 'Windscreens'],
   },
   {
     title: 'Tyres & Wheels',
+    image: 'https://images.unsplash.com/photo-1645455479801-df51d0e19048?auto=format&fit=crop&w=640&q=75',
     items: ['Car Tyres', 'Truck Tyres', 'Motorcycle Tyres', 'Alloy Wheels', 'Steel Rims', 'Tubes'],
   },
   {
     title: 'Automobile Accessories',
+    image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=640&q=75',
     items: ['Seat Covers', 'Floor Mats', 'Car Audio Systems', 'GPS Navigation Systems', 'Dash Cameras', 'LED Lights', 'Car Cleaning Accessories'],
   },
   {
     title: 'Engine & Transmission Parts',
+    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=640&q=75',
     items: ['Diesel Engines', 'Petrol Engines', 'Engine Components', 'Transmission Systems', 'Fuel Pumps', 'Alternators', 'Starters'],
   },
   {
     title: 'Electric Vehicle Products',
+    image: 'https://images.unsplash.com/photo-1780690165069-32978b08e556?auto=format&fit=crop&w=640&q=75',
     items: ['Electric Cars', 'Electric Scooters', 'EV Batteries', 'Electric Motors', 'EV Chargers', 'Battery Components'],
   },
   {
     title: 'Agricultural Vehicles & Machinery',
+    image: 'https://images.unsplash.com/photo-1527847263472-aa5338d178b8?auto=format&fit=crop&w=640&q=75',
     items: ['Tractors', 'Tractor Spare Parts', 'Harvesters', 'Agricultural Trailers', 'Farm Machinery'],
   },
 ];
@@ -181,129 +175,19 @@ const MORE_IMAGES: SectorGalleryPhoto[] = [
 ];
 
 export const AutomobilesPage: React.FC = () => {
-  const autoList: AutoItem[] = [
-    {
-      id: 'commercial-trucks',
-      name: 'Heavy Commercial Cargo Trucks & Tippers',
-      image: imgCargoTrucks,
-      manufacturingProcess:
-        'High-tensile steel chassis frame welding, turbocharged common-rail diesel engine integration, ABS pneumatic braking systems, and ergonomic sleeper cabs compliant with Euro VI / BS6 emission norms.',
-      specifications: [
-        'High-Strength Structural Steel Chassis',
-        'Common Rail Diesel Engine Assembly',
-        'Pneumatic Air Brakes & ABS',
-      ],
-      application:
-        'Engineered for long-haul freight distribution, mining operations, heavy logistics, and reliable multi-terrain cargo transport.',
-    },
-    {
-      id: 'electric-two-wheelers',
-      name: 'High-Speed Electric Scooters & E-Motorcycles',
-      image: imgScooters,
-      manufacturingProcess:
-        'Lightweight aluminum alloy frame construction, IP67 waterproof lithium-ion battery pack assembly, BLDC hub motor integration, and smart IoT digital telematics dashboards.',
-      specifications: [
-        'IP67 Removable Li-ion Battery Pack',
-        'High-Torque BLDC Hub Motor',
-        'Regenerative Braking ECU Controller',
-      ],
-      application:
-        'Delivers zero-emission eco-friendly urban commuting, low operational costs, rapid charging capabilities, and quiet smooth acceleration.',
-    },
-    {
-      id: 'e-rickshaws',
-      name: 'Passenger & Freight Cargo E-Rickshaws',
-      image: imgRickshaws,
-      manufacturingProcess:
-        'Heavy-duty tubular steel frame chassis, high-torque geared axle motors, deep-cycle lead-acid/LFP battery packs, and weather-proof fiber reinforced plastic (FRP) body roofs.',
-      specifications: [
-        'Heavy Tubular Steel Framework',
-        'High-Torque Differential Gear Axle',
-        'LFP Battery Pack with Smart BMS',
-      ],
-      application:
-        'Provides cost-effective last-mile urban passenger transit, commercial market delivery, and low-maintenance green transport.',
-    },
-    {
-      id: 'auto-spare-parts',
-      name: 'OEM Auto Spare Parts & Engine Components',
-      image: imgSpareParts,
-      manufacturingProcess:
-        'Precision CNC machining, induction hardening, and drop-forging of alloy steel pistons, crankshafts, brake rotors, clutch plates, and oil filters.',
-      specifications: [
-        'Forged Alloy Steel Components',
-        'Asbestos-Free Ceramic Friction Pads',
-        'Synthetic Rubber Gaskets & Seals',
-      ],
-      application:
-        'Ensures exact OEM fitment, high thermal endurance, reduced vehicle wear and tear, and maximum operational safety.',
-    },
-    {
-      id: 'tractors',
-      name: 'Agricultural Tractors & Farm Implements',
-      image: imgTractors,
-      manufacturingProcess:
-        'Heavy diesel engine assembly paired with dual-clutch synchromesh gearboxes, 3-point hydraulic hitch linkage systems, and heavy-duty treaded tractor tires.',
-      specifications: [
-        'High-Torque Fuel Efficient Diesel Engine',
-        'Cat-II 3-Point Hydraulic Linkage',
-        'Heavy Steel Wheel Rims & Treaded Tires',
-      ],
-      application:
-        'Powers agricultural tillage, ploughing, seed drilling, crop hauling, and heavy-duty farm implement towing.',
-    },
-    {
-      id: 'batteries',
-      name: 'Industrial & EV Automotive Batteries',
-      image: imgBatteries,
-      manufacturingProcess:
-        'High-purity lead calcium alloy grids or lithium iron phosphate (LiFePO4) cell stacking enclosed in shock-resistant polypropylene heat-sealed casings with integrated BMS.',
-      specifications: [
-        'High-Density LiFePO4 / Lead Calcium Cells',
-        'Smart Battery Management System (BMS)',
-        'Heat-Sealed Polypropylene Case',
-      ],
-      application:
-        'Provides reliable high-cranking cold amps, deep discharge cycle resistance, and long service life for commercial vehicles and ESS.',
-    },
-  ];
-
   return (
-    <SectorCatalogView
+    <SectorLiveCatalogView
       pageTitle="Auto Mobile"
-      breadcrumbText="Auto Mobile"
       heroBannerImage={bannerImg}
       heroBannerAlt="Mihika Ayra Traders Automobile Exports — Luxury Cars, Electric Vehicles, Automobiles, Engines, and Spare Parts"
-      filterLabel={`Filter by Auto Mobile Category (${autoList.length} Categories):`}
-      allFilterLabel={`All Auto Mobile Products (${autoList.length})`}
-      imageVariant="compact-cover"
-      processLabel="Manufacturing & Engineering Standard:"
-      tagsLabel="Core Materials & Technical Components:"
-      highlightLabel="Application & Global Utility:"
-      afterFiltersSlot={
-        <>
-          <SectorFaqSection title="FAQs – Indian Automobile Industry" items={AUTOMOBILE_FAQS} />
-          <SectorExportRangeSection
-            title="Automobile Export Products"
-            subtitle="Complete export range across passenger, commercial, EV, two-wheeler, spare parts, and agricultural machinery lines"
-            groups={EXPORT_PRODUCTS_RANGE}
-          />
-        </>
-      }
-      afterProductsSlot={
+      faqSlot={<SectorFaqSection title="FAQs – Indian Automobile Industry" items={AUTOMOBILE_FAQS} />}
+      categories={AUTOMOBILE_CATEGORIES}
+      moreImagesSlot={
         <SectorMoreImagesSection
           subtitle="Automotive Fleet, Electric Mobility, Heavy Trucks, Tractors & Precision Components"
           images={MORE_IMAGES}
         />
       }
-      items={autoList.map((item) => ({
-        id: item.id,
-        name: item.name,
-        image: item.image,
-        process: item.manufacturingProcess,
-        tags: item.specifications,
-        highlightText: item.application,
-      }))}
     />
   );
 };
