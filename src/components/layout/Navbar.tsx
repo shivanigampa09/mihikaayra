@@ -15,7 +15,7 @@ export const Navbar: React.FC = () => {
   const [activeQuickModal, setActiveQuickModal] = useState<'documentation' | null>(null);
 
   const location = useLocation();
-  const { openQuoteModal, openAuthModal } = useQuote();
+  const { openAuthModal } = useQuote();
   const { currentUser, userProfile, logout } = useAuth();
 
   const isHomePage = location.pathname === '/';
@@ -385,28 +385,25 @@ export const Navbar: React.FC = () => {
         )}
       </nav>
 
-      {/* QUICK ACTION MODALS (Schedule, Tracking, Documentation) */}
+      {/* Documentation Modal */}
       {activeQuickModal && (
         <div className="fixed inset-0 z-[9999] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-[#071927] text-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-slate-700/80 shadow-2xl relative space-y-6 max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setActiveQuickModal(null)}
+              aria-label="Close documentation modal"
               className="absolute top-5 right-5 text-slate-400 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            {/* Documentation Modal */}
             {activeQuickModal === 'documentation' && (
               <div className="space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-[#00B4D8]/20 text-[#00B4D8] flex items-center justify-center shrink-0">
                     <FileText className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold font-serif text-white">Export & Import Documentation</h3>
-                    <p className="text-xs text-slate-300">100% compliant trade certifications provided</p>
-                  </div>
+                  <h3 className="text-xl font-bold font-serif text-white">Documentation</h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-200">
@@ -414,7 +411,7 @@ export const Navbar: React.FC = () => {
                     { title: 'IEC Certificate', note: 'Import Export Code' },
                     { title: 'GST Registration', note: 'Tax registration' },
                     { title: 'AD Code' },
-                    { title: 'LUT Certificate' },
+                    { title: 'LUT certificate' },
                     { title: 'Shipping Bill', note: 'Customs export clearance' },
                     { title: 'Certificate of Origin (COO)' },
                     { title: 'Insurance Certificate', note: 'Shipment insurance' },
@@ -431,13 +428,6 @@ export const Navbar: React.FC = () => {
                     </div>
                   ))}
                 </div>
-
-                <button
-                  onClick={() => { setActiveQuickModal(null); openQuoteModal('Export Documentation Request'); }}
-                  className="w-full bg-[#00B4D8] hover:bg-[#0096b4] text-slate-950 font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <FileText className="w-4 h-4" /> Request Documentation Support
-                </button>
               </div>
             )}
           </div>

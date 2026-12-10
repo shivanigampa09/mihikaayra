@@ -24,7 +24,6 @@ export interface SectorFilterGroup {
 interface SectorCatalogViewProps {
   pageTitle: string;
   breadcrumbText: string;
-  headerImage?: string;
   heroBannerImage?: string;
   heroBannerAlt?: string;
   afterFiltersSlot?: React.ReactNode;
@@ -69,7 +68,6 @@ const HIGHLIGHT_STYLES = {
 export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
   pageTitle,
   breadcrumbText,
-  headerImage,
   heroBannerImage,
   heroBannerAlt,
   afterFiltersSlot,
@@ -174,7 +172,6 @@ export const SectorCatalogView: React.FC<SectorCatalogViewProps> = ({
         <PageHeader
           title={pageTitle}
           breadcrumbText={breadcrumbText}
-          bgImage={headerImage}
           compact={true}
         />
       )}
