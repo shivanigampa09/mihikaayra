@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/interiors_exports_banner.webp';
@@ -71,6 +72,65 @@ const INTERIORS_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The industry offers significant opportunities through modern residential developments, luxury housing, hospitality projects, commercial infrastructure, smart homes, sustainable materials, modular furniture and customized interior solutions. Growing global demand creates opportunities for international sourcing, bulk trading, furniture exports and long-term business partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Home Furniture',
+    items: ['Sofas', 'Beds', 'Dining Tables', 'Chairs', 'Wardrobes', 'Coffee Tables', 'TV Units', 'Bookshelves'],
+  },
+  {
+    title: 'Office Furniture',
+    items: ['Office Desks', 'Executive Chairs', 'Conference Tables', 'Workstations', 'Reception Desks', 'Filing Cabinets', 'Office Storage Units'],
+  },
+  {
+    title: 'Kitchen Interiors',
+    items: ['Modular Kitchens', 'Kitchen Cabinets', 'Kitchen Countertops', 'Kitchen Island Units', 'Pantry Storage Units', 'Kitchen Accessories'],
+  },
+  {
+    title: 'Bedroom Interiors',
+    items: ['Bedroom Furniture', 'Bedside Tables', 'Dressing Tables', 'Wardrobes', 'Headboards', 'Storage Cabinets'],
+  },
+  {
+    title: 'Living Room Interiors',
+    items: ['Sofa Sets', 'TV Cabinets', 'Wall Panels', 'Display Units', 'Centre Tables', 'Decorative Shelves'],
+  },
+  {
+    title: 'Flooring Materials',
+    items: ['Wooden Flooring', 'Laminate Flooring', 'Vinyl Flooring', 'Marble Flooring', 'Granite Flooring', 'Ceramic Tiles', 'Porcelain Tiles'],
+  },
+  {
+    title: 'Doors & Windows',
+    items: ['Wooden Doors', 'Aluminium Doors', 'Glass Doors', 'UPVC Windows', 'Aluminium Windows', 'Sliding Doors', 'Interior Partitions'],
+  },
+  {
+    title: 'Lighting & Electrical Interiors',
+    items: ['LED Lights', 'Chandeliers', 'Pendant Lights', 'Wall Lights', 'Ceiling Lights', 'Decorative Lamps', 'Smart Lighting Systems'],
+  },
+  {
+    title: 'Wall & Ceiling Materials',
+    items: ['Wall Panels', 'PVC Wall Panels', 'Wooden Wall Panels', 'Gypsum Boards', 'False Ceiling Materials', 'Wallpaper', 'Decorative Laminates'],
+  },
+  {
+    title: 'Bathroom & Sanitary Interiors',
+    items: ['Wash Basins', 'Bathroom Cabinets', 'Bathtubs', 'Shower Panels', 'Bathroom Mirrors', 'Faucets & Taps', 'Sanitary Ware'],
+  },
+  {
+    title: 'Hotel & Restaurant Interiors',
+    items: ['Hotel Furniture', 'Restaurant Furniture', 'Reception Counters', 'Banquet Furniture', 'Restaurant Tables', 'Decorative Lighting', 'Hotel Room Furniture'],
+  },
+  {
+    title: 'Commercial Interior Products',
+    items: ['Retail Store Furniture', 'Display Racks', 'Showroom Furniture', 'Shopping Mall Fixtures', 'Office Partitions', 'Commercial Shelving', 'Exhibition Stands'],
+  },
+  {
+    title: 'Home Décor & Accessories',
+    items: ['Curtains', 'Carpets', 'Rugs', 'Decorative Mirrors', 'Wall Art', 'Vases', 'Decorative Items', 'Cushion Covers'],
+  },
+  {
+    title: 'Outdoor & Garden Furniture',
+    items: ['Outdoor Sofas', 'Garden Chairs', 'Patio Tables', 'Balcony Furniture', 'Outdoor Lighting', 'Garden Décor'],
   },
 ];
 
@@ -209,10 +269,17 @@ export const InteriorsPage: React.FC = () => {
         />
       }
       afterProductsSlot={
-        <SectorMoreImagesSection
-          subtitle="Modular Kitchens, Hospitality Lounges, Corporate Offices & Luxury Living Spaces"
-          images={MORE_IMAGES}
-        />
+        <>
+          <SectorExportRangeSection
+            title="Home & Commercial Interiors Export Products"
+            subtitle="Comprehensive residential, corporate, hospitality, flooring, lighting, architectural, and outdoor interior export range"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+          <SectorMoreImagesSection
+            subtitle="Modular Kitchens, Hospitality Lounges, Corporate Offices & Luxury Living Spaces"
+            images={MORE_IMAGES}
+          />
+        </>
       }
       items={interiorsList.map((item) => ({
         id: item.id,

@@ -2,6 +2,7 @@ import React from 'react';
 import { Cpu, Wrench } from 'lucide-react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/engineering_exports_banner.webp';
@@ -68,6 +69,57 @@ const ENGINEERING_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The engineering materials sector offers significant opportunities through infrastructure development, renewable energy projects, electric vehicle manufacturing, electrical equipment production, industrial automation and advanced manufacturing. Growing global demand for copper, aluminium, steel and other industrial metals creates opportunities for international sourcing, bulk trading and export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Steel & Iron Materials',
+    items: ['Stainless Steel Sheets', 'Mild Steel Sheets', 'Steel Plates', 'Steel Coils', 'Iron Rods', 'Steel Bars', 'MS Pipes', 'GI Pipes', 'Steel Tubes'],
+  },
+  {
+    title: 'Aluminium Materials',
+    items: ['Aluminium Sheets', 'Aluminium Coils', 'Aluminium Plates', 'Aluminium Rods', 'Aluminium Pipes', 'Aluminium Profiles', 'Aluminium Extrusions'],
+  },
+  {
+    title: 'Copper & Brass Materials',
+    items: ['Copper Sheets', 'Copper Rods', 'Copper Pipes', 'Copper Wires', 'Brass Sheets', 'Brass Rods', 'Brass Fittings'],
+  },
+  {
+    title: 'Industrial Metal Products',
+    items: ['Metal Flanges', 'Industrial Valves', 'Metal Fittings', 'Fasteners', 'Nuts & Bolts', 'Metal Clamps', 'Metal Connectors'],
+  },
+  {
+    title: 'Engineering Components',
+    items: ['Bearings', 'Gearboxes', 'Shafts', 'Gears', 'Couplings', 'Bushes', 'Pulleys', 'Sprockets'],
+  },
+  {
+    title: 'Construction Engineering Materials',
+    items: ['TMT Steel Bars', 'Structural Steel', 'Steel Channels', 'Steel Angles', 'Steel Beams', 'Metal Roofing Sheets', 'Wire Mesh'],
+  },
+  {
+    title: 'Electrical Engineering Materials',
+    items: ['Copper Cables', 'Aluminium Cables', 'Electrical Wires', 'Cable Trays', 'Switchgear Components', 'Electrical Connectors', 'Insulation Materials'],
+  },
+  {
+    title: 'Welding & Fabrication Materials',
+    items: ['Welding Electrodes', 'Welding Wires', 'Welding Rods', 'Metal Sheets', 'Fabricated Steel Structures', 'Cutting Discs', 'Grinding Discs'],
+  },
+  {
+    title: 'Industrial Rubber & Plastic Materials',
+    items: ['Industrial Rubber Sheets', 'PVC Pipes', 'HDPE Pipes', 'Plastic Sheets', 'Nylon Rods', 'Rubber Gaskets', 'Industrial Seals'],
+  },
+  {
+    title: 'Industrial Hardware & Tools',
+    items: ['Hand Tools', 'Power Tools', 'Cutting Tools', 'Drill Bits', 'Measuring Instruments', 'Industrial Hardware', 'Workshop Accessories'],
+  },
+  {
+    title: 'Mechanical Engineering Materials',
+    items: ['Hydraulic Pipes', 'Pneumatic Fittings', 'Hydraulic Hoses', 'Springs', 'Mechanical Seals', 'Industrial Chains', 'Transmission Components'],
+  },
+  {
+    title: 'Foundry & Casting Materials',
+    items: ['Cast Iron Products', 'Steel Castings', 'Aluminium Castings', 'Metal Moulds', 'Forged Components', 'Precision Machined Parts'],
   },
 ];
 
@@ -167,10 +219,17 @@ export const EngineeringMaterialsPage: React.FC = () => {
         />
       }
       afterProductsSlot={
-        <SectorMoreImagesSection
-          subtitle="Structural Steel, Copper Coils, Aluminium Sheets, Precision Pipe Fittings & CNC Machining"
-          images={MORE_IMAGES}
-        />
+        <>
+          <SectorExportRangeSection
+            title="Engineering Materials Export Products"
+            subtitle="Complete supply range across ferrous & non-ferrous metals, engineering components, hardware, polymers, and foundry castings"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+          <SectorMoreImagesSection
+            subtitle="Structural Steel, Copper Coils, Aluminium Sheets, Precision Pipe Fittings & CNC Machining"
+            images={MORE_IMAGES}
+          />
+        </>
       }
       items={engineeringItems.map((item) => ({
         id: item.id,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/industrial_exports_banner.webp';
@@ -67,6 +68,57 @@ const INDUSTRIAL_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The industrial equipment sector offers significant opportunities through automation, smart manufacturing, advanced machinery, robotics, energy-efficient equipment, renewable energy solutions, mining machinery and infrastructure development. Growing international demand also creates opportunities for machinery exports, equipment trading and global business partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Industrial Machinery',
+    items: ['Manufacturing Machines', 'CNC Machines', 'Lathe Machines', 'Milling Machines', 'Drilling Machines', 'Cutting Machines', 'Grinding Machines'],
+  },
+  {
+    title: 'Construction Equipment',
+    items: ['Excavators', 'Bulldozers', 'Cranes', 'Forklifts', 'Concrete Mixers', 'Road Rollers', 'Loaders'],
+  },
+  {
+    title: 'Agricultural & Food Processing Equipment',
+    items: ['Rice Milling Machines', 'Flour Milling Machines', 'Oil Extraction Machines', 'Food Processing Machines', 'Packaging Machines', 'Grain Cleaning Machines'],
+  },
+  {
+    title: 'Electrical & Power Equipment',
+    items: ['Industrial Generators', 'Electric Motors', 'Transformers', 'Power Distribution Panels', 'Industrial UPS Systems', 'Control Panels'],
+  },
+  {
+    title: 'Pumps & Compressors',
+    items: ['Water Pumps', 'Industrial Pumps', 'Air Compressors', 'Hydraulic Pumps', 'Vacuum Pumps', 'Submersible Pumps'],
+  },
+  {
+    title: 'Material Handling Equipment',
+    items: ['Forklifts', 'Conveyor Belts', 'Pallet Trucks', 'Hoists', 'Industrial Cranes', 'Lifting Equipment'],
+  },
+  {
+    title: 'Packaging & Filling Equipment',
+    items: ['Automatic Packaging Machines', 'Bottle Filling Machines', 'Sealing Machines', 'Labeling Machines', 'Wrapping Machines', 'Vacuum Packaging Machines'],
+  },
+  {
+    title: 'Welding & Fabrication Equipment',
+    items: ['Welding Machines', 'Plasma Cutting Machines', 'Laser Cutting Machines', 'Metal Fabrication Machines', 'CNC Cutting Equipment'],
+  },
+  {
+    title: 'Industrial Tools & Components',
+    items: ['Hydraulic Cylinders', 'Bearings', 'Industrial Valves', 'Gearboxes', 'Industrial Pipes', 'Fasteners', 'Mechanical Components'],
+  },
+  {
+    title: 'Textile & Printing Machinery',
+    items: ['Textile Machines', 'Sewing Machines', 'Embroidery Machines', 'Printing Machines', 'Fabric Cutting Machines', 'Knitting Machines'],
+  },
+  {
+    title: 'Chemical & Pharmaceutical Equipment',
+    items: ['Industrial Mixers', 'Reactors', 'Storage Tanks', 'Pharmaceutical Processing Machines', 'Laboratory Equipment', 'Industrial Filters'],
+  },
+  {
+    title: 'Mining & Heavy Equipment',
+    items: ['Mining Machinery', 'Drilling Rigs', 'Stone Crushers', 'Screening Machines', 'Conveyor Systems', 'Earthmoving Equipment'],
   },
 ];
 
@@ -160,10 +212,17 @@ export const IndustrialPage: React.FC = () => {
         />
       }
       afterProductsSlot={
-        <SectorMoreImagesSection
-          subtitle="Manufacturing Plants, Construction Equipment, Heavy Cranes & Mining Machinery"
-          images={MORE_IMAGES}
-        />
+        <>
+          <SectorExportRangeSection
+            title="Industrial Equipment Export Products"
+            subtitle="Heavy industrial machinery, construction fleets, processing plants, power systems, and mechanical equipment"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+          <SectorMoreImagesSection
+            subtitle="Manufacturing Plants, Construction Equipment, Heavy Cranes & Mining Machinery"
+            images={MORE_IMAGES}
+          />
+        </>
       }
       items={industrialList.map((item) => ({
         id: item.id,

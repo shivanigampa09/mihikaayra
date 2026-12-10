@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/gaming_exports_banner.webp';
@@ -71,6 +72,49 @@ const GAMING_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The gaming industry offers significant opportunities through esports, cloud gaming, virtual reality, augmented reality, artificial intelligence, advanced gaming hardware, game development and next-generation gaming accessories. Growing international demand creates opportunities for global sourcing, product distribution, wholesale trading and international business partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Gaming Consoles',
+    items: ['PlayStation Consoles', 'Xbox Consoles', 'Nintendo Consoles', 'Handheld Gaming Consoles', 'Retro Gaming Consoles'],
+  },
+  {
+    title: 'Gaming Accessories',
+    items: ['Gaming Controllers', 'Wireless Controllers', 'Gaming Headsets', 'Gaming Keyboards', 'Gaming Mice', 'Gaming Mouse Pads', 'Controller Chargers'],
+  },
+  {
+    title: 'Gaming PCs & Laptops',
+    items: ['Gaming Desktop PCs', 'Gaming Laptops', 'Gaming Monitors', 'Gaming Graphics Cards', 'Gaming Processors', 'RAM & Storage Devices'],
+  },
+  {
+    title: 'Gaming Peripherals',
+    items: ['Mechanical Keyboards', 'RGB Keyboards', 'Gaming Mice', 'Gaming Speakers', 'Gaming Microphones', 'Webcams', 'Streaming Equipment'],
+  },
+  {
+    title: 'Virtual Reality (VR) & Augmented Reality (AR)',
+    items: ['VR Headsets', 'VR Controllers', 'AR Glasses', 'VR Gaming Accessories', 'Motion Tracking Devices'],
+  },
+  {
+    title: 'Arcade Gaming Equipment',
+    items: ['Arcade Machines', 'Racing Simulator Machines', 'Gaming Cabinets', 'Air Hockey Tables', 'Electronic Gaming Machines'],
+  },
+  {
+    title: 'Gaming Furniture',
+    items: ['Gaming Chairs', 'Gaming Desks', 'Gaming Tables', 'Monitor Stands', 'Gaming Racks'],
+  },
+  {
+    title: 'Mobile Gaming Accessories',
+    items: ['Mobile Game Controllers', 'Phone Cooling Fans', 'Gaming Triggers', 'Mobile Gaming Headsets', 'Gaming Finger Sleeves'],
+  },
+  {
+    title: 'Gaming Components & Electronics',
+    items: ['Graphics Cards', 'Motherboards', 'Power Supply Units', 'Cooling Fans', 'SSD & HDD Storage', 'Gaming Cables & Adapters'],
+  },
+  {
+    title: 'Esports & Streaming Equipment',
+    items: ['Streaming Capture Cards', 'Stream Decks', 'Gaming Cameras', 'Studio Microphones', 'Green Screens', 'Streaming Lights'],
   },
 ];
 
@@ -263,10 +307,17 @@ export const GamingPage: React.FC = () => {
         />
       }
       afterProductsSlot={
-        <SectorMoreImagesSection
-          subtitle="Esports Hardware, Consoles, Sim Racing Rigs, VR Headsets & Peripherals"
-          images={MORE_IMAGES}
-        />
+        <>
+          <SectorExportRangeSection
+            title="Gaming Products Export"
+            subtitle="Complete range of gaming consoles, esports peripherals, VR/AR hardware, streaming gear, components, and furniture"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+          <SectorMoreImagesSection
+            subtitle="Esports Hardware, Consoles, Sim Racing Rigs, VR Headsets & Peripherals"
+            images={MORE_IMAGES}
+          />
+        </>
       }
       items={gamingList.map((item) => ({
         id: item.id,

@@ -2,6 +2,7 @@ import React from 'react';
 import { Stethoscope, ShieldCheck } from 'lucide-react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/medical_exports_banner.webp';
@@ -68,6 +69,57 @@ const MEDICAL_FAQS: SectorFaqItem[] = [
     paragraphs: [
       'The medical equipment industry offers significant global opportunities through advanced diagnostic technologies, digital healthcare, medical imaging, patient monitoring systems, minimally invasive surgical equipment, laboratory automation, portable medical devices and affordable healthcare solutions. Increasing healthcare investments and hospital infrastructure development are creating opportunities for international trade, medical equipment sourcing and global export partnerships.',
     ],
+  },
+];
+
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Hospital Equipment',
+    items: ['Hospital Beds', 'ICU Beds', 'Patient Stretchers', 'Examination Tables', 'Bedside Cabinets', 'Medical Trolleys', 'Wheelchairs'],
+  },
+  {
+    title: 'Diagnostic Equipment',
+    items: ['ECG Machines', 'Ultrasound Machines', 'X-Ray Machines', 'CT Scan Machines', 'MRI Machines', 'Patient Monitors', 'Blood Pressure Monitors'],
+  },
+  {
+    title: 'Surgical Equipment',
+    items: ['Surgical Instruments', 'Operating Tables', 'Surgical Lights', 'Anaesthesia Machines', 'Electrosurgical Units', 'Suction Machines', 'Surgical Scissors'],
+  },
+  {
+    title: 'Laboratory Equipment',
+    items: ['Microscopes', 'Centrifuge Machines', 'Laboratory Analyzers', 'Blood Testing Equipment', 'Laboratory Refrigerators', 'Incubators', 'Autoclaves'],
+  },
+  {
+    title: 'Respiratory Equipment',
+    items: ['Oxygen Concentrators', 'Oxygen Cylinders', 'Ventilators', 'CPAP Machines', 'BiPAP Machines', 'Nebulizers', 'Respiratory Masks'],
+  },
+  {
+    title: 'Patient Monitoring Equipment',
+    items: ['Pulse Oximeters', 'ECG Monitors', 'Multiparameter Monitors', 'Digital Thermometers', 'Blood Glucose Monitors', 'Fetal Monitors'],
+  },
+  {
+    title: 'Dental Equipment',
+    items: ['Dental Chairs', 'Dental X-Ray Machines', 'Dental Instruments', 'Dental Compressors', 'Dental Scalers', 'Dental Handpieces'],
+  },
+  {
+    title: 'Rehabilitation & Physiotherapy Equipment',
+    items: ['Wheelchairs', 'Walking Frames', 'Crutches', 'Hospital Support Devices', 'Physiotherapy Machines', 'Exercise Rehabilitation Equipment'],
+  },
+  {
+    title: 'Medical Consumables & Disposables',
+    items: ['Surgical Gloves', 'Face Masks', 'Syringes', 'IV Cannulas', 'IV Sets', 'Bandages', 'Medical Gauze', 'Disposable Medical Gowns'],
+  },
+  {
+    title: 'Emergency & First Aid Equipment',
+    items: ['First Aid Kits', 'Defibrillators', 'Emergency Stretchers', 'Suction Apparatus', 'Resuscitation Equipment', 'Emergency Medical Kits'],
+  },
+  {
+    title: 'Sterilization Equipment',
+    items: ['Medical Autoclaves', 'Sterilization Machines', 'Instrument Sterilizers', 'UV Sterilization Equipment', 'Medical Disinfection Equipment'],
+  },
+  {
+    title: 'Medical Furniture & Accessories',
+    items: ['Hospital Furniture', 'Examination Chairs', 'IV Stands', 'Medical Cabinets', 'Instrument Tables', 'Privacy Screens'],
   },
 ];
 
@@ -175,10 +227,17 @@ export const MedicalMaterialsPage: React.FC = () => {
         />
       }
       afterProductsSlot={
-        <SectorMoreImagesSection
-          subtitle="Diagnostic Laboratories, ICU Critical Care, Robotic Surgical Suites & Imaging Systems"
-          images={MORE_IMAGES}
-        />
+        <>
+          <SectorExportRangeSection
+            title="Medical Equipment Export Products"
+            subtitle="Complete hospital, diagnostic, surgical, laboratory, respiratory, dental, and medical consumable product lines"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+          <SectorMoreImagesSection
+            subtitle="Diagnostic Laboratories, ICU Critical Care, Robotic Surgical Suites & Imaging Systems"
+            images={MORE_IMAGES}
+          />
+        </>
       }
       items={medicalItems.map((item) => ({
         id: item.id,

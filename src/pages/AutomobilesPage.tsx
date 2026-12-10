@@ -1,6 +1,7 @@
 import React from 'react';
 import { SectorCatalogView } from '../components/sections/SectorCatalogView';
 import { SectorFaqSection, SectorFaqItem } from '../components/sections/SectorFaqSection';
+import { SectorExportRangeSection, ExportCategoryGroup } from '../components/sections/SectorExportRangeSection';
 import { SectorMoreImagesSection, SectorGalleryPhoto } from '../components/sections/SectorMoreImagesSection';
 
 import bannerImg from '../assets/images/automobile_exports_banner.webp';
@@ -125,6 +126,49 @@ const AUTOMOBILE_FAQS: SectorFaqItem[] = [
   },
 ];
 
+const EXPORT_PRODUCTS_RANGE: ExportCategoryGroup[] = [
+  {
+    title: 'Passenger Vehicles',
+    items: ['New Cars', 'Used Cars', 'SUVs', 'Sedans', 'Luxury Cars', 'Electric Cars (EV)'],
+  },
+  {
+    title: 'Commercial Vehicles',
+    items: ['Trucks', 'Mini Trucks', 'Buses', 'Vans', 'Pickup Trucks', 'Tanker Trucks'],
+  },
+  {
+    title: 'Two Wheelers',
+    items: ['Motorcycles', 'Scooters', 'Electric Scooters', 'Mopeds', 'Used Bikes'],
+  },
+  {
+    title: 'Automobile Spare Parts',
+    items: ['Engines', 'Gearboxes', 'Clutches', 'Brake Parts', 'Suspension Parts', 'Radiators', 'Oil Filters', 'Air Filters', 'Batteries'],
+  },
+  {
+    title: 'Car Body Parts',
+    items: ['Bumpers', 'Headlights', 'Taillights', 'Car Doors', 'Side Mirrors', 'Bonnet', 'Fenders', 'Windscreens'],
+  },
+  {
+    title: 'Tyres & Wheels',
+    items: ['Car Tyres', 'Truck Tyres', 'Motorcycle Tyres', 'Alloy Wheels', 'Steel Rims', 'Tubes'],
+  },
+  {
+    title: 'Automobile Accessories',
+    items: ['Seat Covers', 'Floor Mats', 'Car Audio Systems', 'GPS Navigation Systems', 'Dash Cameras', 'LED Lights', 'Car Cleaning Accessories'],
+  },
+  {
+    title: 'Engine & Transmission Parts',
+    items: ['Diesel Engines', 'Petrol Engines', 'Engine Components', 'Transmission Systems', 'Fuel Pumps', 'Alternators', 'Starters'],
+  },
+  {
+    title: 'Electric Vehicle Products',
+    items: ['Electric Cars', 'Electric Scooters', 'EV Batteries', 'Electric Motors', 'EV Chargers', 'Battery Components'],
+  },
+  {
+    title: 'Agricultural Vehicles & Machinery',
+    items: ['Tractors', 'Tractor Spare Parts', 'Harvesters', 'Agricultural Trailers', 'Farm Machinery'],
+  },
+];
+
 const MORE_IMAGES: SectorGalleryPhoto[] = [
   { src: galleryEngineParts, caption: 'Precision Engines & OEM Spare Parts' },
   { src: galleryAgriTractor, caption: 'Heavy-Duty Agricultural Tractors' },
@@ -240,10 +284,17 @@ export const AutomobilesPage: React.FC = () => {
         <SectorFaqSection title="FAQs – Indian Automobile Industry" items={AUTOMOBILE_FAQS} />
       }
       afterProductsSlot={
-        <SectorMoreImagesSection
-          subtitle="Automotive Fleet, Electric Mobility, Heavy Trucks, Tractors & Precision Components"
-          images={MORE_IMAGES}
-        />
+        <>
+          <SectorExportRangeSection
+            title="Automobile Export Products"
+            subtitle="Complete export range across passenger, commercial, EV, two-wheeler, spare parts, and agricultural machinery lines"
+            groups={EXPORT_PRODUCTS_RANGE}
+          />
+          <SectorMoreImagesSection
+            subtitle="Automotive Fleet, Electric Mobility, Heavy Trucks, Tractors & Precision Components"
+            images={MORE_IMAGES}
+          />
+        </>
       }
       items={autoList.map((item) => ({
         id: item.id,
